@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhavishyat Bharat Shikshadham (BBS) - Online Admission System 2027</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans, Hind Siliguri, Noto Serif Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bbsNavy: '#0f294a',
+                        bbsNavyDark: '#091b33',
+                        bbsSaffron: '#e66c19',
+                        bbsSaffronLight: '#fff4eb',
+                        bbsGold: '#c8963e',
+                        bbsGreen: '#1e6b3b',
+                        bbsCream: '#fcfaf2',
+                        bbsBrown: '#6e3410'
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Hind Siliguri', 'sans-serif'],
+                        bengali: ['Hind Siliguri', 'sans-serif'],
+                        sanskrit: ['Noto Serif Devanagari', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #fcfaf2;
+            color: #1e293b;
+        }
+        .form-input {
+            width: 100%;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 0.5rem;
+            padding: 0.55rem 0.75rem;
+            font-size: 0.925rem;
+            background-color: #ffffff;
+            transition: all 0.2s ease;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #0f294a;
+            box-shadow: 0 0 0 3px rgba(15, 41, 74, 0.12);
+        }
+        .uppercase-input {
+            text-transform: uppercase;
+        }
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased">
+
+    <!-- Custom Toast / Message Notification -->
+    <div id="toast-box" class="fixed top-5 right-5 z-50 hidden max-w-sm w-full bg-white border-l-4 border-bbsSaffron shadow-2xl rounded-lg p-4 transition-all duration-300">
+        <div class="flex items-start gap-3">
+            <div id="toast-icon" class="text-bbsSaffron mt-0.5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <div class="flex-1">
+                <h4 id="toast-title" class="font-bold text-bbsNavy text-sm">Notification</h4>
+                <p id="toast-message" class="text-xs text-slate-600 mt-1"></p>
+            </div>
+            <button onclick="hideToast()" class="text-slate-400 hover:text-slate-700">&times;</button>
+        </div>
+    </div>
+
+    <!-- Top Cultural & Tagline Banner -->
+    <div class="bg-bbsNavyDark text-white text-xs py-1.5 px-4 border-b border-bbsGold/40 no-print">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center gap-2">
+                <span class="font-sanskrit text-amber-300 font-bold text-sm">॥ स्वयमेव मृगेन्द्रता ॥</span>
+                <span class="hidden sm:inline text-slate-300">|</span>
+                <span class="text-amber-100 font-medium" data-en="Build People • Build Families • Build Society • Build a New and Proud Future Bharat" data-bn="মানুষ গড়ো • পরিবার গড়ো • সমাজ গড়ো • নতুন, গর্বিত ভবিষ্যৎ ভারত গড়ো">Build People • Build Families • Build Society • Build a New and Proud Future Bharat</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="bg-bbsSaffron/90 text-white px-2 py-0.5 rounded text-[11px] font-semibold">Session: Jan 2027</span>
+                <div class="inline-flex rounded-md shadow-sm bg-bbsNavy p-0.5 border border-slate-600">
+                    <button type="button" id="lang-en-btn" onclick="setLanguage('en')" class="px-2 py-0.5 text-[11px] font-semibold rounded bg-bbsSaffron text-white transition">English</button>
+                    <button type="button" id="lang-bn-btn" onclick="setLanguage('bn')" class="px-2 py-0.5 text-[11px] font-semibold rounded text-slate-200 hover:text-white transition font-bengali">বাংলা</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main School Header -->
+    <header class="bg-gradient-to-r from-[#fdf8e4] via-[#fffdf5] to-[#f4efe1] border-b-4 border-bbsNavy shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 py-4 sm:py-5 flex flex-col lg:flex-row items-center justify-between gap-4">
+            <div class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-4">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-full bg-white shadow-md flex items-center justify-center relative group overflow-hidden" title="Bhavishyat Bharat Shikshadham Official Logo">
+                    <img id="header-logo-img" src="Gemini_Generated_Image_m73n7bm73n7bm73n.png" alt="Bhavishyat Bharat Shikshadham Logo" class="hidden w-full h-full object-contain rounded-full" onload="this.classList.remove('hidden'); document.getElementById('header-logo-svg').classList.add('hidden');" onerror="this.classList.add('hidden'); document.getElementById('header-logo-svg').classList.remove('hidden');">
+                    
+                    <svg id="header-logo-svg" viewBox="0 0 240 240" class="w-full h-full">
+                        <defs>
+                            <path id="topArcHeader" d="M 32,120 A 88,88 0 1,1 208,120" />
+                            <path id="bottomArcHeader" d="M 24,122 A 96,96 0 0,0 216,122" />
+                        </defs>
+                        <circle cx="120" cy="120" r="115" fill="#ffffff" stroke="#c8963e" stroke-width="5"/>
+                        <circle cx="120" cy="120" r="108" fill="none" stroke="#0f294a" stroke-width="2.5"/>
+                        <circle cx="120" cy="120" r="76" fill="#ffffff" stroke="#c8963e" stroke-width="2"/>
+
+                        <text fill="#0f294a" font-size="16.5" font-weight="700" font-family="'Hind Siliguri', sans-serif" letter-spacing="0.5">
+                            <textPath href="#topArcHeader" startOffset="50%" text-anchor="middle">ভবিষ্যৎ ভারত শিক্ষাধাম</textPath>
+                        </text>
+                        <text fill="#0f294a" font-size="11.2" font-weight="800" font-family="'Plus Jakarta Sans', sans-serif" letter-spacing="0.6">
+                            <textPath href="#bottomArcHeader" startOffset="50%" text-anchor="middle">BHAVISHYAT BHARAT SHIKSHADHAM</textPath>
+                        </text>
+
+                        <text x="22" y="106" text-anchor="middle" font-size="10" fill="#c8963e">★</text>
+                        <text x="20" y="123" text-anchor="middle" font-size="13" fill="#c8963e">✿</text>
+                        <text x="23" y="139" text-anchor="middle" font-size="10" fill="#c8963e">★</text>
+
+                        <text x="218" y="106" text-anchor="middle" font-size="10" fill="#c8963e">★</text>
+                        <text x="220" y="123" text-anchor="middle" font-size="13" fill="#c8963e">✿</text>
+                        <text x="217" y="139" text-anchor="middle" font-size="10" fill="#c8963e">★</text>
+
+                        <g stroke="#d99b38" stroke-width="2" stroke-linecap="round">
+                            <line x1="120" y1="52" x2="120" y2="66"/>
+                            <line x1="103" y1="54" x2="107" y2="68"/>
+                            <line x1="137" y1="54" x2="133" y2="68"/>
+                            <line x1="87" y1="61" x2="95" y2="73"/>
+                            <line x1="153" y1="61" x2="145" y2="73"/>
+                            <line x1="74" y1="72" x2="85" y2="82"/>
+                            <line x1="166" y1="72" x2="155" y2="82"/>
+                            <line x1="65" y1="86" x2="78" y2="93"/>
+                            <line x1="175" y1="86" x2="162" y2="93"/>
+                        </g>
+
+                        <circle cx="94" cy="87" r="4.5" fill="#0f294a"/>
+                        <path d="M84 95 Q94 98 104 112 L75 116 Q80 103 84 95 Z" fill="#0f294a"/>
+                        <path d="M70 121 L105 117 L105 123 L67 127 Z" fill="#1e6b3b"/>
+
+                        <circle cx="120" cy="76" r="5" fill="#e66c19"/>
+                        <path d="M107 82 Q120 92 133 82 L127 98 L113 98 Z" fill="#e66c19"/>
+
+                        <circle cx="146" cy="87" r="4.5" fill="#1e6b3b"/>
+                        <path d="M156 95 Q146 98 136 112 L165 116 Q160 103 156 95 Z" fill="#1e6b3b"/>
+                        <path d="M170 121 L135 117 L135 123 L173 127 Z" fill="#1e6b3b"/>
+
+                        <path d="M62 133 Q92 126 120 137 Q148 126 178 133 L182 140 Q148 133 120 143 Q92 133 58 140 Z" fill="#0f294a"/>
+
+                        <g transform="translate(88, 88)">
+                            <path d="M22 36 Q38 32 54 36 Q62 38 60 46 L16 46 Q12 42 22 36 Z" fill="#d8a24a" stroke="#6e3410" stroke-width="1.2"/>
+                            <path d="M58 40 Q68 36 66 45 Q64 49 56 47" fill="none" stroke="#6e3410" stroke-width="1.5" stroke-linecap="round"/>
+                            <rect x="6" y="43" width="18" height="4.5" rx="2" fill="#e5b562" stroke="#6e3410" stroke-width="1"/>
+                            <rect x="14" y="45" width="18" height="4.5" rx="2" fill="#e5b562" stroke="#6e3410" stroke-width="1"/>
+                            <ellipse cx="22" cy="24" rx="14" ry="15" fill="#b87a28" stroke="#6e3410" stroke-width="1.3"/>
+                            <circle cx="22" cy="22" r="8.5" fill="#e5b562" stroke="#6e3410" stroke-width="1"/>
+                            <circle cx="19" cy="20" r="1.2" fill="#3b1c08"/>
+                            <circle cx="25" cy="20" r="1.2" fill="#3b1c08"/>
+                            <polygon points="20.5,23 23.5,23 22,25" fill="#6e3410"/>
+                        </g>
+
+                        <text x="120" y="158" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b" font-family="'Noto Serif Devanagari', serif">स्वयमेव मृगेन्द्रता</text>
+                        <text x="120" y="182" text-anchor="middle" font-size="25" font-weight="800" fill="#0f294a" font-family="'Plus Jakarta Sans', sans-serif" letter-spacing="1">BBS</text>
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-xs font-bold tracking-wider uppercase text-bbsSaffron font-bengali" data-en="Managed by: Bhavishyat Bharat Shiksha O Sanskar Parishad" data-bn="পরিচালনা ও তত্ত্বাবধানে: ভবিষ্যৎ ভারত শিক্ষা ও সংস্কার পরিষদ">Managed by: Bhavishyat Bharat Shiksha O Sanskar Parishad</p>
+                    <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-bbsBrown tracking-tight leading-tight mt-0.5">
+                        BHAVISHYAT BHARAT SHIKSHADHAM
+                    </h1>
+                    <p class="text-sm sm:text-base font-bold text-bbsNavy font-bengali">
+                        ভবিষ্যৎ ভারত শিক্ষাধাম (BBS) — <span class="font-normal text-slate-700" data-en="Modern Gurukul Model School" data-bn="আধুনিক গুরুকুল ভাবনায় ভারতীয় শিক্ষা ও সংস্কার ব্যবস্থা">Modern Gurukul Combined Model School</span>
+                    </p>
+                    <p class="text-xs font-semibold text-slate-600 mt-1">
+                        Registration No.: <span class="text-bbsNavy font-bold">00/123456/7891</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Top-Right Address Card (Replaced) -->
+            <div class="bg-white/90 border border-bbsGold/50 rounded-xl p-3 text-xs text-slate-700 shadow-sm w-full lg:max-w-sm text-center lg:text-right leading-relaxed">
+                <p class="font-bold text-bbsNavy text-xs sm:text-sm uppercase">
+                    RAMNAGAR, P.O - HATGOBINDAPUR, P.S.- SAKTIGARH, PURBA BURDWAN (KALNA ROAD, NEAR - TVS SHOWROOM)
+                </p>
+                <div class="mt-1.5 pt-1.5 border-t border-slate-200">
+                    <p class="font-semibold text-bbsBrown">
+                        PH NO. - <a href="tel:7407368789" class="hover:underline font-bold text-bbsNavy">7407368789</a>, <a href="tel:9733783789" class="hover:underline font-bold text-bbsNavy">9733783789</a>
+                        <span class="text-slate-400 mx-1">|</span>
+                        <a href="https://www.vbharat.org" target="_blank" class="hover:underline text-bbsGreen font-semibold">www.vbharat.org</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="bg-bbsNavy text-white">
+            <div class="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between">
+                <div class="flex flex-wrap gap-1 sm:gap-2 py-2">
+                    <button onclick="switchTab('admission')" id="tab-admission" class="nav-tab px-4 py-2.5 rounded-lg text-sm font-bold bg-bbsSaffron text-white shadow transition flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        <span data-en="Admission Form (2027)" data-bn="ভর্তি ফর্ম (২০২৭)">Admission Form (2027)</span>
+                    </button>
+                    <button onclick="switchTab('prospectus')" id="tab-prospectus" class="nav-tab px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-200 hover:bg-white/10 transition flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                        <span data-en="Prospectus & Guidelines" data-bn="প্রস্পেক্টাস ও নির্দেশিকা">Prospectus & Guidelines</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: ONLINE ADMISSION FORM                              -->
+        <!-- ========================================================= -->
+        <section id="section-admission" class="space-y-6">
+            
+            <div class="bg-white rounded-2xl shadow-md border-2 border-bbsNavy/20 overflow-hidden">
+                <div class="bg-bbsNavy text-white px-6 py-4 text-center">
+                    <h2 class="text-xl sm:text-2xl font-extrabold tracking-wide uppercase">APPLICATION FORM FOR ADMISSION</h2>
+                    <p class="text-xs sm:text-sm text-amber-300 font-semibold mt-1 tracking-wider uppercase">ISSUE OF THE FORM DOES NOT ENSURE ADMISSION</p>
+                </div>
+
+                <div class="bg-bbsSaffronLight border-b border-bbsSaffron/30 px-6 py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                    <p class="font-bold text-bbsBrown flex items-center gap-2">
+                        <span class="bg-bbsSaffron text-white px-2 py-0.5 rounded text-xs">NOTE</span>
+                        <span data-en="Please use CAPITAL LETTERS only. Text fields will auto-format to uppercase." data-bn="অনুগ্রহ করে শুধুমাত্র বড় হাতের ইংরেজি অক্ষর (CAPITAL LETTERS) ব্যবহার করুন।">Please use CAPITAL LETTERS only. Text fields will auto-format to uppercase.</span>
+                    </p>
+                    <button type="button" onclick="fillDemoData()" class="text-xs bg-white border border-bbsNavy/30 text-bbsNavy hover:bg-bbsNavy hover:text-white px-3 py-1 rounded-md font-semibold transition">
+                        Auto-Fill Sample Data (Demo)
+                    </button>
+                </div>
+
+                <form id="bbs-admission-form" class="p-5 sm:p-8 space-y-8" novalidate>
+                    
+                    <!-- Top Grid: Desired Class + Photograph Upload (with Camera Option) -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        
+                        <!-- Desired Class Selection (8 cols) -->
+                        <div class="lg:col-span-8 space-y-3">
+                            <label class="block text-base font-bold text-bbsNavy">
+                                Desired Class for Admission <span class="text-red-600">*</span>
+                                <span class="block text-xs font-normal text-slate-500 font-bengali mt-0.5">ভর্তির জন্য কাঙ্ক্ষিত শ্রেণি নির্বাচন করুন (শিক্ষাবর্ষ: জানুয়ারি ২০২৭)</span>
+                            </label>
+                            
+                            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
+                                <label class="class-radio-card cursor-pointer border-2 border-slate-200 rounded-xl p-2.5 flex items-center gap-2.5 hover:border-bbsSaffron transition bg-slate-50/50">
+                                    <input type="radio" name="desiredClass" value="ANKUR" data-age="3 - 4 Years (Pre-Primary)" class="w-4 h-4 text-bbsSaffron focus:ring-bbsSaffron" required>
+                                    <div>
+                                        <span class="font-bold text-sm text-bbsNavy block">Ankur</span>
+                                        <span class="text-[11px] text-slate-500 font-bengali">অঙ্কুর (৩-৪ বছর)</span>
+                                    </div>
+                                </label>
+                                <label class="class-radio-card cursor-pointer border-2 border-slate-200 rounded-xl p-2.5 flex items-center gap-2.5 hover:border-bbsSaffron transition bg-slate-50/50">
+                                    <input type="radio" name="desiredClass" value="PALLAV" data-age="4 - 5 Years (Pre-Primary)" class="w-4 h-4 text-bbsSaffron focus:ring-bbsSaffron">
+                                    <div>
+                                        <span class="font-bold text-sm text-bbsNavy block">Pallav</span>
+                                        <span class="text-[11px] text-slate-500 font-bengali">পল্লব (৪-৫ বছর)</span>
+                                    </div>
+                                </label>
+                                <label class="class-radio-card cursor-pointer border-2 border-slate-200 rounded-xl p-2.5 flex items-center gap-2.5 hover:border-bbsSaffron transition bg-slate-50/50">
+                                    <input type="radio" name="desiredClass" value="BIKASH" data-age="5 - 6 Years (Pre-Primary)" class="w-4 h-4 text-bbsSaffron focus:ring-bbsSaffron">
+                                    <div>
+                                        <span class="font-bold text-sm text-bbsNavy block">Bikash</span>
+                                        <span class="text-[11px] text-slate-500 font-bengali">বিকাশ (৫-৬ বছর)</span>
+                                    </div>
+                                </label>
+                                <label class="class-radio-card cursor-pointer border-2 border-slate-200 rounded-xl p-2.5 flex items-center gap-2.5 hover:border-bbsSaffron transition bg-slate-50/50">
+                                    <input type="radio" name="desiredClass" value="CLASS I" data-age="6+ Years (Primary)" class="w-4 h-4 text-bbsSaffron focus:ring-bbsSaffron">
+                                    <div>
+                                        <span class="font-bold text-sm text-bbsNavy block">Class I</span>
+                                        <span class="text-[11px] text-slate-500 font-bengali">প্রথম শ্রেণি (৬+ বছর)</span>
+                                    </div>
+                                </label>
+                                <label class="class-radio-card cursor-pointer border-2 border-slate-200 rounded-xl p-2.5 flex items-center gap-2.5 hover:border-bbsSaffron transition bg-slate-50/50">
+                                    <input type="radio" name="desiredClass" value="CLASS II" data-age="7+ Years (Primary)" class="w-4 h-4 text-bbsSaffron focus:ring-bbsSaffron">
+                                    <div>
+                                        <span class="font-bold text-sm text-bbsNavy block">Class II</span>
+                                        <span class="text-[11px] text-slate-500 font-bengali">দ্বিতীয় শ্রেণি</span>
+                                    </div>
+                                </label>
+                                <label class="class-radio-card cursor-pointer border-2 border-slate-200 rounded-xl p-2.5 flex items-center gap-2.5 hover:border-bbsSaffron transition bg-slate-50/50">
+                                    <input type="radio" name="desiredClass" value="CLASS III" data-age="8+ Years (Primary)" class="w-4 h-4 text-bbsSaffron focus:ring-bbsSaffron">
+                                    <div>
+                                        <span class="font-bold text-sm text-bbsNavy block">Class III</span>
+                                        <span class="text-[11px] text-slate-500 font-bengali">তৃতীয় শ্রেণি</span>
+                                    </div>
+                                </label>
+                                <label class="class-radio-card cursor-pointer border-2 border-slate-200 rounded-xl p-2.5 flex items-center gap-2.5 hover:border-bbsSaffron transition bg-slate-50/50">
+                                    <input type="radio" name="desiredClass" value="CLASS IV" data-age="9+ Years (Primary)" class="w-4 h-4 text-bbsSaffron focus:ring-bbsSaffron">
+                                    <div>
+                                        <span class="font-bold text-sm text-bbsNavy block">Class IV</span>
+                                        <span class="text-[11px] text-slate-500 font-bengali">চতুর্থ শ্রেণি</span>
+                                    </div>
+                                </label>
+                                <label class="class-radio-card cursor-pointer border-2 border-slate-200 rounded-xl p-2.5 flex items-center gap-2.5 hover:border-bbsSaffron transition bg-slate-50/50">
+                                    <input type="radio" name="desiredClass" value="CLASS V" data-age="10+ Years (Primary)" class="w-4 h-4 text-bbsSaffron focus:ring-bbsSaffron">
+                                    <div>
+                                        <span class="font-bold text-sm text-bbsNavy block">Class V</span>
+                                        <span class="text-[11px] text-slate-500 font-bengali">পঞ্চম শ্রেণি</span>
+                                    </div>
+                                </label>
+                                <label class="class-radio-card cursor-pointer border-2 border-slate-200 rounded-xl p-2.5 flex items-center gap-2.5 hover:border-bbsSaffron transition bg-slate-50/50">
+                                    <input type="radio" name="desiredClass" value="CLASS VI" data-age="11+ Years (Upper Primary)" class="w-4 h-4 text-bbsSaffron focus:ring-bbsSaffron">
+                                    <div>
+                                        <span class="font-bold text-sm text-bbsNavy block">Class VI</span>
+                                        <span class="text-[11px] text-slate-500 font-bengali">ষষ্ঠ শ্রেণি</span>
+                                    </div>
+                                </label>
+                                <label class="class-radio-card cursor-pointer border-2 border-slate-200 rounded-xl p-2.5 flex items-center gap-2.5 hover:border-bbsSaffron transition bg-slate-50/50">
+                                    <input type="radio" name="desiredClass" value="CLASS VII" data-age="12+ Years (Upper Primary)" class="w-4 h-4 text-bbsSaffron focus:ring-bbsSaffron">
+                                    <div>
+                                        <span class="font-bold text-sm text-bbsNavy block">Class VII</span>
+                                        <span class="text-[11px] text-slate-500 font-bengali">সপ্তম শ্রেণি</span>
+                                    </div>
+                                </label>
+                                <label class="class-radio-card cursor-pointer border-2 border-slate-200 rounded-xl p-2.5 flex items-center gap-2.5 hover:border-bbsSaffron transition bg-slate-50/50">
+                                    <input type="radio" name="desiredClass" value="CLASS VIII" data-age="13+ Years (Upper Primary)" class="w-4 h-4 text-bbsSaffron focus:ring-bbsSaffron">
+                                    <div>
+                                        <span class="font-bold text-sm text-bbsNavy block">Class VIII</span>
+                                        <span class="text-[11px] text-slate-500 font-bengali">অষ্টম শ্রেণি</span>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <div id="class-age-hint" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-800 px-3.5 py-2 rounded-lg text-xs font-medium flex items-center gap-2">
+                                <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                <span id="class-age-hint-text"></span>
+                            </div>
+                        </div>
+
+                        <!-- Student Photograph Upload + Camera Box (4 cols) -->
+                        <div class="lg:col-span-4 flex flex-col items-center justify-center">
+                            <div class="w-40 h-44 border-2 border-dashed border-bbsNavy/60 rounded-xl bg-slate-50 flex flex-col items-center justify-center p-2 text-center relative overflow-hidden group">
+                                <img id="photo-preview" src="" alt="Student Photograph" class="hidden w-full h-full object-cover rounded-lg">
+                                <div id="photo-placeholder" class="space-y-1.5">
+                                    <svg class="w-8 h-8 mx-auto text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                    <p class="text-xs font-bold text-bbsNavy leading-tight">Affix Photograph<br>of Student</p>
+                                    <p class="text-[10px] text-slate-500">Passport Size (JPG/PNG)</p>
+                                </div>
+                            </div>
+
+                            <div class="mt-2.5 flex items-center justify-center gap-2">
+                                <label class="cursor-pointer bg-bbsNavy hover:bg-bbsNavyDark text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow transition flex items-center gap-1">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                                    <span>Upload Photo</span>
+                                    <input type="file" id="student-photo-input" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+                                </label>
+
+                                <button type="button" onclick="openCameraModal()" class="cursor-pointer bg-bbsSaffron hover:bg-[#d45808] text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow transition flex items-center gap-1">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                    <span>Camera</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Parents' Request Statement -->
+                    <div class="bg-[#f8f6ee] border border-bbsGold/40 rounded-xl p-4 sm:p-5 space-y-3">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                            <div>
+                                <label class="block text-xs font-bold text-bbsNavy uppercase mb-1">We, Father's Full Name <span class="text-red-600">*</span></label>
+                                <input type="text" id="fatherName" placeholder="FATHER'S NAME IN CAPITAL LETTERS" class="form-input uppercase-input" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-bbsNavy uppercase mb-1">Mother's Full Name <span class="text-red-600">*</span></label>
+                                <input type="text" id="motherName" placeholder="MOTHER'S NAME IN CAPITAL LETTERS" class="form-input uppercase-input" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-bbsNavy uppercase mb-1">or Guardian's Full Name</label>
+                                <input type="text" id="guardianName" placeholder="GUARDIAN'S NAME IN CAPITAL LETTERS" class="form-input uppercase-input">
+                            </div>
+                        </div>
+                        <p class="text-xs sm:text-sm font-medium text-slate-700 flex flex-wrap items-center gap-1.5">
+                            <span>"...wish to admit our</span>
+                            <select id="childRelation" class="border border-bbsNavy/40 rounded px-2 py-0.5 bg-white font-bold text-bbsNavy text-xs sm:text-sm uppercase focus:outline-none">
+                                <option value="SON">SON</option>
+                                <option value="DAUGHTER">DAUGHTER</option>
+                            </select>
+                            <span>whose particulars are given below as a <strong class="text-bbsNavy">day scholar at BBS</strong>."</span>
+                        </p>
+                    </div>
+
+                    <!-- SECTION STUDENT INFORMATION -->
+                    <div class="space-y-5">
+                        <div class="border-b-2 border-bbsNavy pb-2 flex items-center justify-between">
+                            <h3 class="text-base sm:text-lg font-extrabold text-bbsNavy tracking-wide uppercase">STUDENT INFORMATION</h3>
+                            <span class="text-xs text-slate-500 font-bengali">শিক্ষার্থীর ব্যক্তিগত তথ্যাবলি</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">First Name <span class="text-red-600">*</span></label>
+                                <input type="text" id="firstName" placeholder="FIRST NAME" class="form-input uppercase-input" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Middle Name</label>
+                                <input type="text" id="middleName" placeholder="MIDDLE NAME (OPTIONAL)" class="form-input uppercase-input">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Last Name <span class="text-red-600">*</span></label>
+                                <input type="text" id="lastName" placeholder="LAST NAME / SURNAME" class="form-input uppercase-input" required>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Residential Address (Village/Town, Post Office, Police Station, District, PIN) <span class="text-red-600">*</span></label>
+                            <textarea id="address" rows="2" placeholder="ENTER FULL RESIDENTIAL ADDRESS IN CAPITAL LETTERS" class="form-input uppercase-input" required></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+                            <div class="md:col-span-3">
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Gender <span class="text-red-600">*</span></label>
+                                <div class="flex gap-3 pt-1">
+                                    <label class="flex-1 cursor-pointer border border-slate-300 rounded-lg px-3 py-2 flex items-center justify-center gap-2 bg-white hover:border-bbsNavy">
+                                        <input type="radio" name="gender" value="MALE" class="text-bbsNavy" required>
+                                        <span class="text-xs font-bold">MALE</span>
+                                    </label>
+                                    <label class="flex-1 cursor-pointer border border-slate-300 rounded-lg px-3 py-2 flex items-center justify-center gap-2 bg-white hover:border-bbsNavy">
+                                        <input type="radio" name="gender" value="FEMALE" class="text-bbsNavy">
+                                        <span class="text-xs font-bold">FEMALE</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="md:col-span-5">
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Date of Birth (DD/MM/YYYY) <span class="text-red-600">*</span></label>
+                                <input type="date" id="dob" onchange="calculateAge()" class="form-input" required>
+                                <p id="calculated-age-display" class="text-[11px] font-semibold text-bbsGreen mt-1"></p>
+                            </div>
+
+                            <div class="md:col-span-4">
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Religion <span class="text-red-600">*</span></label>
+                                <input type="text" id="religion" placeholder="E.G. HINDUISM" class="form-input uppercase-input" required>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nationality <span class="text-red-600">*</span></label>
+                                <input type="text" id="nationality" value="INDIAN" class="form-input uppercase-input" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Aadhaar No (12 Digits)</label>
+                                <input type="text" id="aadhaarNo" maxlength="14" placeholder="XXXX XXXX XXXX" oninput="formatAadhaar(this)" class="form-input font-mono">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Contact No (10 Digits) <span class="text-red-600">*</span></label>
+                                <input type="tel" id="contactNo" maxlength="10" placeholder="10-DIGIT MOBILE NUMBER" oninput="syncWhatsappIfChecked()" class="form-input font-mono" required>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <div class="flex items-center justify-between mb-1">
+                                    <label class="block text-xs font-bold text-slate-700 uppercase">WhatsApp No <span class="text-red-600">*</span></label>
+                                    <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-bbsNavy cursor-pointer">
+                                        <input type="checkbox" id="sameAsContact" onchange="syncWhatsappIfChecked()" class="rounded text-bbsSaffron">
+                                        <span>Same as Contact No</span>
+                                    </label>
+                                </div>
+                                <input type="tel" id="whatsappNo" maxlength="10" placeholder="WHATSAPP NUMBER" class="form-input font-mono" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">E-Mail Address</label>
+                                <input type="email" id="email" placeholder="parent@example.com" class="form-input">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Community <span class="text-red-600">*</span></label>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <label class="cursor-pointer border border-slate-300 rounded-lg px-3 py-2 flex items-center gap-2 bg-white hover:border-bbsNavy">
+                                    <input type="radio" name="community" value="SC / ST" required>
+                                    <span class="text-xs font-bold">SC / ST</span>
+                                </label>
+                                <label class="cursor-pointer border border-slate-300 rounded-lg px-3 py-2 flex items-center gap-2 bg-white hover:border-bbsNavy">
+                                    <input type="radio" name="community" value="OBC">
+                                    <span class="text-xs font-bold">OBC</span>
+                                </label>
+                                <label class="cursor-pointer border border-slate-300 rounded-lg px-3 py-2 flex items-center gap-2 bg-white hover:border-bbsNavy">
+                                    <input type="radio" name="community" value="GEN">
+                                    <span class="text-xs font-bold">GEN</span>
+                                </label>
+                                <label class="cursor-pointer border border-slate-300 rounded-lg px-3 py-2 flex items-center gap-2 bg-white hover:border-bbsNavy">
+                                    <input type="radio" name="community" value="OTHERS">
+                                    <span class="text-xs font-bold">OTHERS</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Languages Known <span class="text-red-600">*</span></label>
+                                <input type="text" id="languagesKnown" placeholder="E.G. BENGALI, ENGLISH, HINDI" class="form-input uppercase-input" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Mother Tongue <span class="text-red-600">*</span></label>
+                                <input type="text" id="motherTongue" placeholder="E.G. BENGALI" class="form-input uppercase-input" required>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Distance from Academy (in Kms) <span class="text-red-600">*</span></label>
+                                <input type="number" step="0.1" min="0" id="distanceKm" placeholder="E.G. 2.5" class="form-input" required>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Present School's Name and Class (If applicable)</label>
+                                <input type="text" id="presentSchool" placeholder="ENTER PREVIOUS/PRESENT SCHOOL NAME & CLASS OR 'N/A'" class="form-input uppercase-input">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DECLARATION & DIGITAL SIGNATURE SECTION -->
+                    <div class="border-t-2 border-bbsNavy pt-6 space-y-5">
+                        <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-4">
+                            <label class="flex items-start gap-3 cursor-pointer">
+                                <input type="checkbox" id="declarationCheck" class="mt-1 w-4 h-4 text-bbsSaffron rounded focus:ring-bbsSaffron" required>
+                                <span class="text-xs sm:text-sm text-slate-800 leading-relaxed font-medium">
+                                    We / I promise to abide by the rules and regulations of <strong>Bhavishyat Bharat Shikshadham (BBS)</strong> and declare that the information provided above is true and correct to the best of my knowledge and belief.
+                                    <span class="block text-xs text-slate-600 font-bengali mt-1">আমি / আমরা ভবিষ্যৎ ভারত শিক্ষাধামের সমস্ত নিয়মাবলি মেনে চলার অঙ্গীকার করছি এবং ঘোষণা করছি যে উপরে প্রদত্ত সমস্ত তথ্য আমার জ্ঞান ও বিশ্বাসমতে সম্পূর্ণ সত্য ও সঠিক।</span>
+                                </span>
+                            </label>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-end">
+                            <div class="md:col-span-3">
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Date <span class="text-red-600">*</span></label>
+                                <input type="date" id="formDate" class="form-input" required>
+                            </div>
+                            <div class="md:col-span-4">
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Place <span class="text-red-600">*</span></label>
+                                <input type="text" id="formPlace" value="KOLKATA" class="form-input uppercase-input" required>
+                            </div>
+                            <div class="md:col-span-5">
+                                <div class="flex items-center justify-between mb-1">
+                                    <label class="block text-xs font-bold text-slate-700 uppercase">Full Signature of Father / Mother / Guardian <span class="text-red-600">*</span></label>
+                                    <button type="button" onclick="clearSignaturePad()" class="text-[11px] text-red-600 hover:underline font-semibold">Clear Pad</button>
+                                </div>
+                                <div class="border-2 border-slate-300 rounded-lg bg-white overflow-hidden">
+                                    <canvas id="signature-canvas" class="w-full h-20 cursor-crosshair touch-none"></canvas>
+                                </div>
+                                <p class="text-[10px] text-slate-500 mt-0.5">Draw signature above using mouse or finger</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Buttons -->
+                    <div class="pt-4 flex flex-col sm:flex-row items-center justify-end gap-3 border-t border-slate-200">
+                        <button type="reset" onclick="resetFormState()" class="w-full sm:w-auto px-6 py-3 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-100 transition">
+                            Reset Form
+                        </button>
+                        <button type="submit" id="submit-app-btn" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-gradient-to-r from-bbsSaffron to-[#d45808] hover:from-[#d45808] hover:to-bbsBrown text-white font-extrabold text-sm shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2">
+                            <span id="submit-btn-text">Submit Admission Application</span>
+                            <svg id="submit-btn-arrow" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            <svg id="submit-btn-spinner" class="hidden animate-spin w-5 h-5 text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Form Footer Bar + Smaller Font Address Below -->
+                <div class="bg-bbsCream border-t-2 border-bbsNavy py-3.5 px-4 text-center space-y-1">
+                    <p class="text-sm sm:text-base font-extrabold text-bbsBrown tracking-wider uppercase">BHAVISHYAT BHARAT SHIKSHA O SANSKAR PARISHAD</p>
+                    <div class="text-[11px] sm:text-xs text-slate-700 leading-snug">
+                        <p>574 vip Nagar, P.S- Anandapur</p>
+                        <p>kol-700100, West Bengal</p>
+                        <p>E-mail: <a href="mailto:bbsinfo@gmail.com" class="hover:underline text-bbsNavy font-medium">bbsinfo@gmail.com</a> | Website: <a href="https://www.vbharat.org" target="_blank" class="hover:underline text-bbsGreen font-medium">www.vbharat.org</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+<!-- TAB 2: PROSPECTUS & GUIDELINES (ONLY PDF DOWNLOAD OPTION)   -->
+<!-- ========================================================= -->
+<section id="section-prospectus" class="hidden">
+    <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-8 sm:p-12 text-center">
+        <a href="BBS%20Prospectus%202027.pdf" download="BBS Prospectus 2027.pdf" class="inline-flex items-center gap-3 bg-bbsSaffron hover:bg-[#d45808] text-white font-extrabold text-sm sm:text-base px-7 py-4 rounded-xl shadow-lg hover:shadow-xl transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+            <span>Download Prospectus (PDF)</span>
+        </a>
+      </div>
+    </div>
+
+</section>
+
+    <!-- ========================================================= -->
+    <!-- CAMERA CAPTURE MODAL                                      -->
+    <!-- ========================================================= -->
+    <div id="camera-modal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white max-w-md w-full rounded-2xl shadow-2xl overflow-hidden">
+            <div class="bg-bbsNavy text-white px-5 py-3.5 flex items-center justify-between">
+                <h3 class="text-sm font-bold">Capture Student Photograph</h3>
+                <button type="button" onclick="closeCameraModal()" class="text-slate-300 hover:text-white text-lg leading-none">&times;</button>
+            </div>
+            <div class="p-4 space-y-4">
+                <div class="w-full aspect-[3/4] max-h-80 bg-black rounded-xl overflow-hidden flex items-center justify-center relative">
+                    <video id="camera-video" autoplay playsinline class="w-full h-full object-cover"></video>
+                    <canvas id="camera-canvas" class="hidden"></canvas>
+                </div>
+                <div class="flex items-center justify-end gap-2">
+                    <button type="button" onclick="closeCameraModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100">
+                        Cancel
+                    </button>
+                    <button type="button" onclick="capturePhotoFromCamera()" class="px-5 py-2 rounded-lg bg-bbsSaffron hover:bg-[#d45808] text-white text-xs font-bold shadow flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        <span>Capture Photo</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- PRINTABLE ADMISSION SLIP MODAL                            -->
+    <!-- ========================================================= -->
+    <div id="receipt-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm overflow-y-auto p-3 sm:p-6 flex items-start justify-center">
+        <div class="bg-white max-w-4xl w-full rounded-2xl shadow-2xl overflow-hidden my-4">
+            <div class="bg-bbsNavy text-white px-5 py-3 flex flex-wrap items-center justify-between gap-2 no-print">
+                <span class="text-sm font-bold flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-green-400"></span>
+                    Official Admission Form & Acknowledgment Slip
+                </span>
+                <div class="flex items-center gap-2">
+                    <button onclick="window.print()" class="bg-bbsSaffron hover:bg-[#d45808] text-white text-xs font-bold px-4 py-2 rounded-lg shadow flex items-center gap-1.5 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                        <span>Print / Save as PDF</span>
+                    </button>
+                    <button onclick="closeReceiptModal()" class="bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3 py-2 rounded-lg transition">
+                        Close
+                    </button>
+                </div>
+            </div>
+
+            <div id="printable-receipt-area" class="p-6 sm:p-8 bg-white text-slate-900 space-y-5">
+                <div class="border-b-2 border-bbsNavy pb-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-bbsBrown leading-none">BHAVISHYAT BHARAT SHIKSHADHAM</h2>
+                        <p class="text-xs font-bold text-slate-700 mt-1">(Approved by Bhavishyat Bharat Shiksha O Sanskar Parishad)</p>
+                        <p class="text-xs font-semibold text-bbsNavy">Registration No.- 00/123456/7891</p>
+                    </div>
+                    <div class="text-center sm:text-right text-[11px] leading-snug text-slate-700">
+                        <p class="font-bold text-slate-900">RAMNAGAR, P.O - HATGOBINDAPUR, P.S.- SAKTIGARH, PURBA BURDWAN</p>
+                        <p>(KALNA ROAD, NEAR - TVS SHOWROOM)</p>
+                        <p>PH NO. - 7407368789, 9733783789 | www.vbharat.org</p>
+                    </div>
+                </div>
+
+                <div class="text-center space-y-1">
+                    <h3 class="text-lg font-extrabold underline uppercase tracking-wide">APPLICATION FORM FOR ADMISSION (SESSION: JAN 2027)</h3>
+                    <p class="text-[11px] font-bold text-slate-600 uppercase">ISSUE OF THE FORM DOES NOT ENSURE ADMISSION</p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-100 border border-slate-300 px-4 py-2 rounded-lg text-xs">
+                    <div><span class="font-bold text-slate-600">Application Ref No:</span> <span id="slip-app-id" class="font-mono font-extrabold text-bbsNavy text-sm"></span></div>
+                    <div><span class="font-bold text-slate-600">Desired Class:</span> <span id="slip-class" class="font-extrabold text-bbsSaffron text-sm"></span></div>
+                    <div><span class="font-bold text-slate-600">Status:</span> <span id="slip-status" class="font-bold text-bbsGreen"></span></div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-between gap-4 items-start">
+                    <div class="flex-1 text-xs sm:text-sm leading-relaxed space-y-2 pt-1">
+                        <p>
+                            We, <strong id="slip-father" class="underline uppercase"></strong> and <strong id="slip-mother" class="underline uppercase"></strong> wish to admit our <strong id="slip-relation" class="uppercase">SON</strong> whose particulars are given below as a <strong>day scholar at BBS</strong>.
+                        </p>
+                    </div>
+                    <div class="w-28 h-32 border-2 border-slate-400 rounded flex items-center justify-center overflow-hidden shrink-0 bg-slate-50">
+                        <img id="slip-photo" src="" alt="Student Photo" class="hidden w-full h-full object-cover">
+                        <span id="slip-no-photo" class="text-[10px] text-center text-slate-500 p-1">Affix Passport Photograph</span>
+                    </div>
+                </div>
+
+                <table class="w-full border-collapse border border-slate-300 text-xs">
+                    <tbody>
+                        <tr>
+                            <td class="border border-slate-300 p-2 font-bold bg-slate-50 w-1/3">Student's Full Name</td>
+                            <td class="border border-slate-300 p-2 font-extrabold uppercase" id="slip-student-name" colspan="3"></td>
+                        </tr>
+                        <tr>
+                            <td class="border border-slate-300 p-2 font-bold bg-slate-50">Residential Address</td>
+                            <td class="border border-slate-300 p-2 uppercase" id="slip-address" colspan="3"></td>
+                        </tr>
+                        <tr>
+                            <td class="border border-slate-300 p-2 font-bold bg-slate-50">Gender</td>
+                            <td class="border border-slate-300 p-2 font-semibold" id="slip-gender"></td>
+                            <td class="border border-slate-300 p-2 font-bold bg-slate-50">Date of Birth</td>
+                            <td class="border border-slate-300 p-2 font-semibold" id="slip-dob"></td>
+                        </tr>
+                        <tr>
+                            <td class="border border-slate-300 p-2 font-bold bg-slate-50">Religion</td>
+                            <td class="border border-slate-300 p-2 uppercase" id="slip-religion"></td>
+                            <td class="border border-slate-300 p-2 font-bold bg-slate-50">Nationality</td>
+                            <td class="border border-slate-300 p-2 uppercase" id="slip-nationality"></td>
+                        </tr>
+                        <tr>
+                            <td class="border border-slate-300 p-2 font-bold bg-slate-50">Aadhaar No</td>
+                            <td class="border border-slate-300 p-2 font-mono" id="slip-aadhaar"></td>
+                            <td class="border border-slate-300 p-2 font-bold bg-slate-50">Community</td>
+                            <td class="border border-slate-300 p-2 font-semibold" id="slip-community"></td>
+                        </tr>
+                        <tr>
+                            <td class="border border-slate-300 p-2 font-bold bg-slate-50">Contact No</td>
+                            <td class="border border-slate-300 p-2 font-mono font-bold" id="slip-contact"></td>
+                            <td class="border border-slate-300 p-2 font-bold bg-slate-50">WhatsApp No</td>
+                            <td class="border border-slate-300 p-2 font-mono" id="slip-whatsapp"></td>
+                        </tr>
+                        <tr>
+                            <td class="border border-slate-300 p-2 font-bold bg-slate-50">E-Mail</td>
+                            <td class="border border-slate-300 p-2" id="slip-email"></td>
+                            <td class="border border-slate-300 p-2 font-bold bg-slate-50">Distance from Academy</td>
+                            <td class="border border-slate-300 p-2" id="slip-distance"></td>
+                        </tr>
+                        <tr>
+                            <td class="border border-slate-300 p-2 font-bold bg-slate-50">Languages Known</td>
+                            <td class="border border-slate-300 p-2 uppercase" id="slip-languages"></td>
+                            <td class="border border-slate-300 p-2 font-bold bg-slate-50">Mother Tongue</td>
+                            <td class="border border-slate-300 p-2 uppercase" id="slip-mothertongue"></td>
+                        </tr>
+                        <tr>
+                            <td class="border border-slate-300 p-2 font-bold bg-slate-50">Present School & Class</td>
+                            <td class="border border-slate-300 p-2 uppercase" id="slip-prevschool" colspan="3"></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="pt-2 space-y-4 text-xs">
+                    <p class="italic text-slate-700">
+                        "I promise to abide by the rules and regulations of Bhavishyat Bharat Shikshadham (BBS) and declare that the information provided above is true and correct to the best of my knowledge and belief."
+                    </p>
+                    <div class="flex flex-wrap items-end justify-between gap-4 pt-4">
+                        <div class="space-y-1">
+                            <p><strong>Date:</strong> <span id="slip-date"></span></p>
+                            <p><strong>Place:</strong> <span id="slip-place" class="uppercase"></span></p>
+                        </div>
+                        <div class="text-center">
+                            <img id="slip-signature-img" src="" alt="Guardian Signature" class="hidden h-12 mx-auto mb-1 object-contain">
+                            <div class="border-t border-slate-700 px-4 pt-1 font-bold text-slate-800">
+                                Full Signature of Father / Mother / Guardian
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-bbsNavyDark text-slate-300 text-xs py-6 px-4 mt-10 no-print">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-center sm:text-left">
+                <p class="font-bold text-white text-sm">BHAVISHYAT BHARAT SHIKSHADHAM (BBS)</p>
+                <p class="text-slate-400 mt-0.5">Managed by Bhavishyat Bharat Shiksha O Sanskar Parishad (Reg. No.: 00/123456/7891)</p>
+                <p class="text-slate-400">RAMNAGAR, P.O - HATGOBINDAPUR, P.S.- SAKTIGARH, PURBA BURDWAN (KALNA ROAD, NEAR - TVS SHOWROOM) | PH NO. - 7407368789, 9733783789</p>
+            </div>
+            <div class="text-center sm:text-right">
+                <p class="text-amber-300 font-semibold font-bengali">“আজকের শিক্ষার্থীই আগামী দিনের পরিবার নির্মাতা, সমাজ নির্মাতা এবং রাষ্ট্র নির্মাতা।”</p>
+                <p class="text-slate-400 mt-1">&copy; 2027 Bhavishyat Bharat Shikshadham. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const DEFAULT_GOOGLE_SCRIPT_URL = "";
+        const STORAGE_KEY = 'bbs_admission_applications_2027';
+        let uploadedPhotoDataURL = '';
+        let cameraStream = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('formDate').value = today;
+            initSignaturePad();
+
+            document.querySelectorAll('input[name="desiredClass"]').forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    document.querySelectorAll('.class-radio-card').forEach(c => {
+                        c.classList.remove('border-bbsSaffron', 'bg-bbsSaffronLight');
+                        c.classList.add('border-slate-200', 'bg-slate-50/50');
+                    });
+                    const card = e.target.closest('.class-radio-card');
+                    card.classList.remove('border-slate-200', 'bg-slate-50/50');
+                    card.classList.add('border-bbsSaffron', 'bg-bbsSaffronLight');
+
+                    const ageInfo = e.target.getAttribute('data-age');
+                    const hintBox = document.getElementById('class-age-hint');
+                    const hintText = document.getElementById('class-age-hint-text');
+                    hintText.textContent = `Selected: ${e.target.value} — Recommended Age Group as of Jan 2027: ${ageInfo}`;
+                    hintBox.classList.remove('hidden');
+                });
+            });
+
+            document.querySelectorAll('.uppercase-input').forEach(el => {
+                el.addEventListener('input', function() {
+                    const start = this.selectionStart;
+                    const end = this.selectionEnd;
+                    this.value = this.value.toUpperCase();
+                    this.setSelectionRange(start, end);
+                });
+            });
+        });
+
+        function showToast(title, message, isError = false) {
+            const box = document.getElementById('toast-box');
+            const titleEl = document.getElementById('toast-title');
+            const msgEl = document.getElementById('toast-message');
+            box.classList.remove('hidden', 'border-bbsSaffron', 'border-red-600');
+            box.classList.add(isError ? 'border-red-600' : 'border-bbsSaffron');
+            titleEl.textContent = title;
+            titleEl.className = isError ? 'font-bold text-red-700 text-sm' : 'font-bold text-bbsNavy text-sm';
+            msgEl.textContent = message;
+            setTimeout(() => box.classList.add('hidden'), 4500);
+        }
+
+        function hideToast() {
+            document.getElementById('toast-box').classList.add('hidden');
+        }
+
+        function setLanguage(lang) {
+            const enBtn = document.getElementById('lang-en-btn');
+            const bnBtn = document.getElementById('lang-bn-btn');
+            if (lang === 'bn') {
+                bnBtn.className = 'px-2 py-0.5 text-[11px] font-semibold rounded bg-bbsSaffron text-white transition font-bengali';
+                enBtn.className = 'px-2 py-0.5 text-[11px] font-semibold rounded text-slate-200 hover:text-white transition';
+            } else {
+                enBtn.className = 'px-2 py-0.5 text-[11px] font-semibold rounded bg-bbsSaffron text-white transition';
+                bnBtn.className = 'px-2 py-0.5 text-[11px] font-semibold rounded text-slate-200 hover:text-white transition font-bengali';
+            }
+            document.querySelectorAll('[data-en][data-bn]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${lang}`);
+            });
+        }
+
+        function switchTab(tabName) {
+            ['admission', 'prospectus'].forEach(name => {
+                const section = document.getElementById(`section-${name}`);
+                const btn = document.getElementById(`tab-${name}`);
+                if (name === tabName) {
+                    section.classList.remove('hidden');
+                    btn.className = 'nav-tab px-4 py-2.5 rounded-lg text-sm font-bold bg-bbsSaffron text-white shadow transition flex items-center gap-2';
+                } else {
+                    section.classList.add('hidden');
+                    btn.className = 'nav-tab px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-200 hover:bg-white/10 transition flex items-center gap-2';
+                }
+            });
+        }
+
+        function setPhotoPreview(dataUrl) {
+            uploadedPhotoDataURL = dataUrl;
+            const img = document.getElementById('photo-preview');
+            const placeholder = document.getElementById('photo-placeholder');
+            img.src = dataUrl;
+            img.classList.remove('hidden');
+            placeholder.classList.add('hidden');
+        }
+
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            if (file.size > 5 * 1024 * 1024) {
+                showToast('File Too Large', 'Please select an image smaller than 5MB.', true);
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const tempImg = new Image();
+                tempImg.onload = function() {
+                    const maxDim = 300;
+                    let width = tempImg.width;
+                    let height = tempImg.height;
+                    if (width > height) {
+                        if (width > maxDim) {
+                            height = Math.round((height * maxDim) / width);
+                            width = maxDim;
+                        }
+                    } else {
+                        if (height > maxDim) {
+                            width = Math.round((width * maxDim) / height);
+                            height = maxDim;
+                        }
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(tempImg, 0, 0, width, height);
+                    setPhotoPreview(canvas.toDataURL('image/jpeg', 0.75));
+                };
+                tempImg.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function openCameraModal() {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                showToast('Camera Unavailable', 'Camera access is not supported in this browser.', true);
+                return;
+            }
+            try {
+                cameraStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 800 } },
+                    audio: false
+                });
+                const video = document.getElementById('camera-video');
+                video.srcObject = cameraStream;
+                document.getElementById('camera-modal').classList.remove('hidden');
+            } catch (err) {
+                showToast('Camera Permission Denied', 'Please allow camera access to capture a photo.', true);
+            }
+        }
+
+        function capturePhotoFromCamera() {
+            const video = document.getElementById('camera-video');
+            const canvas = document.getElementById('camera-canvas');
+            if (!video.videoWidth || !video.videoHeight) return;
+
+            const maxDim = 300;
+            let width = video.videoWidth;
+            let height = video.videoHeight;
+            if (width > height) {
+                if (width > maxDim) {
+                    height = Math.round((height * maxDim) / width);
+                    width = maxDim;
+                }
+            } else {
+                if (height > maxDim) {
+                    width = Math.round((width * maxDim) / height);
+                    height = maxDim;
+                }
+            }
+
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0, width, height);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.75);
+            setPhotoPreview(dataUrl);
+            closeCameraModal();
+            showToast('Photo Captured', 'Student photograph captured from camera.');
+        }
+
+        function closeCameraModal() {
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(track => track.stop());
+                cameraStream = null;
+            }
+            const video = document.getElementById('camera-video');
+            if (video) video.srcObject = null;
+            document.getElementById('camera-modal').classList.add('hidden');
+        }
+
+        function calculateAge() {
+            const dobVal = document.getElementById('dob').value;
+            const display = document.getElementById('calculated-age-display');
+            if (!dobVal) {
+                display.textContent = '';
+                return;
+            }
+            const dob = new Date(dobVal);
+            const refDate = new Date('2027-01-01');
+            let years = refDate.getFullYear() - dob.getFullYear();
+            let months = refDate.getMonth() - dob.getMonth();
+            if (months < 0 || (months === 0 && refDate.getDate() < dob.getDate())) {
+                years--;
+                months += 12;
+            }
+            if (years < 0) {
+                display.textContent = 'Invalid Date of Birth for Jan 2027 session.';
+                display.className = 'text-[11px] font-semibold text-red-600 mt-1';
+            } else {
+                display.textContent = `Age as on 01 Jan 2027: ${years} Years, ${months} Months`;
+                display.className = 'text-[11px] font-semibold text-bbsGreen mt-1';
+            }
+        }
+
+        function formatAadhaar(input) {
+            let digits = input.value.replace(/\D/g, '').substring(0, 12);
+            input.value = digits.replace(/(\d{4})(?=\d)/g, '$1 ');
+        }
+
+        function syncWhatsappIfChecked() {
+            const isChecked = document.getElementById('sameAsContact').checked;
+            const contact = document.getElementById('contactNo').value;
+            const whatsapp = document.getElementById('whatsappNo');
+            if (isChecked) {
+                whatsapp.value = contact;
+                whatsapp.readOnly = true;
+                whatsapp.classList.add('bg-slate-100');
+            } else {
+                whatsapp.readOnly = false;
+                whatsapp.classList.remove('bg-slate-100');
+            }
+        }
+
+        let sigCanvas, sigCtx, isDrawing = false, hasSigned = false;
+        function initSignaturePad() {
+            sigCanvas = document.getElementById('signature-canvas');
+            sigCtx = sigCanvas.getContext('2d');
+            function resizeCanvas() {
+                const rect = sigCanvas.getBoundingClientRect();
+                sigCanvas.width = rect.width || 300;
+                sigCanvas.height = rect.height || 80;
+                sigCtx.strokeStyle = '#0f294a';
+                sigCtx.lineWidth = 2;
+                sigCtx.lineCap = 'round';
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            const getPos = (e) => {
+                const rect = sigCanvas.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return { x: clientX - rect.left, y: clientY - rect.top };
+            };
+            const startDraw = (e) => {
+                isDrawing = true;
+                hasSigned = true;
+                const pos = getPos(e);
+                sigCtx.beginPath();
+                sigCtx.moveTo(pos.x, pos.y);
+            };
+            const draw = (e) => {
+                if (!isDrawing) return;
+                e.preventDefault();
+                const pos = getPos(e);
+                sigCtx.lineTo(pos.x, pos.y);
+                sigCtx.stroke();
+            };
+            const endDraw = () => { isDrawing = false; };
+
+            sigCanvas.addEventListener('mousedown', startDraw);
+            sigCanvas.addEventListener('mousemove', draw);
+            window.addEventListener('mouseup', endDraw);
+            sigCanvas.addEventListener('touchstart', startDraw, { passive: false });
+            sigCanvas.addEventListener('touchmove', draw, { passive: false });
+            sigCanvas.addEventListener('touchend', endDraw);
+        }
+
+        function clearSignaturePad() {
+            sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+            hasSigned = false;
+        }
+
+        function fillDemoData() {
+            const ankurRadio = document.querySelector('input[name="desiredClass"][value="ANKUR"]');
+            ankurRadio.checked = true;
+            ankurRadio.dispatchEvent(new Event('change'));
+
+            document.getElementById('fatherName').value = 'SUBRATA CHATTERJEE';
+            document.getElementById('motherName').value = 'ANANYA CHATTERJEE';
+            document.getElementById('firstName').value = 'AARAV';
+            document.getElementById('lastName').value = 'CHATTERJEE';
+            document.getElementById('address').value = 'RAMNAGAR, P.O - HATGOBINDAPUR, P.S.- SAKTIGARH, PURBA BURDWAN';
+
+            const maleRadio = document.querySelector('input[name="gender"][value="MALE"]');
+            if (maleRadio) maleRadio.checked = true;
+
+            document.getElementById('dob').value = '2023-05-15';
+            calculateAge();
+            document.getElementById('religion').value = 'HINDUISM';
+            document.getElementById('nationality').value = 'INDIAN';
+            document.getElementById('aadhaarNo').value = '4512 8934 7610';
+            document.getElementById('contactNo').value = '9832145670';
+            document.getElementById('whatsappNo').value = '9832145670';
+            document.getElementById('email').value = 'subrata.sample@example.com';
+
+            const genRadio = document.querySelector('input[name="community"][value="GEN"]');
+            if (genRadio) genRadio.checked = true;
+
+            document.getElementById('languagesKnown').value = 'BENGALI, ENGLISH, HINDI';
+            document.getElementById('motherTongue').value = 'BENGALI';
+            document.getElementById('distanceKm').value = '1.5';
+            document.getElementById('presentSchool').value = 'N/A';
+            document.getElementById('declarationCheck').checked = true;
+
+            sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+            sigCtx.beginPath();
+            sigCtx.moveTo(30, 50);
+            sigCtx.quadraticCurveTo(60, 15, 90, 48);
+            sigCtx.quadraticCurveTo(120, 65, 165, 30);
+            sigCtx.stroke();
+            hasSigned = true;
+
+            showToast('Demo Data Loaded', 'Sample student details and signature have been filled in.');
+        }
+
+        function resetFormState() {
+            uploadedPhotoDataURL = '';
+            document.getElementById('photo-preview').classList.add('hidden');
+            document.getElementById('photo-placeholder').classList.remove('hidden');
+            document.getElementById('class-age-hint').classList.add('hidden');
+            document.getElementById('calculated-age-display').textContent = '';
+            document.querySelectorAll('.class-radio-card').forEach(c => {
+                c.classList.remove('border-bbsSaffron', 'bg-bbsSaffronLight');
+                c.classList.add('border-slate-200', 'bg-slate-50/50');
+            });
+            clearSignaturePad();
+            setTimeout(() => {
+                document.getElementById('formDate').value = new Date().toISOString().split('T')[0];
+                document.getElementById('nationality').value = 'INDIAN';
+                document.getElementById('formPlace').value = 'KOLKATA';
+            }, 10);
+        }
+
+        document.getElementById('bbs-admission-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const desiredClassEl = document.querySelector('input[name="desiredClass"]:checked');
+            const genderEl = document.querySelector('input[name="gender"]:checked');
+            const communityEl = document.querySelector('input[name="community"]:checked');
+            const declarationChecked = document.getElementById('declarationCheck').checked;
+
+            if (!desiredClassEl) return showToast('Validation Error', 'Please select a Desired Class for Admission.', true);
+            if (!document.getElementById('fatherName').value.trim() || !document.getElementById('motherName').value.trim()) {
+                return showToast('Validation Error', 'Please enter both Father\'s and Mother\'s Name.', true);
+            }
+            if (!document.getElementById('firstName').value.trim() || !document.getElementById('lastName').value.trim()) {
+                return showToast('Validation Error', 'Please enter Student\'s First Name and Last Name.', true);
+            }
+            if (!document.getElementById('address').value.trim() || !genderEl || !document.getElementById('dob').value || !communityEl) {
+                return showToast('Validation Error', 'Please complete Address, Gender, Date of Birth, and Community.', true);
+            }
+            const contactVal = document.getElementById('contactNo').value.trim();
+            if (!/^\d{10}$/.test(contactVal)) {
+                return showToast('Invalid Contact Number', 'Please enter a valid 10-digit mobile number.', true);
+            }
+            if (!declarationChecked) return showToast('Declaration Required', 'Please check the declaration box before submitting.', true);
+            if (!hasSigned) return showToast('Signature Required', 'Please draw the Guardian\'s signature in the signature box.', true);
+
+            const submitBtn = document.getElementById('submit-app-btn');
+            const btnText = document.getElementById('submit-btn-text');
+            const btnArrow = document.getElementById('submit-btn-arrow');
+            const btnSpinner = document.getElementById('submit-btn-spinner');
+            submitBtn.disabled = true;
+            btnText.textContent = 'Submitting Application...';
+            btnArrow.classList.add('hidden');
+            btnSpinner.classList.remove('hidden');
+
+            const appId = `BBS-2027-${Math.floor(1000 + Math.random() * 9000)}`;
+            const fullName = [
+                document.getElementById('firstName').value.trim(),
+                document.getElementById('middleName').value.trim(),
+                document.getElementById('lastName').value.trim()
+            ].filter(Boolean).join(' ').toUpperCase();
+
+            const applicationRecord = {
+                appId: appId,
+                submittedAt: new Date().toLocaleDateString('en-IN'),
+                status: 'Pending Review',
+                desiredClass: desiredClassEl.value,
+                photo: uploadedPhotoDataURL,
+                fatherName: document.getElementById('fatherName').value.trim().toUpperCase(),
+                motherName: document.getElementById('motherName').value.trim().toUpperCase(),
+                childRelation: document.getElementById('childRelation').value,
+                studentName: fullName,
+                address: document.getElementById('address').value.trim().toUpperCase(),
+                gender: genderEl.value,
+                dob: document.getElementById('dob').value,
+                ageText: document.getElementById('calculated-age-display').textContent,
+                religion: document.getElementById('religion').value.trim().toUpperCase(),
+                nationality: document.getElementById('nationality').value.trim().toUpperCase(),
+                aadhaarNo: document.getElementById('aadhaarNo').value.trim() || 'NOT PROVIDED',
+                contactNo: contactVal,
+                whatsappNo: document.getElementById('whatsappNo').value.trim(),
+                email: document.getElementById('email').value.trim() || 'N/A',
+                community: communityEl.value,
+                languagesKnown: document.getElementById('languagesKnown').value.trim().toUpperCase(),
+                motherTongue: document.getElementById('motherTongue').value.trim().toUpperCase(),
+                distanceKm: document.getElementById('distanceKm').value.trim() + ' KMS',
+                presentSchool: document.getElementById('presentSchool').value.trim().toUpperCase() || 'N/A',
+                formDate: document.getElementById('formDate').value,
+                formPlace: document.getElementById('formPlace').value.trim().toUpperCase(),
+                signatureDataURL: sigCanvas.toDataURL('image/png')
+            };
+
+            const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            existing.unshift(applicationRecord);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+
+            if (DEFAULT_GOOGLE_SCRIPT_URL) {
+                try {
+                    await fetch(DEFAULT_GOOGLE_SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(applicationRecord)
+                    });
+                } catch (err) {
+                    console.error('Cloud sync error:', err);
+                }
+            }
+
+            submitBtn.disabled = false;
+            btnText.textContent = 'Submit Admission Application';
+            btnArrow.classList.remove('hidden');
+            btnSpinner.classList.add('hidden');
+
+            showToast('Application Submitted!', `Reference ID: ${appId}. You can now print your admission slip.`);
+            openReceiptModal(applicationRecord);
+        });
+
+        function openReceiptModal(record) {
+            document.getElementById('slip-app-id').textContent = record.appId;
+            document.getElementById('slip-class').textContent = record.desiredClass;
+            document.getElementById('slip-status').textContent = record.status;
+            document.getElementById('slip-father').textContent = record.fatherName;
+            document.getElementById('slip-mother').textContent = record.motherName;
+            document.getElementById('slip-relation').textContent = record.childRelation || 'SON / DAUGHTER';
+            document.getElementById('slip-student-name').textContent = record.studentName;
+            document.getElementById('slip-address').textContent = record.address;
+            document.getElementById('slip-gender').textContent = record.gender;
+            document.getElementById('slip-dob').textContent = record.dob.split('-').reverse().join('/');
+            document.getElementById('slip-religion').textContent = record.religion;
+            document.getElementById('slip-nationality').textContent = record.nationality;
+            document.getElementById('slip-aadhaar').textContent = record.aadhaarNo;
+            document.getElementById('slip-community').textContent = record.community;
+            document.getElementById('slip-contact').textContent = record.contactNo;
+            document.getElementById('slip-whatsapp').textContent = record.whatsappNo;
+            document.getElementById('slip-email').textContent = record.email;
+            document.getElementById('slip-distance').textContent = record.distanceKm;
+            document.getElementById('slip-languages').textContent = record.languagesKnown;
+            document.getElementById('slip-mothertongue').textContent = record.motherTongue;
+            document.getElementById('slip-prevschool').textContent = record.presentSchool;
+            document.getElementById('slip-date').textContent = record.formDate.split('-').reverse().join('/');
+            document.getElementById('slip-place').textContent = record.formPlace;
+
+            const photoImg = document.getElementById('slip-photo');
+            const noPhoto = document.getElementById('slip-no-photo');
+            if (record.photo) {
+                photoImg.src = record.photo;
+                photoImg.classList.remove('hidden');
+                noPhoto.classList.add('hidden');
+            } else {
+                photoImg.classList.add('hidden');
+                noPhoto.classList.remove('hidden');
+            }
+
+            const sigImg = document.getElementById('slip-signature-img');
+            if (record.signatureDataURL) {
+                sigImg.src = record.signatureDataURL;
+                sigImg.classList.remove('hidden');
+            } else {
+                sigImg.classList.add('hidden');
+            }
+
+            document.getElementById('receipt-modal').classList.remove('hidden');
+        }
+
+        function closeReceiptModal() {
+            document.getElementById('receipt-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

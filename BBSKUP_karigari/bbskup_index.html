@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="VBlogo 5.png" />
+    <title>ভবিষ্যৎ ভারত শিল্প ও কারিগরি উন্নয়ন পরিষদ | BBSKUP</title>
+    <meta name="description" content="Promoting technical skills, cottage industries, employment generation, and industrial self-reliance." />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts: Baloo Da 2, Noto Sans Bengali, Hind Siliguri & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        indNavy: '#0c2340',
+                        indNavyDark: '#061324',
+                        indSaffron: '#d97706',
+                        indGold: '#c8963e',
+                        indRust: '#7c2d12',
+                        indCream: '#faf7f0'
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans Bengali"', '"Hind Siliguri"', '"Inter"', 'sans-serif'],
+                        display: ['"Baloo Da 2"', '"Noto Sans Bengali"', '"Inter"', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            background-color: #faf7f0;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Baloo Da 2', 'Noto Sans Bengali', 'Inter', sans-serif;
+            line-height: 1.3;
+        }
+
+        .industrial-grid {
+            background-image:
+                linear-gradient(to right, rgba(12, 35, 64, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(200, 150, 62, 0.05) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+
+        .card-lift {
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+
+        .card-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 32px -12px rgba(12, 35, 64, 0.16);
+            border-color: #c8963e;
+        }
+
+        .input-field {
+            width: 100%;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 0.75rem;
+            padding: 0.68rem 0.95rem;
+            background-color: #ffffff;
+            color: #0f172a;
+            font-size: 0.95rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #c8963e;
+            box-shadow: 0 0 0 3px rgba(200, 150, 62, 0.2);
+        }
+    </style>
+</head>
+<body class="industrial-grid selection:bg-indSaffron selection:text-white">
+
+    <!-- Top Strip -->
+    <div class="bg-indNavyDark text-amber-100 text-xs py-2 px-4 border-b border-indGold/35">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold text-amber-300">উদ্যোগিনং পুরুষসিংহমুপৈতি লক্ষ্মীঃ</span>
+                <span class="hidden sm:inline text-slate-500">|</span>
+                <span class="hidden md:inline text-amber-50/90"
+                      data-bn="কারিগরি দক্ষতা • কুটির শিল্প • কর্মসংস্থান • স্বনির্ভরতা"
+                      data-en="Technical Skills • Cottage Industries • Employment • Self-Reliance">
+                    কারিগরি দক্ষতা • কুটির শিল্প • কর্মসংস্থান • স্বনির্ভরতা
+                </span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+                <span class="flex flex-wrap items-center gap-1.5 text-amber-200 font-medium">
+                    <i class="fa-solid fa-phone text-[11px] text-amber-400"></i>
+                    <a href="tel:8637044973" class="hover:text-white transition">8637044973</a>
+                    <span>/</span>
+                    <a href="tel:7076003840" class="hover:text-white transition">7076003840</a>
+                    <span>/</span>
+                    <a href="tel:8167584409" class="hover:text-white transition">8167584409</a>
+                </span>
+
+                <div class="inline-flex rounded-lg bg-indNavy p-0.5 border border-slate-700">
+                    <button id="btn-bn" type="button" onclick="setLang('bn')"
+                            class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-indSaffron text-white transition cursor-pointer">
+                        বাংলা
+                    </button>
+                    <button id="btn-en" type="button" onclick="setLang('en')"
+                            class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold text-slate-300 hover:text-white transition cursor-pointer">
+                        English
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-40 bg-indNavy/95 backdrop-blur-md text-white shadow-md border-b border-indGold/35">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+            <a href="#hero" class="flex items-center gap-3 group">
+                <div class="w-12 h-12 rounded-full bg-white p-0.5 border-2 border-indGold shadow overflow-hidden shrink-0 flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <img src="VBlogo 5.png" alt="BBSKUP Logo"
+                         class="w-full h-full object-contain rounded-full"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                    <span class="hidden w-full h-full items-center justify-center font-bold text-indNavy text-xs">BBSKUP</span>
+                </div>
+                <div>
+                    <div class="font-display font-bold text-sm sm:text-base text-white group-hover:text-amber-300 transition"
+                         data-bn="ভবিষ্যৎ ভারত শিল্প ও কারিগরি উন্নয়ন পরিষদ"
+                         data-en="Bhavishyat Bharat Shilpa O Karigari Unnayan Parishad">
+                        ভবিষ্যৎ ভারত শিল্প ও কারিগরি উন্নয়ন পরিষদ
+                    </div>
+                    <div class="text-[11px] text-amber-300 font-medium tracking-wide">
+                        BBSKUP • Bhavishyat Bharat Shilpa O Karigari Unnayan Parishad
+                    </div>
+                </div>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold">
+                <a href="#pillars" class="hover:text-amber-300 transition" data-bn="মূল ভিত্তি" data-en="Core Pillars">মূল ভিত্তি</a>
+                <a href="#programs" class="hover:text-amber-300 transition" data-bn="কর্মসূচি ও ক্লাস্টার" data-en="Programs & Clusters">কর্মসূচি ও ক্লাস্টার</a>
+                <a href="#register" class="hover:text-amber-300 transition" data-bn="নিবন্ধন" data-en="Registration">নিবন্ধন</a>
+                <a href="#head-office" class="hover:text-amber-300 transition" data-bn="হেড অফিস" data-en="Head Office">হেড অফিস</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <a href="#register"
+                   class="bg-indSaffron hover:bg-amber-600 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow transition"
+                   data-bn="আবেদন করুন" data-en="Apply Now">
+                    আবেদন করুন
+                </a>
+                <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation"
+                        class="lg:hidden p-2.5 rounded-xl bg-indNavyDark border border-slate-700 text-amber-300 hover:border-indGold transition cursor-pointer">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-indNavyDark border-t border-slate-800 px-4 py-3 space-y-1.5 text-sm font-semibold">
+            <a href="#pillars" class="mobile-link block px-3 py-2 rounded-lg hover:bg-indNavy text-amber-50" data-bn="মূল ভিত্তি" data-en="Core Pillars">মূল ভিত্তি</a>
+            <a href="#programs" class="mobile-link block px-3 py-2 rounded-lg hover:bg-indNavy text-amber-50" data-bn="কর্মসূচি ও ক্লাস্টার" data-en="Programs & Clusters">কর্মসূচি ও ক্লাস্টার</a>
+            <a href="#register" class="mobile-link block px-3 py-2 rounded-lg hover:bg-indNavy text-amber-50" data-bn="নিবন্ধন" data-en="Registration">নিবন্ধন</a>
+            <a href="#head-office" class="mobile-link block px-3 py-2 rounded-lg hover:bg-indNavy text-amber-50" data-bn="হেড অফিস" data-en="Head Office">হেড অফিস</a>
+        </div>
+    </header>
+
+    <!-- 1. Hero Section -->
+    <section id="hero" class="relative overflow-hidden bg-gradient-to-br from-indNavy via-indRust to-indNavyDark text-white py-14 sm:py-20">
+        <!-- Decorative Gear SVG Watermark -->
+        <div class="absolute -right-24 -bottom-24 w-96 h-96 opacity-10 pointer-events-none">
+            <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="100" r="72" stroke="#fbbf24" stroke-width="14" stroke-dasharray="22 14" />
+                <circle cx="100" cy="100" r="42" stroke="#ffffff" stroke-width="6" />
+            </svg>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 bg-white/10 border border-amber-300/35 text-amber-200 px-4 py-1.5 rounded-full text-xs font-semibold">
+                    <i class="fa-solid fa-gears"></i>
+                    <span>উদ্যোগিনং পুরুষসিংহমুপৈতি লক্ষ্মীঃ</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white"
+                    data-bn="ভবিষ্যৎ ভারত শিল্প ও কারিগরি উন্নয়ন পরিষদ"
+                    data-en="Bhavishyat Bharat Shilpa O Karigari Unnayan Parishad">
+                    ভবিষ্যৎ ভারত শিল্প ও কারিগরি উন্নয়ন পরিষদ
+                </h1>
+
+                <p class="text-base sm:text-lg text-amber-50/95 max-w-2xl mx-auto lg:mx-0 leading-relaxed"
+                   data-bn="কারিগরি দক্ষতা, কুটির শিল্প, কর্মসংস্থান সৃষ্টি এবং শিল্পক্ষেত্রে আত্মনির্ভরতা প্রসারে নিবেদিত।"
+                   data-en="Promoting technical skills, cottage industries, employment generation, and industrial self-reliance.">
+                    কারিগরি দক্ষতা, কুটির শিল্প, কর্মসংস্থান সৃষ্টি এবং শিল্পক্ষেত্রে আত্মনির্ভরতা প্রসারে নিবেদিত।
+                </p>
+
+                <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
+                    <a href="#programs"
+                       class="bg-indSaffron hover:bg-amber-600 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition text-sm inline-flex items-center gap-2">
+                        <i class="fa-solid fa-industry"></i>
+                        <span data-bn="কর্মসূচি ও ক্লাস্টার দেখুন" data-en="Explore Programs">কর্মসূচি ও ক্লাস্টার দেখুন</span>
+                    </a>
+                    <a href="#register"
+                       class="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold px-6 py-3.5 rounded-xl transition text-sm inline-flex items-center gap-2">
+                        <i class="fa-solid fa-file-signature"></i>
+                        <span data-bn="প্রশিক্ষণ ও অনুদানের আবেদন" data-en="Apply for Training / Grants">প্রশিক্ষণ ও অনুদানের আবেদন</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Hero Emblem Card -->
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="bg-gradient-to-b from-[#fffdf8] to-[#f4ece0] text-slate-900 rounded-3xl p-7 shadow-2xl border-4 border-indGold/80 max-w-sm w-full text-center space-y-4">
+                    <div class="w-40 h-40 mx-auto rounded-full bg-white p-1.5 border-2 border-indGold shadow-inner overflow-hidden flex items-center justify-center">
+                        <img src="VBlogo 5.png" alt="BBSKUP Emblem"
+                             class="w-full h-full object-contain rounded-full"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                        <span class="hidden w-full h-full items-center justify-center font-bold text-indNavy text-lg">BBSKUP</span>
+                    </div>
+                    <div>
+                        <h2 class="text-lg font-extrabold text-indRust">BBSKUP</h2>
+                        <p class="text-xs font-bold text-indNavy uppercase tracking-wide mt-0.5">
+                            Bhavishyat Bharat Shilpa O Karigari Unnayan Parishad
+                        </p>
+                        <p class="text-xs text-indSaffron font-bold mt-1.5">
+                            উদ্যোগিনং পুরুষসিংহমুপৈতি লক্ষ্মীঃ
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Core Pillars (4 Cards) -->
+    <section id="pillars" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="text-center max-w-3xl mx-auto space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-indRust bg-amber-50 px-3.5 py-1 rounded-full border border-indGold/40"
+                  data-bn="মূল ভিত্তি" data-en="Core Pillars">মূল ভিত্তি</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-indNavy"
+                data-bn="দক্ষতা, কারিগরি ও স্বনির্ভরতার চার স্তম্ভ"
+                data-en="Four Pillars of Industrial & Craft Growth">
+                দক্ষতা, কারিগরি ও স্বনির্ভরতার চার স্তম্ভ
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm card-lift space-y-3">
+                <div class="w-12 h-12 rounded-xl bg-amber-50 text-indSaffron flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-screwdriver-wrench"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-indNavy"
+                    data-bn="কারিগরি ও বৃত্তিমূলক দক্ষতা"
+                    data-en="Technical & Vocational Skills">
+                    কারিগরি ও বৃত্তিমূলক দক্ষতা
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed"
+                   data-bn="ইলেকট্রিক্যাল, মেকানিক্যাল, সিএনসি ও আধুনিক ট্রেড প্রশিক্ষণের মাধ্যমে দক্ষ কারিগর তৈরি।"
+                   data-en="Hands-on trade training across electrical, mechanical, CNC, and modern workshop disciplines.">
+                    ইলেকট্রিক্যাল, মেকানিক্যাল, সিএনসি ও আধুনিক ট্রেড প্রশিক্ষণের মাধ্যমে দক্ষ কারিগর তৈরি।
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm card-lift space-y-3">
+                <div class="w-12 h-12 rounded-xl bg-orange-50 text-indRust flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-wheat-awn"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-indNavy"
+                    data-bn="কুটির শিল্প ও এমএসএমই ক্লাস্টার"
+                    data-en="Cottage & MSME Clusters">
+                    কুটির শিল্প ও এমএসএমই ক্লাস্টার
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed"
+                   data-bn="তাঁত, মৃৎশিল্প, বয়ন ও ক্ষুদ্র উৎপাদন ক্লাস্টারগুলোর মানোন্নয়ন ও বাজার সংযোগ।"
+                   data-en="Upgrading handloom, pottery, textile, and micro-manufacturing clusters with market linkages.">
+                    তাঁত, মৃৎশিল্প, বয়ন ও ক্ষুদ্র উৎপাদন ক্লাস্টারগুলোর মানোন্নয়ন ও বাজার সংযোগ।
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm card-lift space-y-3">
+                <div class="w-12 h-12 rounded-xl bg-blue-50 text-indNavy flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-indNavy"
+                    data-bn="কর্মসংস্থান ও উদ্যোক্তা উন্নয়ন"
+                    data-en="Employment & Entrepreneurship">
+                    কর্মসংস্থান ও উদ্যোক্তা উন্নয়ন
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed"
+                   data-bn="যুবসমাজের জন্য আত্মকর্মসংস্থান, মেন্টরশিপ ও ক্ষুদ্র উদ্যোগ গঠনে সার্বিক সহায়তা।"
+                   data-en="Self-employment pathways, mentorship, and enterprise incubation for youth and artisans.">
+                    যুবসমাজের জন্য আত্মকর্মসংস্থান, মেন্টরশিপ ও ক্ষুদ্র উদ্যোগ গঠনে সার্বিক সহায়তা।
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm card-lift space-y-3">
+                <div class="w-12 h-12 rounded-xl bg-yellow-50 text-indGold flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-indNavy"
+                    data-bn="শিল্পক্ষেত্রে আত্মনির্ভরতা"
+                    data-en="Industrial Self-Reliance">
+                    শিল্পক্ষেত্রে আত্মনির্ভরতা
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed"
+                   data-bn="স্থানীয় কাঁচামাল ও দেশীয় যন্ত্রপাতির ব্যবহার বাড়িয়ে টেকসই অর্থনৈতিক ভিত্তি গড়ে তোলা।"
+                   data-en="Strengthening domestic value chains with local materials, tooling, and sustainable manufacturing.">
+                    স্থানীয় কাঁচামাল ও দেশীয় যন্ত্রপাতির ব্যবহার বাড়িয়ে টেকসই অর্থনৈতিক ভিত্তি গড়ে তোলা।
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Interactive Programs & Clusters Matrix -->
+    <section id="programs" class="py-16 bg-white border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-indRust bg-amber-50 px-3 py-1 rounded-full"
+                          data-bn="প্রশিক্ষণ ও ক্লাস্টার ম্যাট্রিক্স" data-en="Programs & Clusters Matrix">
+                        প্রশিক্ষণ ও ক্লাস্টার ম্যাট্রিক্স
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-indNavy mt-2"
+                        data-bn="সক্রিয় কর্মসূচি ও জেলাভিত্তিক হাব"
+                        data-en="Active Programs & District Hubs">
+                        সক্রিয় কর্মসূচি ও জেলাভিত্তিক হাব
+                    </h2>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" data-filter="all" onclick="filterPrograms('all')"
+                            class="prog-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indNavy text-white transition cursor-pointer"
+                            data-bn="সকল কর্মসূচি" data-en="All Programs">
+                        সকল কর্মসূচি
+                    </button>
+                    <button type="button" data-filter="skill" onclick="filterPrograms('skill')"
+                            class="prog-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer"
+                            data-bn="দক্ষতা ও আইটিআই হাব" data-en="Skill & ITI Hubs">
+                        দক্ষতা ও আইটিআই হাব
+                    </button>
+                    <button type="button" data-filter="cottage" onclick="filterPrograms('cottage')"
+                            class="prog-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer"
+                            data-bn="কুটির ও কারুশিল্প ক্লাস্টার" data-en="Cottage & Craft Clusters">
+                        কুটির ও কারুশিল্প ক্লাস্টার
+                    </button>
+                    <button type="button" data-filter="grant" onclick="filterPrograms('grant')"
+                            class="prog-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer"
+                            data-bn="স্টার্টআপ ও অনুদান সেল" data-en="Startup & Grant Cells">
+                        স্টার্টআপ ও অনুদান সেল
+                    </button>
+                </div>
+            </div>
+
+            <div id="programs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Artisan, Trainee & Cluster Registration Form -->
+    <section id="register" class="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl p-7 sm:p-10 border border-slate-200 shadow-lg space-y-6">
+            <div class="text-center space-y-1.5">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-indNavy"
+                    data-bn="কারিগর, প্রশিক্ষণার্থী ও ক্লাস্টার নিবন্ধন"
+                    data-en="Artisan, Trainee & Cluster Registration">
+                    কারিগর, প্রশিক্ষণার্থী ও ক্লাস্টার নিবন্ধন
+                </h2>
+                <p class="text-sm text-slate-600"
+                   data-bn="কারিগরি প্রশিক্ষণ, কুটির শিল্প ক্লাস্টার বা অনুদানের জন্য নিচের ফর্মটি পূরণ করুন।"
+                   data-en="Submit your details for technical training, cottage cluster onboarding, or grant assistance.">
+                    কারিগরি প্রশিক্ষণ, কুটির শিল্প ক্লাস্টার বা অনুদানের জন্য নিচের ফর্মটি পূরণ করুন।
+                </p>
+            </div>
+
+            <form id="bbskup-form" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="reg-name" class="block text-sm font-bold text-indNavy mb-1" data-bn="নাম *" data-en="Full Name *">নাম *</label>
+                        <input id="reg-name" type="text" required placeholder="পূর্ণ নাম লিখুন" class="input-field" />
+                    </div>
+                    <div>
+                        <label for="reg-phone" class="block text-sm font-bold text-indNavy mb-1" data-bn="ফোন নম্বর *" data-en="Phone Number *">ফোন নম্বর *</label>
+                        <input id="reg-phone" type="tel" required pattern="[0-9]{10}" maxlength="10" placeholder="১০ সংখ্যার মোবাইল নম্বর" class="input-field" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="reg-category" class="block text-sm font-bold text-indNavy mb-1" data-bn="বিভাগ *" data-en="Category *">বিভাগ *</label>
+                        <select id="reg-category" class="input-field">
+                            <option value="Skill & ITI Hub">Skill &amp; ITI Hub (দক্ষতা ও কারিগরি)</option>
+                            <option value="Cottage & Craft Cluster">Cottage &amp; Craft Cluster (কুটির ও কারুশিল্প)</option>
+                            <option value="Startup & Grant Cell">Startup &amp; Grant Cell (স্টার্টআপ ও অনুদান)</option>
+                            <option value="Master Trainer / Mentor">Master Trainer / Mentor (প্রশিক্ষক)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="reg-district" class="block text-sm font-bold text-indNavy mb-1" data-bn="জেলা *" data-en="District *">জেলা *</label>
+                        <input id="reg-district" type="text" required placeholder="যেমন: কলকাতা / পূর্ব বর্ধমান" class="input-field" />
+                    </div>
+                </div>
+
+                <div>
+                    <label for="reg-details" class="block text-sm font-bold text-indNavy mb-1" data-bn="বিস্তারিত বিবরণ *" data-en="Details *">বিস্তারিত বিবরণ *</label>
+                    <textarea id="reg-details" rows="3" required placeholder="আপনার দক্ষতা, ইউনিটের ধরন বা প্রয়োজন লিখুন..." class="input-field"></textarea>
+                </div>
+
+                <button type="submit"
+                        class="bg-indRust hover:bg-amber-900 text-white font-bold px-7 py-3 rounded-xl shadow transition text-sm inline-flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span data-bn="আবেদন জমা দিন" data-en="Submit Registration">আবেদন জমা দিন</span>
+                </button>
+            </form>
+
+            <!-- Inline Confirmation Toast (No alert()) -->
+            <div id="bbskup-toast" class="hidden p-4 rounded-xl bg-amber-50 border border-indGold text-indNavy text-sm font-semibold flex items-start gap-3">
+                <i class="fa-solid fa-circle-check text-emerald-600 text-lg mt-0.5"></i>
+                <p id="bbskup-toast-text">ধন্যবাদ! আপনার আবেদন সফলভাবে গৃহীত হয়েছে।</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Footer Head Office Block -->
+    <footer id="head-office" class="bg-indNavyDark text-slate-200 pt-12 pb-8 px-4 border-t-4 border-indGold">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pb-8 border-b border-slate-800">
+            <div class="lg:col-span-4 flex items-center gap-4">
+                <div class="w-16 h-16 rounded-full bg-white p-1 border-2 border-indGold shrink-0 overflow-hidden flex items-center justify-center">
+                    <img src="VBlogo 5.png" alt="BBSKUP Logo"
+                         class="w-full h-full object-contain rounded-full"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                    <span class="hidden w-full h-full items-center justify-center font-bold text-indNavy text-xs">BBSKUP</span>
+                </div>
+                <div>
+                    <h3 class="text-base font-extrabold text-white">ভবিষ্যৎ ভারত শিল্প ও কারিগরি উন্নয়ন পরিষদ</h3>
+                    <p class="text-xs text-amber-300 tracking-wide">BBSKUP</p>
+                </div>
+            </div>
+
+            <div class="lg:col-span-8 text-xs sm:text-sm space-y-1.5 text-amber-50">
+                <p><strong>কেন্দ্রীয় যোগাযোগ:</strong> ৫৭৪ ভিআইপি নগর, আনন্দপুর, কলকাতা - ৭০০১০০</p>
+                <p>
+                    <strong>ফোন:</strong>
+                    <a href="tel:8637044973" class="hover:text-amber-300 transition">৮৬৩৭০৪৪৯৭৩</a> /
+                    <a href="tel:7076003840" class="hover:text-amber-300 transition">৭০৭৬০০৩৮৪০</a> /
+                    <a href="tel:8167584409" class="hover:text-amber-300 transition">৮১৬৭৫৮৪৪০৯</a>
+                </p>
+                <p>
+                    <strong>ই-মেইল:</strong> <a href="mailto:bbsinfo@gmail.com" class="hover:text-amber-300 transition">bbsinfo@gmail.com</a>
+                    <span class="mx-2 text-slate-500">|</span>
+                    <strong>ওয়েব:</strong> <a href="https://www.vbharat.org" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:underline">www.vbharat.org</a>
+                </p>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto pt-6 text-center text-xs text-slate-400">
+            © ২০২৬ ভবিষ্যৎ ভারত শিল্প ও কারিগরি উন্নয়ন পরিষদ (BBSKUP)। সর্বস্বত্ব সংরক্ষিত।
+        </div>
+    </footer>
+
+    <script>
+        const PROGRAMS = [
+            {
+                cat: 'skill',
+                badgeBn: 'দক্ষতা ও আইটিআই হাব',
+                badgeEn: 'Skill & ITI Hub',
+                titleBn: 'ইন্ডাস্ট্রিয়াল ইলেকট্রিশিয়ান ও সিএনসি প্রশিক্ষণ',
+                titleEn: 'Industrial Electrician & CNC Trade Hub',
+                hubBn: 'কলকাতা ও দুর্গাপুর হাব',
+                hubEn: 'Kolkata & Durgapur Hubs',
+                intakeBn: 'আসন: ১২০ | মেয়াদ: ৬ মাস',
+                intakeEn: 'Intake: 120 | Duration: 6 Months'
+            },
+            {
+                cat: 'cottage',
+                badgeBn: 'কুটির ও কারুশিল্প ক্লাস্টার',
+                badgeEn: 'Cottage & Craft Cluster',
+                titleBn: 'তাঁত, জামদানি ও মৃৎশিল্প আধুনিকায়ন ক্লাস্টার',
+                titleEn: 'Handloom, Weave & Pottery Modernization',
+                hubBn: 'নদীয়া ও বাঁকুড়া ক্লাস্টার',
+                hubEn: 'Nadia & Bankura Clusters',
+                intakeBn: 'ইউনিট: ৮৫ | বাজার সংযোগসহ',
+                intakeEn: 'Units: 85 | Market Linked'
+            },
+            {
+                cat: 'grant',
+                badgeBn: 'স্টার্টআপ ও অনুদান সেল',
+                badgeEn: 'Startup & Grant Cell',
+                titleBn: 'স্বনির্ভর ক্ষুদ্র উদ্যোগ ও যন্ত্রপাতি অনুদান',
+                titleEn: 'Micro-Enterprise & Machinery Seed Cell',
+                hubBn: 'আঞ্চলিক শাখাসমূহ (পশ্চিমবঙ্গ)',
+                hubEn: 'Regional Cells (West Bengal)',
+                intakeBn: 'আবেদন খোলা | মেন্টরশিপ অন্তর্ভুক্ত',
+                intakeEn: 'Open Intake | Mentorship Included'
+            },
+            {
+                cat: 'skill',
+                badgeBn: 'দক্ষতা ও আইটিআই হাব',
+                badgeEn: 'Skill & ITI Hub',
+                titleBn: 'সোলার টেকনিশিয়ান ও স্মার্ট মেইনটেন্যান্স',
+                titleEn: 'Solar Technician & Smart Maintenance',
+                hubBn: 'বর্ধমান ও শিলিগুড়ি হাব',
+                hubEn: 'Bardhaman & Siliguri Hubs',
+                intakeBn: 'আসন: ৯০ | ব্যবহারিক ল্যাব',
+                intakeEn: 'Intake: 90 | Practical Lab'
+            },
+            {
+                cat: 'cottage',
+                badgeBn: 'কুটির ও কারুশিল্প ক্লাস্টার',
+                badgeEn: 'Cottage & Craft Cluster',
+                titleBn: 'বাঁশ, বেত ও খাদ্য প্রক্রিয়াকরণ সমবায়',
+                titleEn: 'Bamboo, Cane & Agro-Processing Co-op',
+                hubBn: 'বীরভূম ও মেদিনীপুর ক্লাস্টার',
+                hubEn: 'Birbhum & Medinipur Clusters',
+                intakeBn: 'ইউনিট: ৬৪ | প্যাকেজিং সহায়তা',
+                intakeEn: 'Units: 64 | Packaging Support'
+            },
+            {
+                cat: 'grant',
+                badgeBn: 'স্টার্টআপ ও অনুদান সেল',
+                badgeEn: 'Startup & Grant Cell',
+                titleBn: 'মহিলা কারিগর ও স্বনির্ভর গোষ্ঠী তহবিল',
+                titleEn: 'Women Artisans & SHG Capital Desk',
+                hubBn: 'কলকাতা কেন্দ্রীয় সেল',
+                hubEn: 'Kolkata Central Desk',
+                intakeBn: 'পর্যায়ক্রমিক অনুমোদন',
+                intakeEn: 'Rolling Cohort Review'
+            }
+        ];
+
+        let currentLang = 'bn';
+        let currentFilter = 'all';
+
+        function renderPrograms() {
+            const grid = document.getElementById('programs-grid');
+            const list = currentFilter === 'all'
+                ? PROGRAMS
+                : PROGRAMS.filter(p => p.cat === currentFilter);
+
+            grid.innerHTML = list.map(item => `
+                <div class="bg-indCream rounded-2xl p-6 border border-indGold/35 card-lift flex flex-col justify-between space-y-4">
+                    <div class="space-y-2.5">
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-indRust">
+                            ${currentLang === 'bn' ? item.badgeBn : item.badgeEn}
+                        </span>
+                        <h3 class="text-lg font-extrabold text-indNavy">
+                            ${currentLang === 'bn' ? item.titleBn : item.titleEn}
+                        </h3>
+                        <p class="text-sm text-slate-600 flex items-center gap-2">
+                            <i class="fa-solid fa-location-dot text-indSaffron"></i>
+                            <span>${currentLang === 'bn' ? item.hubBn : item.hubEn}</span>
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-amber-200/70 text-xs font-bold text-indNavy flex items-center gap-2">
+                        <i class="fa-solid fa-users-gear text-indRust"></i>
+                        <span>${currentLang === 'bn' ? item.intakeBn : item.intakeEn}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterPrograms(cat) {
+            currentFilter = cat;
+            document.querySelectorAll('.prog-tab').forEach(btn => {
+                const active = btn.getAttribute('data-filter') === cat;
+                btn.className = active
+                    ? 'prog-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indNavy text-white transition cursor-pointer'
+                    : 'prog-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer';
+            });
+            renderPrograms();
+        }
+
+        function setLang(lang) {
+            currentLang = lang;
+            const btnBn = document.getElementById('btn-bn');
+            const btnEn = document.getElementById('btn-en');
+
+            if (lang === 'en') {
+                btnEn.className = 'px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-indSaffron text-white transition cursor-pointer';
+                btnBn.className = 'px-2.5 py-0.5 rounded-md text-[11px] font-semibold text-slate-300 hover:text-white transition cursor-pointer';
+            } else {
+                btnBn.className = 'px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-indSaffron text-white transition cursor-pointer';
+                btnEn.className = 'px-2.5 py-0.5 rounded-md text-[11px] font-semibold text-slate-300 hover:text-white transition cursor-pointer';
+            }
+
+            document.querySelectorAll('[data-bn][data-en]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${lang}`);
+            });
+
+            renderPrograms();
+        }
+
+        // Mobile Drawer
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileMenu.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Registration Form (No alert())
+        const form = document.getElementById('bbskup-form');
+        const toast = document.getElementById('bbskup-toast');
+        const toastText = document.getElementById('bbskup-toast-text');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value.trim();
+            const category = document.getElementById('reg-category').value;
+            const district = document.getElementById('reg-district').value.trim();
+
+            toastText.textContent = currentLang === 'bn'
+                ? `ধন্যবাদ ${name}! “${category}” (${district}) বিভাগে আপনার নিবন্ধন গৃহীত হয়েছে।`
+                : `Thank you, ${name}. Your registration under "${category}" (${district}) has been received.`;
+            toast.classList.remove('hidden');
+            form.reset();
+        });
+
+        renderPrograms();
+    </script>
+</body>
+</html>

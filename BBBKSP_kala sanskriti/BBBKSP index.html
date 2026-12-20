@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="VBlogo 3.png" />
+    <title>ভবিষ্যৎ ভারত ভারতীয় কলা ও সংস্কৃতি পরিষদ | BBBKSP</title>
+    <meta name="description" content="Preserving Sanatan values, Indian traditional arts, music, cultural heritage, and moral refinement — BBBKSP" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bbsNavy: '#0f294a',
+                        bbsNavyDark: '#08172b',
+                        bbsSaffron: '#d97706',
+                        bbsSaffronLight: '#fff7ed',
+                        bbsGold: '#c8963e',
+                        bbsMaroon: '#7c2d12',
+                        bbsCream: '#fcfaf2'
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans Bengali', 'Hind Siliguri', 'Plus Jakarta Sans', 'sans-serif'],
+                        displayBn: ['Baloo Da 2', 'Noto Sans Bengali', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            background-color: #fcfaf2;
+            color: #1e293b;
+            font-family: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+        }
+        h1, h2, h3, h4, .font-display-bn {
+            font-family: 'Baloo Da 2', 'Noto Sans Bengali', sans-serif;
+            line-height: 1.35;
+        }
+        .glass-nav {
+            background: rgba(15, 41, 74, 0.96);
+            backdrop-filter: blur(10px);
+        }
+        .card-hover {
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 28px -10px rgba(15, 41, 74, 0.16);
+            border-color: #c8963e;
+        }
+        .form-input {
+            width: 100%;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 0.7rem;
+            padding: 0.65rem 0.9rem;
+            font-size: 0.95rem;
+            background-color: #ffffff;
+            transition: all 0.2s ease;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #c8963e;
+            box-shadow: 0 0 0 3px rgba(200, 150, 62, 0.18);
+        }
+    </style>
+</head>
+<body class="selection:bg-bbsSaffron selection:text-white">
+
+    <!-- Top Strip -->
+    <div class="bg-bbsNavyDark text-amber-100 text-xs py-2 px-4 border-b border-bbsGold/30">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="text-amber-300 font-bold">সংস্কৃতি পরম বৈভবম্</span>
+                <span class="text-slate-500 hidden sm:inline">|</span>
+                <span data-en="Sanatan Values • Traditional Arts • Music • Cultural Heritage"
+                      data-bn="সনাতন মূল্যবোধ • ঐতিহ্যবাহী কলা • সংগীত • সাংস্কৃতিক ঐতিহ্য">
+                    সনাতন মূল্যবোধ • ঐতিহ্যবাহী কলা • সংগীত • সাংস্কৃতিক ঐতিহ্য
+                </span>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+                <span class="flex flex-wrap items-center gap-1.5 text-amber-200 font-medium">
+                    <i class="fa-solid fa-phone text-[11px] text-amber-300"></i>
+                    <a href="tel:7076003840" class="hover:text-white transition">7076003840</a>
+                    <span>/</span>
+                    <a href="tel:8167584409" class="hover:text-white transition">8167584409</a>
+                </span>
+                <div class="inline-flex rounded-lg bg-bbsNavy p-0.5 border border-slate-700">
+                    <button id="btn-bn" onclick="setLang('bn')" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-bbsSaffron text-white transition">বাংলা</button>
+                    <button id="btn-en" onclick="setLang('en')" class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold text-slate-300 hover:text-white transition">English</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Navbar -->
+    <header class="sticky top-0 z-40 glass-nav text-white shadow-md border-b border-bbsGold/30">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+            <a href="#home" class="flex items-center gap-3 group">
+                <div class="w-12 h-12 rounded-full bg-white p-0.5 border-2 border-bbsGold shadow overflow-hidden shrink-0 flex items-center justify-center">
+                    <img src="VBlogo 3.png" alt="ভবিষ্যৎ ভারত ভারতীয় কলা ও সংস্কৃতি পরিষদ লোগো"
+                         class="w-full h-full object-contain rounded-full"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                    <span class="hidden w-full h-full items-center justify-center font-extrabold text-bbsNavy text-xs">BBBKSP</span>
+                </div>
+                <div>
+                    <div class="font-extrabold text-sm sm:text-base tracking-tight text-white group-hover:text-amber-300 transition">
+                        ভবিষ্যৎ ভারত ভারতীয় কলা ও সংস্কৃতি পরিষদ
+                    </div>
+                    <div class="text-[11px] text-amber-200 font-medium tracking-wide">
+                        Bhavishyat Bharat Bharatiya Kala O Sanskriti Parishad
+                    </div>
+                </div>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-5 text-sm font-semibold">
+                <a href="#pillars" class="hover:text-amber-300 transition" data-en="Pillars" data-bn="মূল ভিত্তি">মূল ভিত্তি</a>
+                <a href="#events" class="hover:text-amber-300 transition" data-en="Events" data-bn="কর্মসূচি">কর্মসূচি</a>
+                <a href="#register" class="hover:text-amber-300 transition" data-en="Register" data-bn="নিবন্ধন">নিবন্ধন</a>
+                <a href="#head-office" class="hover:text-amber-300 transition" data-en="Head Office" data-bn="হেড অফিস">হেড অফিস</a>
+            </nav>
+
+            <a href="#register" class="bg-bbsSaffron hover:bg-amber-600 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow transition">
+                <span data-en="Join Parishad" data-bn="যুক্ত হোন">যুক্ত হোন</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-br from-bbsNavy via-bbsMaroon to-bbsNavyDark text-white">
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-amber-400/15 blur-3xl pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+            <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 bg-white/10 border border-amber-300/30 text-amber-200 px-3.5 py-1.5 rounded-full text-xs font-semibold">
+                    <i class="fa-solid fa-om"></i>
+                    <span data-en="BBBKSP • Cultural & Moral Heritage Portal" data-bn="BBBKSP • সাংস্কৃতিক ও নৈতিক ঐতিহ্য পোর্টাল">
+                        BBBKSP • সাংস্কৃতিক ও নৈতিক ঐতিহ্য পোর্টাল
+                    </span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight"
+                    data-en="Bhavishyat Bharat Bharatiya Kala O Sanskriti Parishad"
+                    data-bn="ভবিষ্যৎ ভারত ভারতীয় কলা ও সংস্কৃতি পরিষদ">
+                    ভবিষ্যৎ ভারত ভারতীয় কলা ও সংস্কৃতি পরিষদ
+                </h1>
+
+                <p class="text-sm sm:text-base text-amber-50 max-w-2xl mx-auto lg:mx-0 leading-relaxed"
+                   data-en="Preserving Sanatan values, Indian traditional arts, music, cultural heritage, and moral refinement."
+                   data-bn="সনাতন মূল্যবোধ, ভারতীয় ঐতিহ্যবাহী কলা, সংগীত, সাংস্কৃতিক ঐতিহ্য ও নৈতিক উৎকর্ষ সংরক্ষণে নিবেদিত।">
+                    সনাতন মূল্যবোধ, ভারতীয় ঐতিহ্যবাহী কলা, সংগীত, সাংস্কৃতিক ঐতিহ্য ও নৈতিক উৎকর্ষ সংরক্ষণে নিবেদিত।
+                </p>
+
+                <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                    <a href="#pillars" class="bg-bbsSaffron hover:bg-amber-600 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition text-sm">
+                        কলা ও সংস্কৃতি বিভাগ
+                    </a>
+                    <a href="#register" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-6 py-3.5 rounded-xl transition text-sm">
+                        শিল্পী ও শিক্ষার্থী আবেদন
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="bg-gradient-to-b from-[#fffdf7] to-[#f5efe2] text-slate-900 rounded-3xl p-7 shadow-2xl border-4 border-bbsGold/70 max-w-sm w-full text-center space-y-4">
+                    <div class="w-40 h-40 mx-auto rounded-full bg-white p-1.5 border-2 border-bbsGold shadow-inner overflow-hidden flex items-center justify-center">
+                        <img src="VBlogo 3.png" alt="BBBKSP লোগো" class="w-full h-full object-contain rounded-full" />
+                    </div>
+                    <div>
+                        <h2 class="text-lg font-extrabold text-bbsMaroon">BBBKSP</h2>
+                        <p class="text-xs font-bold text-bbsNavy uppercase tracking-wide mt-0.5">Bhavishyat Bharat Bharatiya Kala O Sanskriti Parishad</p>
+                        <p class="text-xs text-bbsSaffron font-bold mt-1">সংস্কৃতি পরম বৈভবম্</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pillars -->
+    <section id="pillars" class="py-14 max-w-7xl mx-auto px-4 space-y-10">
+        <div class="text-center max-w-3xl mx-auto space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-bbsMaroon bg-amber-50 px-3.5 py-1 rounded-full border border-bbsGold/40">
+                আমাদের অঙ্গীকার
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-bbsNavy">কলা, সংগীত ও নৈতিক ঐতিহ্য</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm card-hover space-y-3">
+                <div class="w-12 h-12 rounded-xl bg-amber-50 text-bbsSaffron flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-music"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-bbsNavy">ভারতীয় সংগীত ও নৃত্য</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    শাস্ত্রীয় সংগীত, যন্ত্রসংগীত, লোকগান ও ঐতিহ্যবাহী নৃত্যকলার চর্চা, প্রশিক্ষণ ও মঞ্চায়ন।
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm card-hover space-y-3">
+                <div class="w-12 h-12 rounded-xl bg-orange-50 text-bbsMaroon flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-palette"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-bbsNavy">ঐতিহ্যবাহী কলা ও চিত্রকলা</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    পটচিত্র, আলপনা, ভাস্কর্য ও গ্রামীণ কারুশিল্পের সংরক্ষণ এবং নতুন প্রজন্মের কাছে তুলে ধরা।
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm card-hover space-y-3">
+                <div class="w-12 h-12 rounded-xl bg-blue-50 text-bbsNavy flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-book-open-reader"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-bbsNavy">সনাতন মূল্যবোধ ও সাহিত্য</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    ভারতীয় দর্শন, সংস্কৃত ও বাংলা সাহিত্যচর্চা, পাঠচক্র এবং নৈতিক শিক্ষার প্রসার।
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm card-hover space-y-3">
+                <div class="w-12 h-12 rounded-xl bg-yellow-50 text-bbsGold flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-bbsNavy">নৈতিক উৎকর্ষ ও উৎসব</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    আন্তঃশাখা সাংস্কৃতিক প্রতিযোগিতা, গুণীজন সম্মাননা ও ঐতিহ্যবাহী উৎসব আয়োজন।
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Schedule -->
+    <section id="events" class="py-14 bg-white border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-bbsMaroon bg-bbsSaffronLight px-3 py-1 rounded-full">
+                        সাংস্কৃতিক পঞ্জিকা
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-bbsNavy mt-2">আসন্ন আয়োজন ও কর্মশালা</h2>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterEvents('all', this)" class="ev-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-bbsNavy text-white">সকল আয়োজন</button>
+                    <button onclick="filterEvents('music', this)" class="ev-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">সংগীত ও নৃত্য</button>
+                    <button onclick="filterEvents('art', this)" class="ev-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">কলা ও লোকশিল্প</button>
+                    <button onclick="filterEvents('heritage', this)" class="ev-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">সংস্কৃতি ও কর্মশালা</button>
+                </div>
+            </div>
+
+            <div id="events-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- Registration Form -->
+    <section id="register" class="py-14 max-w-4xl mx-auto px-4">
+        <div class="bg-white rounded-3xl p-7 sm:p-10 border border-slate-200 shadow-lg space-y-6">
+            <div class="text-center space-y-1.5">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-bbsNavy">শিল্পী, শিক্ষক বা শিক্ষার্থী নিবন্ধন</h2>
+                <p class="text-sm text-slate-600">কলা, সংগীত বা সাংস্কৃতিক কর্মশালায় যুক্ত হতে নিচের ফর্মটি পূরণ করুন।</p>
+            </div>
+
+            <form id="kala-form" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-bbsNavy mb-1">নাম *</label>
+                        <input type="text" required placeholder="পূর্ণ নাম লিখুন" class="form-input" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-bbsNavy mb-1">মোবাইল নম্বর *</label>
+                        <input type="tel" required placeholder="১০ সংখ্যার নম্বর" class="form-input" />
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-bbsNavy mb-1">বিভাগ</label>
+                        <select class="form-input">
+                            <option>শাস্ত্রীয় সংগীত ও নৃত্য</option>
+                            <option>চিত্রকলা ও লোকশিল্প</option>
+                            <option>সনাতন মূল্যবোধ ও সাহিত্যচর্চা</option>
+                            <option>আয়োজক / স্বেচ্ছাসেবক</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-bbsNavy mb-1">জেলা / শাখা</label>
+                        <input type="text" placeholder="যেমন: কলকাতা / পূর্ব বর্ধমান" class="form-input" />
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-bbsNavy mb-1">অভিজ্ঞতা বা মন্তব্য *</label>
+                    <textarea rows="3" required placeholder="আপনার কলা বা সাংস্কৃতিক আগ্রহের কথা লিখুন..." class="form-input"></textarea>
+                </div>
+                <button type="submit" class="bg-bbsMaroon hover:bg-amber-900 text-white font-bold px-7 py-3 rounded-xl shadow transition text-sm">
+                    আবেদন জমা দিন
+                </button>
+            </form>
+
+            <div id="kala-toast" class="hidden p-4 rounded-xl bg-amber-50 border border-bbsGold text-bbsNavy text-sm font-semibold">
+                ধন্যবাদ! আপনার নিবন্ধন আবেদন গৃহীত হয়েছে। পরিষদের সাংস্কৃতিক টিম শীঘ্রই যোগাযোগ করবে।
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer with Head Office Details -->
+    <footer id="head-office" class="bg-bbsNavyDark text-slate-200 pt-12 pb-8 px-4 border-t-4 border-bbsGold">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pb-8 border-b border-slate-800">
+            <div class="lg:col-span-4 flex items-center gap-4">
+                <div class="w-16 h-16 rounded-full bg-white p-1 border-2 border-bbsGold shrink-0 overflow-hidden">
+                    <img src="VBlogo 3.png" alt="BBBKSP লোগো" class="w-full h-full object-contain rounded-full" />
+                </div>
+                <div>
+                    <h3 class="text-base font-extrabold text-white">ভবিষ্যৎ ভারত ভারতীয় কলা ও সংস্কৃতি পরিষদ</h3>
+                    <p class="text-xs text-amber-300 tracking-wide">BBBKSP</p>
+                </div>
+            </div>
+
+            <div class="lg:col-span-8 text-xs sm:text-sm space-y-1.5 text-amber-50">
+                <p><strong>কেন্দ্রীয় যোগাযোগ:</strong> ৫৭৪ ভিআইপি নগর, আনন্দপুর, কলকাতা - ৭০০১০০</p>
+                <p>
+                    <strong>ফোন:</strong>
+                    <a href="tel:7076003840" class="hover:text-amber-300 transition">৭০৭৬০০৩৮৪০</a> /
+                    <a href="tel:8167584409" class="hover:text-amber-300 transition">৮১৬৭৫৮৪৪০৯</a>
+                </p>
+                <p>
+                    <strong>ই-মেইল:</strong> <a href="mailto:bbsinfo@gmail.com" class="hover:text-amber-300 transition">bbsinfo@gmail.com</a>
+                    <span class="mx-2 text-slate-500">|</span>
+                    <strong>ওয়েব:</strong> <a href="https://www.vbharat.org" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:underline">www.vbharat.org</a>
+                </p>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto pt-6 text-center text-xs text-slate-400">
+            © ২০২৬ ভবিষ্যৎ ভারত ভারতীয় কলা ও সংস্কৃতি পরিষদ। সর্বস্বত্ব সংরক্ষিত।
+        </div>
+    </footer>
+
+    <script>
+        const EVENTS = [
+            { cat: 'music', title: 'শাস্ত্রীয় সংগীত ও ভক্তিমূলক সন্ধ্যা', loc: 'আনন্দপুর, কলকাতা', date: 'আগামী শনিবার' },
+            { cat: 'art', title: 'পটচিত্র ও ঐতিহ্যবাহী লোকশিল্প প্রদর্শনী', loc: 'বোলপুর ও বর্ধমান', date: 'মাসের তৃতীয় রবিবার' },
+            { cat: 'heritage', title: 'সনাতন মূল্যবোধ ও নৈতিক শিক্ষা পাঠচক্র', loc: 'আঞ্চলিক শাখাসমূহ', date: 'প্রতি মাসের প্রথম রবিবার' }
+        ];
+
+        function renderEvents(category = 'all') {
+            const grid = document.getElementById('events-grid');
+            const list = category === 'all' ? EVENTS : EVENTS.filter(e => e.cat === category);
+            grid.innerHTML = list.map(ev => `
+                <div class="bg-bbsCream rounded-2xl p-6 border border-bbsGold/30 space-y-2 card-hover">
+                    <div class="text-xs font-bold text-bbsMaroon uppercase">${ev.date}</div>
+                    <h3 class="text-lg font-extrabold text-bbsNavy">${ev.title}</h3>
+                    <p class="text-sm text-slate-600"><i class="fa-solid fa-location-dot mr-1.5 text-bbsSaffron"></i>${ev.loc}</p>
+                </div>
+            `).join('');
+        }
+
+        function filterEvents(category, btn) {
+            document.querySelectorAll('.ev-tab').forEach(el => {
+                el.className = 'ev-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
+            });
+            btn.className = 'ev-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-bbsNavy text-white';
+            renderEvents(category);
+        }
+
+        function setLang(lang) {
+            const btnBn = document.getElementById('btn-bn');
+            const btnEn = document.getElementById('btn-en');
+            if (lang === 'en') {
+                btnEn.className = 'px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-bbsSaffron text-white transition';
+                btnBn.className = 'px-2.5 py-0.5 rounded-md text-[11px] font-semibold text-slate-300 hover:text-white transition';
+            } else {
+                btnBn.className = 'px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-bbsSaffron text-white transition';
+                btnEn.className = 'px-2.5 py-0.5 rounded-md text-[11px] font-semibold text-slate-300 hover:text-white transition';
+            }
+            document.querySelectorAll('[data-en][data-bn]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${lang}`);
+            });
+        }
+
+        document.getElementById('kala-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('kala-toast').classList.remove('hidden');
+            this.reset();
+        });
+
+        renderEvents();
+    </script>
+</body>
+</html>

@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="VBlogo 4.png" />
+    <title>BBVGP | Bhavishyat Bharat Vigyan Gaveshana Parishad</title>
+    <meta name="description" content="Fostering indigenous science, technology, innovation, and self-reliant research labs in Bharat." />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts: Space Grotesk, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#050811',
+                        quantum: '#0b1326',
+                        panel: '#0f1b33',
+                        cyanGlow: '#22d3ee',
+                        goldPulse: '#f59e0b',
+                        amberCore: '#fbbf24',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        :root {
+            --bg-obsidian: #050811;
+            --cyan-glow: #22d3ee;
+            --gold-pulse: #f59e0b;
+        }
+
+        body {
+            background-color: var(--bg-obsidian);
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Subtle quantum grid overlay */
+        .quantum-grid {
+            background-image:
+                linear-gradient(to right, rgba(34, 211, 238, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+
+        /* Glassmorphism panels */
+        .glass-card {
+            background: rgba(15, 27, 51, 0.72);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(34, 211, 238, 0.45);
+            box-shadow: 0 20px 45px -18px rgba(34, 211, 238, 0.22);
+        }
+
+        .neon-border-gold {
+            box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35), 0 0 35px -10px rgba(245, 158, 11, 0.35);
+        }
+
+        .telemetry-dot {
+            animation: pulseGlow 2.2s infinite ease-in-out;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(1.25); }
+        }
+
+        .input-tech {
+            width: 100%;
+            background: rgba(5, 8, 17, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            border-radius: 0.75rem;
+            padding: 0.7rem 0.95rem;
+            color: #f8fafc;
+            font-size: 0.92rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .input-tech:focus {
+            outline: none;
+            border-color: #22d3ee;
+            box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.16);
+        }
+    </style>
+</head>
+<body class="quantum-grid selection:bg-cyan-400 selection:text-slate-950">
+
+    <!-- Top Telemetry Status Bar -->
+    <div class="bg-slate-950/95 border-b border-cyan-500/20 text-[11px] sm:text-xs font-mono text-slate-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-3">
+                <span class="inline-flex items-center gap-1.5 text-cyan-300">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 telemetry-dot"></span>
+                    GRID ONLINE // BHARAT R&amp;D NETWORK
+                </span>
+                <span class="hidden md:inline text-slate-600">|</span>
+                <span class="text-amber-300/90 hidden md:inline">VIGYANAM BRAHMA</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-slate-300">
+                <a href="tel:+918637044973" class="hover:text-cyan-300 transition">+91 8637044973</a>
+                <span class="text-slate-600">/</span>
+                <a href="tel:+917076003840" class="hover:text-cyan-300 transition">7076003840</a>
+                <span class="text-slate-600">/</span>
+                <a href="tel:+918167584409" class="hover:text-cyan-300 transition">8167584409</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Navigation -->
+    <header class="sticky top-0 z-50 bg-obsidian/85 backdrop-blur-xl border-b border-slate-800/90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+            <a href="#hero" class="flex items-center gap-3 group">
+                <div class="w-12 h-12 rounded-full bg-white p-0.5 border-2 border-amber-400/90 shadow-lg overflow-hidden shrink-0 flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <img src="VBlogo 4.png" alt="BBVGP Emblem"
+                         class="w-full h-full object-contain rounded-full"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                    <span class="hidden w-full h-full items-center justify-center font-mono font-bold text-slate-950 text-xs">BBVGP</span>
+                </div>
+                <div>
+                    <div class="font-display font-bold text-sm sm:text-base tracking-wide text-white group-hover:text-cyan-300 transition">
+                        Bhavishyat Bharat Vigyan Gaveshana Parishad
+                    </div>
+                    <div class="font-mono text-[10px] tracking-[0.2em] text-amber-400 uppercase">
+                        Indigenous Science &amp; Deep-Tech Council
+                    </div>
+                </div>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
+                <a href="#divisions" class="hover:text-cyan-300 transition">Research Labs</a>
+                <a href="#publications" class="hover:text-cyan-300 transition">Missions &amp; Papers</a>
+                <a href="#grants" class="hover:text-cyan-300 transition">Grants &amp; Fellowships</a>
+                <a href="#contact" class="hover:text-cyan-300 transition">Contact</a>
+            </nav>
+
+            <div class="flex items-center gap-2.5">
+                <a href="#grants" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-display font-bold text-xs sm:text-sm shadow-lg shadow-cyan-500/20 transition">
+                    Apply for Grant
+                </a>
+                <button id="mobile-toggle" type="button" aria-label="Toggle Menu"
+                        class="lg:hidden p-2.5 rounded-xl bg-panel border border-slate-700 text-cyan-300 hover:border-cyan-400 transition">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-nav" class="hidden lg:hidden bg-quantum border-t border-slate-800 px-4 py-4 space-y-2 text-sm font-medium">
+            <a href="#divisions" class="block px-3 py-2 rounded-lg hover:bg-panel text-slate-200">Research Labs</a>
+            <a href="#publications" class="block px-3 py-2 rounded-lg hover:bg-panel text-slate-200">Missions &amp; Papers</a>
+            <a href="#grants" class="block px-3 py-2 rounded-lg hover:bg-panel text-slate-200">Grants &amp; Fellowships</a>
+            <a href="#contact" class="block px-3 py-2 rounded-lg hover:bg-panel text-slate-200">Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Section with Neural Canvas & Banner Showcase -->
+    <section id="hero" class="relative overflow-hidden border-b border-slate-800/80">
+        <!-- Animated Neural Particle Canvas -->
+        <canvas id="neural-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-45 z-10"></canvas>
+
+        <!-- Atmospheric Banner Background -->
+        <div class="absolute inset-0 z-0">
+            <img src="image_banner Vb Vig.jpg" alt="BBVGP Deep Science Banner"
+                 class="w-full h-full object-cover object-center opacity-35 scale-105"
+                 onerror="this.style.display='none';" />
+            <div class="absolute inset-0 bg-gradient-to-b from-obsidian/85 via-obsidian/75 to-obsidian"></div>
+        </div>
+
+        <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/35 text-cyan-300 font-mono text-xs uppercase tracking-wider">
+                    <i class="fa-solid fa-atom"></i>
+                    <span>Sovereign R&amp;D Architecture • BBVGP</span>
+                </div>
+
+                <h1 class="font-display text-3xl sm:text-5xl xl:text-6xl font-bold tracking-tight text-white leading-[1.12]">
+                    Bhavishyat Bharat <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-200 to-amber-300">Vigyan Gaveshana</span> Parishad
+                </h1>
+
+                <p class="text-base sm:text-xl text-slate-200 max-w-2xl leading-relaxed font-normal">
+                    Fostering indigenous science, technology, innovation, and self-reliant research labs in Bharat.
+                </p>
+
+                <div class="flex flex-wrap gap-3.5 pt-1">
+                    <a href="#divisions" class="px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-display font-bold text-sm shadow-lg shadow-amber-500/20 transition inline-flex items-center gap-2">
+                        <span>Explore Research Labs</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                    <a href="#publications" class="px-6 py-3.5 rounded-xl glass-card text-cyan-200 hover:text-white font-semibold text-sm transition inline-flex items-center gap-2">
+                        <i class="fa-solid fa-microscope"></i>
+                        <span>Missions &amp; Publications</span>
+                    </a>
+                </div>
+
+                <!-- Visual Banner Preview Card -->
+                <div class="pt-3">
+                    <div class="glass-card rounded-2xl overflow-hidden border border-cyan-400/25 max-w-xl">
+                        <div class="px-4 py-2 bg-slate-950/80 border-b border-slate-800 flex items-center justify-between text-[11px] font-mono text-slate-400">
+                            <span class="text-cyan-300">4K LAB FEED</span>
+                        </div>
+                        <img src="image_banner Vb Vig.jpg" alt="Bhavishyat Bharat Vigyan Gaveshana Parishad Banner"
+                             class="w-full h-44 sm:h-52 object-cover"
+                             onerror="this.parentElement.style.display='none';" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Emblem Card -->
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="glass-card neon-border-gold rounded-3xl p-8 max-w-sm w-full text-center space-y-5 relative">
+                    <div class="absolute top-4 right-4 font-mono text-[10px] text-amber-300/80 border border-amber-400/30 px-2 py-0.5 rounded">
+                        VERIFIED
+                    </div>
+                    <div class="w-44 h-44 mx-auto rounded-full bg-white p-2 border-2 border-amber-400 shadow-2xl overflow-hidden flex items-center justify-center">
+                        <img src="VBlogo 4.png" alt="Bhavishyat Bharat Vigyan Gaveshana Parishad Logo"
+                             class="w-full h-full object-contain rounded-full"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                        <span class="hidden w-full h-full items-center justify-center font-mono font-extrabold text-slate-950 text-xl">BBVGP</span>
+                    </div>
+                    <div class="space-y-1">
+                        <h2 class="font-display text-xl font-bold text-white">BBVGP Directorate</h2>
+                        <p class="font-mono text-xs text-amber-300 tracking-widest uppercase">Vigyanam Brahma</p>
+                        <p class="text-xs text-slate-400 pt-1">
+                            Next-generation sovereign laboratories, open-science compute clusters, and frontier engineering.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 pt-3 border-t border-slate-700/70 font-mono text-xs">
+                        <div class="bg-obsidian/70 rounded-xl p-3 border border-slate-800">
+                            <div class="text-cyan-300 font-bold text-base">06</div>
+                            <div class="text-slate-400">Core Divisions</div>
+                        </div>
+                        <div class="bg-obsidian/70 rounded-xl p-3 border border-slate-800">
+                            <div class="text-amber-300 font-bold text-base">100%</div>
+                            <div class="text-slate-400">Swadeshi Focus</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Telemetry Metrics Strip -->
+    <section class="bg-quantum/90 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-2 lg:grid-cols-4 gap-4 font-mono">
+            <div class="glass-card rounded-2xl p-4">
+                <div class="text-[11px] text-slate-400 uppercase">Active Lab Nodes</div>
+                <div id="metric-nodes" class="text-2xl sm:text-3xl font-bold text-cyan-300 mt-1">48</div>
+                <div class="text-[11px] text-emerald-400 mt-0.5">+6 commissioning Q1</div>
+            </div>
+            <div class="glass-card rounded-2xl p-4">
+                <div class="text-[11px] text-slate-400 uppercase">Compute Coherence</div>
+                <div id="metric-compute" class="text-2xl sm:text-3xl font-bold text-amber-300 mt-1">99.4%</div>
+                <div class="text-[11px] text-cyan-300/80 mt-0.5">Quantum-AI Telemetry</div>
+            </div>
+            <div class="glass-card rounded-2xl p-4">
+                <div class="text-[11px] text-slate-400 uppercase">Patent Filings</div>
+                <div id="metric-patents" class="text-2xl sm:text-3xl font-bold text-white mt-1">312</div>
+                <div class="text-[11px] text-amber-300/80 mt-0.5">Indigenous IP Registry</div>
+            </div>
+            <div class="glass-card rounded-2xl p-4">
+                <div class="text-[11px] text-slate-400 uppercase">Fellowship Grants</div>
+                <div id="metric-grants" class="text-2xl sm:text-3xl font-bold text-emerald-300 mt-1">1,280</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">Researchers &amp; Scholars</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Research Labs & Divisions Explorer -->
+    <section id="divisions" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+                <div class="font-mono text-xs text-cyan-300 uppercase tracking-widest">Division Explorer</div>
+                <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-1">Research Labs &amp; Divisions</h2>
+            </div>
+            <p class="text-sm text-slate-400 max-w-md">
+                Select any research division to inspect its sovereign mandate, active infrastructure, and readiness tier.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Division Selector Cards -->
+            <div id="division-list" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Active Division Inspector -->
+            <div id="division-inspector" class="lg:col-span-5 glass-card rounded-3xl p-7 border border-cyan-400/35 space-y-5 sticky top-24">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Filterable Research Publications & Missions Matrix -->
+    <section id="publications" class="py-16 sm:py-24 bg-quantum/60 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                <div>
+                    <div class="font-mono text-xs text-amber-300 uppercase tracking-widest">Knowledge Matrix</div>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-1">Research Publications &amp; Missions</h2>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" data-filter="all" onclick="setMissionFilter('all')"
+                            class="mission-btn px-3.5 py-2 rounded-xl font-mono text-xs font-semibold bg-cyan-400 text-slate-950 transition cursor-pointer">
+                        All Tracks
+                    </button>
+                    <button type="button" data-filter="Quantum & AI" onclick="setMissionFilter('Quantum & AI')"
+                            class="mission-btn px-3.5 py-2 rounded-xl font-mono text-xs font-semibold bg-panel text-slate-300 border border-slate-700 hover:border-cyan-400 transition cursor-pointer">
+                        Quantum &amp; AI
+                    </button>
+                    <button type="button" data-filter="Semiconductors" onclick="setMissionFilter('Semiconductors')"
+                            class="mission-btn px-3.5 py-2 rounded-xl font-mono text-xs font-semibold bg-panel text-slate-300 border border-slate-700 hover:border-cyan-400 transition cursor-pointer">
+                        Semiconductors
+                    </button>
+                    <button type="button" data-filter="Bio & Energy" onclick="setMissionFilter('Bio & Energy')"
+                            class="mission-btn px-3.5 py-2 rounded-xl font-mono text-xs font-semibold bg-panel text-slate-300 border border-slate-700 hover:border-cyan-400 transition cursor-pointer">
+                        Bio &amp; Energy
+                    </button>
+                    <button type="button" data-filter="Aerospace" onclick="setMissionFilter('Aerospace')"
+                            class="mission-btn px-3.5 py-2 rounded-xl font-mono text-xs font-semibold bg-panel text-slate-300 border border-slate-700 hover:border-cyan-400 transition cursor-pointer">
+                        Aerospace
+                    </button>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-3xl overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-950/80 border-b border-slate-800 font-mono text-xs text-cyan-300 uppercase">
+                                <th class="py-4 px-5">Code</th>
+                                <th class="py-4 px-5">Mission / Publication Title</th>
+                                <th class="py-4 px-5">Track</th>
+                                <th class="py-4 px-5">TRL</th>
+                                <th class="py-4 px-5">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="missions-tbody" class="divide-y divide-slate-800/80 text-sm">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Grant / Fellowship / Lab Collaboration Portal -->
+    <section id="grants" class="py-16 sm:py-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass-card rounded-3xl p-7 sm:p-12 border border-slate-700/80 space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <div class="font-mono text-xs text-cyan-300 uppercase tracking-widest">Funding &amp; Alliances</div>
+                <h2 class="font-display text-2xl sm:text-4xl font-bold text-white">Grant, Fellowship &amp; Lab Collaboration</h2>
+                <p class="text-sm sm:text-base text-slate-400">
+                    Submit proposals for indigenous research grants, doctoral fellowships, or institutional lab partnerships.
+                </p>
+            </div>
+
+            <form id="grant-form" class="space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="applicant-name" class="block font-mono text-xs text-slate-300 uppercase mb-1.5">Principal Investigator / Name *</label>
+                        <input id="applicant-name" type="text" required placeholder="Dr. Ananya Sen" class="input-tech" />
+                    </div>
+                    <div>
+                        <label for="applicant-email" class="block font-mono text-xs text-slate-300 uppercase mb-1.5">Institutional Email *</label>
+                        <input id="applicant-email" type="email" required placeholder="researcher@institution.in" class="input-tech" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label for="program-type" class="block font-mono text-xs text-slate-300 uppercase mb-1.5">Program Track *</label>
+                        <select id="program-type" class="input-tech">
+                            <option value="Research Grant">Research Grant</option>
+                            <option value="Doctoral Fellowship">Doctoral Fellowship</option>
+                            <option value="Lab Collaboration">Lab Collaboration</option>
+                            <option value="Hardware Prototype Seed">Hardware Prototype Seed</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="division-select" class="block font-mono text-xs text-slate-300 uppercase mb-1.5">Target Division *</label>
+                        <select id="division-select" class="input-tech">
+                            <option value="Quantum & AI Systems">Quantum &amp; AI Systems</option>
+                            <option value="Indigenous Semiconductors & Photonics">Indigenous Semiconductors &amp; Photonics</option>
+                            <option value="Bio-Engineering & Genomics">Bio-Engineering &amp; Genomics</option>
+                            <option value="Aerospace & Propulsion">Aerospace &amp; Propulsion</option>
+                            <option value="Clean Energy & Materials">Clean Energy &amp; Materials</option>
+                            <option value="Self-Reliant Lab Network">Self-Reliant Lab Network</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="applicant-phone" class="block font-mono text-xs text-slate-300 uppercase mb-1.5">Contact Phone *</label>
+                        <input id="applicant-phone" type="tel" required placeholder="+91 98XXXXXXXX" class="input-tech" />
+                    </div>
+                </div>
+
+                <div>
+                    <label for="proposal-abstract" class="block font-mono text-xs text-slate-300 uppercase mb-1.5">Proposal Abstract &amp; Objectives *</label>
+                    <textarea id="proposal-abstract" rows="4" required placeholder="Outline your indigenous methodology, expected deliverables, and lab requirements..." class="input-tech"></textarea>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+                    <span class="font-mono text-xs text-slate-400">Encrypted Portal Submission • Reference ID Generated Instantly</span>
+                    <button type="submit" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-display font-bold text-sm shadow-lg transition inline-flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Transmit Proposal</span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Live Confirmation Panel (No alert()) -->
+            <div id="grant-confirmation" class="hidden rounded-2xl bg-emerald-950/70 border border-emerald-400/40 p-5 text-emerald-100 flex items-start gap-3.5">
+                <i class="fa-solid fa-circle-check text-emerald-400 text-xl mt-0.5"></i>
+                <div class="space-y-1 text-sm">
+                    <div class="font-display font-bold text-white">Proposal Logged in BBVGP Review Queue</div>
+                    <p id="grant-confirmation-text" class="text-emerald-200/90"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sleek Footer -->
+    <footer id="contact" class="bg-slate-950 border-t border-slate-800 text-slate-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div class="lg:col-span-5 flex items-start gap-4">
+                <div class="w-16 h-16 rounded-full bg-white p-1 border-2 border-amber-400 shrink-0 overflow-hidden">
+                    <img src="VBlogo 4.png" alt="BBVGP Logo" class="w-full h-full object-contain rounded-full"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                    <span class="hidden w-full h-full items-center justify-center font-mono font-bold text-slate-950 text-xs">BBVGP</span>
+                </div>
+                <div class="space-y-1.5">
+                    <h3 class="font-display text-lg font-bold text-white">Bhavishyat Bharat Vigyan Gaveshana Parishad</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                        Fostering indigenous science, technology, innovation, and self-reliant research labs in Bharat.
+                    </p>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
+                <div class="space-y-1.5">
+                    <div class="font-mono text-xs text-cyan-300 uppercase tracking-wider">Central Contact</div>
+                    <p class="text-slate-200">574 VIP Nagar, Anandapur, Kolkata - 700100</p>
+                    <p class="font-mono text-xs text-slate-400 pt-1">
+                        Phone: <a href="tel:+918637044973" class="text-amber-300 hover:underline">+91 8637044973</a> /
+                        <a href="tel:+917076003840" class="text-amber-300 hover:underline">7076003840</a> /
+                        <a href="tel:+918167584409" class="text-amber-300 hover:underline">8167584409</a>
+                    </p>
+                </div>
+                <div class="space-y-1.5">
+                    <div class="font-mono text-xs text-amber-300 uppercase tracking-wider">Digital Channels</div>
+                    <p>Email: <a href="mailto:bbsinfo@gmail.com" class="text-cyan-300 hover:underline">bbsinfo@gmail.com</a></p>
+                    <p>Web: <a href="https://www.vbharat.org" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">www.vbharat.org</a></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="border-t border-slate-900 py-5 px-4 text-center font-mono text-xs text-slate-500">
+            © 2026 Bhavishyat Bharat Vigyan Gaveshana Parishad (BBVGP). All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Neural Particle Canvas Animation
+        (function initNeuralCanvas() {
+            const canvas = document.getElementById('neural-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width = 0;
+            let height = 0;
+            let particles = [];
+
+            function resize() {
+                const parent = canvas.parentElement;
+                width = canvas.width = parent ? parent.clientWidth : window.innerWidth;
+                height = canvas.height = parent ? parent.clientHeight : 640;
+                const count = Math.min(68, Math.max(24, Math.floor((width * height) / 22000)));
+                particles = Array.from({ length: count }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.55,
+                    vy: (Math.random() - 0.5) * 0.55,
+                    r: Math.random() * 1.8 + 0.8
+                }));
+            }
+
+            function step() {
+                ctx.clearRect(0, 0, width, height);
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(34, 211, 238, 0.75)';
+                    ctx.fill();
+
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const q = particles[j];
+                        const dx = p.x - q.x;
+                        const dy = p.y - q.y;
+                        const dist = Math.hypot(dx, dy);
+                        if (dist < 125) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(q.x, q.y);
+                            ctx.strokeStyle = `rgba(34, 211, 238, ${(1 - dist / 125) * 0.22})`;
+                            ctx.lineWidth = 0.8;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(step);
+            }
+
+            resize();
+            window.addEventListener('resize', resize);
+            step();
+        })();
+
+        // Research Divisions Data
+        const DIVISIONS = [
+            {
+                id: 'quantum-ai',
+                name: 'Quantum & AI Systems',
+                icon: 'fa-microchip',
+                code: 'DIV-01',
+                tier: 'TRL 6–8',
+                summary: 'Sovereign fault-tolerant compute architectures, photonic processors, and domain-aligned scientific foundation models.',
+                facilities: ['Cryogenic Qubit Testbeds', 'Exascale Inference Cluster', 'Post-Quantum Crypto Lab']
+            },
+            {
+                id: 'semiconductors',
+                name: 'Indigenous Semiconductors & Photonics',
+                icon: 'fa-memory',
+                code: 'DIV-02',
+                tier: 'TRL 5–7',
+                summary: 'Silicon-photonics interconnects, RISC-V tape-out workflows, and compound wafer metrology for domestic fabrication.',
+                facilities: ['Cleanroom Lithography Sandbox', 'RF Gallium-Nitride Bench', 'Wafer Yield Telemetry']
+            },
+            {
+                id: 'bio-genomics',
+                name: 'Bio-Engineering & Genomics',
+                icon: 'fa-dna',
+                code: 'DIV-03',
+                tier: 'TRL 5–8',
+                summary: 'Population-scale genomic mapping, synthetic enzyme design, and low-cost diagnostic instrumentation.',
+                facilities: ['Sequencing Bio-Foundry', 'Microfluidic Assay Lab', 'Protein Folding Grid']
+            },
+            {
+                id: 'aerospace',
+                name: 'Aerospace & Propulsion',
+                icon: 'fa-rocket',
+                code: 'DIV-04',
+                tier: 'TRL 6–8',
+                summary: 'Reusable launch avionics, high-specific-impulse propulsion alloys, and autonomous stratospheric platforms.',
+                facilities: ['Supersonic Wind Tunnel', 'Composite Cryo-Tank Rig', 'Flight Telemetry Range']
+            },
+            {
+                id: 'clean-energy',
+                name: 'Clean Energy & Materials',
+                icon: 'fa-bolt',
+                code: 'DIV-05',
+                tier: 'TRL 6–9',
+                summary: 'Solid-state grid storage, green hydrogen electrolyzers, and metamaterials for harsh climate resilience.',
+                facilities: ['Electrolyzer Stress Array', 'Perovskite Tandem Line', 'Thermal Storage Vault']
+            },
+            {
+                id: 'lab-network',
+                name: 'Self-Reliant Lab Network',
+                icon: 'fa-network-wired',
+                code: 'DIV-06',
+                tier: 'NATIONAL GRID',
+                summary: 'Distributed open-access fabrication hubs connecting tier-2 and tier-3 campuses with shared scientific instruments.',
+                facilities: ['Remote Lab Telemetry API', 'Open Instrument Registry', 'Regional Fab Pods']
+            }
+        ];
+
+        let activeDivisionId = DIVISIONS[0].id;
+
+        function renderDivisions() {
+            const listEl = document.getElementById('division-list');
+            const inspectorEl = document.getElementById('division-inspector');
+
+            listEl.innerHTML = DIVISIONS.map(div => {
+                const active = div.id === activeDivisionId;
+                return `
+                    <button type="button" onclick="selectDivision('${div.id}')"
+                            class="text-left p-5 rounded-2xl border transition cursor-pointer ${
+                                active
+                                    ? 'bg-panel border-cyan-400 shadow-lg shadow-cyan-500/10'
+                                    : 'glass-card border-slate-800 hover:border-slate-600'
+                            }">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-300 flex items-center justify-center text-lg">
+                                <i class="fa-solid ${div.icon}"></i>
+                            </span>
+                            <span class="font-mono text-xs text-amber-300">${div.code}</span>
+                        </div>
+                        <div class="font-display font-bold text-white text-base">${div.name}</div>
+                        <div class="font-mono text-[11px] text-slate-400 mt-1">${div.tier}</div>
+                    </button>
+                `;
+            }).join('');
+
+            const current = DIVISIONS.find(d => d.id === activeDivisionId) || DIVISIONS[0];
+            inspectorEl.innerHTML = `
+                <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                    <div>
+                        <div class="font-mono text-xs text-cyan-300 uppercase">${current.code} • Active Inspector</div>
+                        <h3 class="font-display text-xl font-bold text-white mt-0.5">${current.name}</h3>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 font-mono text-xs text-amber-300">
+                        ${current.tier}
+                    </span>
+                </div>
+                <p class="text-sm text-slate-300 leading-relaxed">${current.summary}</p>
+                <div class="space-y-2">
+                    <div class="font-mono text-xs text-slate-400 uppercase">Core Infrastructure</div>
+                    <ul class="space-y-2">
+                        ${current.facilities.map(f => `
+                            <li class="flex items-center gap-2.5 text-sm text-cyan-100 bg-obsidian/70 px-3.5 py-2.5 rounded-xl border border-slate-800">
+                                <i class="fa-solid fa-circle-nodes text-cyan-400 text-xs"></i>
+                                <span>${f}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+                <a href="#grants" class="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-200 font-mono text-xs uppercase tracking-wider transition">
+                    <span>Request Lab Access</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            `;
+        }
+
+        function selectDivision(id) {
+            activeDivisionId = id;
+            renderDivisions();
+        }
+
+        // Missions & Publications Matrix
+        const MISSIONS = [
+            { code: 'BBVGP-Q09', title: 'Error-Corrected Photonic Logic Gates for Edge Inference', track: 'Quantum & AI', trl: 'TRL 7', status: 'Active' },
+            { code: 'BBVGP-S14', title: 'Open RISC-V Tape-Out Pipeline for Sovereign Telemetry', track: 'Semiconductors', trl: 'TRL 8', status: 'Published' },
+            { code: 'BBVGP-B04', title: 'Rapid Point-of-Care Genomic Diagnostics Kit', track: 'Bio & Energy', trl: 'TRL 6', status: 'Clinical Trial' },
+            { code: 'BBVGP-A11', title: 'Modular Methalox Micro-Thruster Qualification Report', track: 'Aerospace', trl: 'TRL 7', status: 'Active' },
+            { code: 'BBVGP-E22', title: 'Sodium-Solid Electrolyte Cycling at Sub-Zero Altitudes', track: 'Bio & Energy', trl: 'TRL 6', status: 'Published' },
+            { code: 'BBVGP-Q19', title: 'Federated Scientific Agents for Materials Discovery', track: 'Quantum & AI', trl: 'TRL 5', status: 'Preprint' }
+        ];
+
+        let missionFilter = 'all';
+
+        function renderMissions() {
+            const tbody = document.getElementById('missions-tbody');
+            const rows = missionFilter === 'all'
+                ? MISSIONS
+                : MISSIONS.filter(m => m.track === missionFilter);
+
+            tbody.innerHTML = rows.map(m => `
+                <tr class="hover:bg-slate-900/60 transition">
+                    <td class="py-4 px-5 font-mono text-xs text-amber-300 whitespace-nowrap">${m.code}</td>
+                    <td class="py-4 px-5 font-medium text-white">${m.title}</td>
+                    <td class="py-4 px-5 font-mono text-xs text-cyan-300 whitespace-nowrap">${m.track}</td>
+                    <td class="py-4 px-5 font-mono text-xs text-slate-300 whitespace-nowrap">${m.trl}</td>
+                    <td class="py-4 px-5 whitespace-nowrap">
+                        <span class="px-2.5 py-1 rounded-full font-mono text-[11px] bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                            ${m.status}
+                        </span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function setMissionFilter(track) {
+            missionFilter = track;
+            document.querySelectorAll('.mission-btn').forEach(btn => {
+                const isMatch = btn.getAttribute('data-filter') === track;
+                btn.className = isMatch
+                    ? 'mission-btn px-3.5 py-2 rounded-xl font-mono text-xs font-semibold bg-cyan-400 text-slate-950 transition cursor-pointer'
+                    : 'mission-btn px-3.5 py-2 rounded-xl font-mono text-xs font-semibold bg-panel text-slate-300 border border-slate-700 hover:border-cyan-400 transition cursor-pointer';
+            });
+            renderMissions();
+        }
+
+        // Mobile Drawer
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const mobileNav = document.getElementById('mobile-nav');
+        mobileToggle.addEventListener('click', () => mobileNav.classList.toggle('hidden'));
+        mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileNav.classList.add('hidden')));
+
+        // Grant Application Form (No alert())
+        const grantForm = document.getElementById('grant-form');
+        const grantConfirm = document.getElementById('grant-confirmation');
+        const grantConfirmText = document.getElementById('grant-confirmation-text');
+
+        grantForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('applicant-name').value.trim();
+            const program = document.getElementById('program-type').value;
+            const division = document.getElementById('division-select').value;
+            const refId = 'BBVGP-' + Math.floor(100000 + Math.random() * 900000);
+
+            grantConfirmText.textContent =
+                `Reference ${refId}: Proposal from ${name} for "${program}" under ${division} has been recorded. Our scientific committee will respond via official channels.`;
+            grantConfirm.classList.remove('hidden');
+            grantForm.reset();
+        });
+
+        // Subtle Telemetry Drift
+        setInterval(() => {
+            const el = document.getElementById('metric-compute');
+            if (!el) return;
+            const val = (99.2 + Math.random() * 0.5).toFixed(1);
+            el.textContent = `${val}%`;
+        }, 4500);
+
+        renderDivisions();
+        renderMissions();
+    </script>
+</body>
+</html>

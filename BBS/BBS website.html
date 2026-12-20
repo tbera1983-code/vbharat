@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ভবিষ্যৎ ভারত শিক্ষাধাম (BBS) | Bhavishyat Bharat Shikshadham</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bbsNavy: '#0f294a',
+                        bbsNavyDark: '#08172b',
+                        bbsSaffron: '#e66c19',
+                        bbsSaffronLight: '#fff5ed',
+                        bbsGold: '#c8963e',
+                        bbsGreen: '#1e6b3b',
+                        bbsCream: '#fcfaf2',
+                        bbsBrown: '#6e3410'
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans Bengali', 'Hind Siliguri', 'Plus Jakarta Sans', 'sans-serif'],
+                        bengali: ['Noto Sans Bengali', 'Hind Siliguri', 'sans-serif'],
+                        displayBn: ['Baloo Da 2', 'Noto Sans Bengali', 'Hind Siliguri', 'sans-serif'],
+                        sanskrit: ['Noto Serif Devanagari', 'serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            background-color: #fcfaf2;
+            color: #1e293b;
+            font-family: 'Noto Sans Bengali', 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+
+        .font-bengali,
+        p,
+        li,
+        td,
+        th,
+        label,
+        input,
+        select,
+        textarea,
+        blockquote {
+            font-family: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+            line-height: 1.75;
+            letter-spacing: 0.005em;
+        }
+
+        h1, h2, h3, h4, .font-display-bn {
+            font-family: 'Baloo Da 2', 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+            line-height: 1.35;
+            letter-spacing: -0.005em;
+        }
+
+        .form-input {
+            width: 100%;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 0.65rem;
+            padding: 0.6rem 0.85rem;
+            font-size: 0.95rem;
+            background-color: #ffffff;
+            transition: all 0.2s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #0f294a;
+            box-shadow: 0 0 0 3px rgba(15, 41, 74, 0.12);
+        }
+
+        .glass-nav {
+            background: rgba(15, 41, 74, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .card-hover {
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px -8px rgba(15, 41, 74, 0.14);
+            border-color: #e66c19;
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #teacher-print-area, #teacher-print-area * {
+                visibility: visible;
+            }
+            #teacher-print-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none !important;
+                border: 1px solid #0f294a !important;
+                padding: 20px !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="selection:bg-bbsSaffron selection:text-white">
+
+    <!-- Top Strip -->
+    <div class="bg-bbsNavyDark text-amber-100 text-xs py-2 px-4 border-b border-bbsGold/30 no-print">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 font-bengali">
+                <span class="font-sanskrit text-amber-300 font-bold text-sm">॥ स्वयमेव मृगेन्द्रता ॥</span>
+                <span class="text-slate-500 hidden sm:inline">|</span>
+                <span data-en="Build People • Build Families • Build Society • Build a New and Proud Future Bharat"
+                      data-bn="মানুষ গড়ো • পরিবার গড়ো • সমাজ গড়ো • নতুন, গর্বিত ভবিষ্যৎ ভারত গড়ো">
+                    মানুষ গড়ো • পরিবার গড়ো • সমাজ গড়ো • নতুন, গর্বিত ভবিষ্যৎ ভারত গড়ো
+                </span>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="bg-bbsSaffron text-white px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide">
+                    Session 2027 Open
+                </span>
+                <div class="inline-flex rounded-lg bg-bbsNavy p-0.5 border border-slate-700">
+                    <button id="btn-bn" onclick="setLang('bn')" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-bbsSaffron text-white transition">বাংলা</button>
+                    <button id="btn-en" onclick="setLang('en')" class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold text-slate-300 hover:text-white transition">English</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Navbar -->
+    <header class="sticky top-0 z-40 glass-nav text-white shadow-md border-b border-bbsGold/30 no-print">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+            <a href="#home" class="flex items-center gap-3 group">
+                <div class="w-12 h-12 rounded-full bg-white p-0.5 border-2 border-bbsGold shadow overflow-hidden shrink-0 flex items-center justify-center">
+                    <img src="Gemini_Generated_Image_m73n7bm73n7bm73n.png" alt="BBS Logo"
+                         class="w-full h-full object-contain rounded-full"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                    <span class="hidden w-full h-full items-center justify-center font-extrabold text-bbsNavy text-sm">BBS</span>
+                </div>
+                <div>
+                    <div class="font-extrabold text-base sm:text-lg tracking-tight text-white group-hover:text-amber-300 transition">
+                        BHAVISHYAT BHARAT SHIKSHADHAM
+                    </div>
+                    <div class="text-xs text-amber-200 font-bengali font-medium">
+                        ভবিষ্যৎ ভারত শিক্ষাধাম • <span class="text-slate-300">Reg: 190100067</span>
+                    </div>
+                </div>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-5 text-sm font-semibold">
+                <a href="#about" class="hover:text-amber-300 transition" data-en="About" data-bn="আমাদের লক্ষ্য">আমাদের লক্ষ্য</a>
+                <a href="#academics" class="hover:text-amber-300 transition" data-en="Classes" data-bn="শ্রেণি ও ভাষা">শ্রেণি ও ভাষা</a>
+                <a href="#uniform" class="hover:text-amber-300 transition" data-en="Uniform & Tiffin" data-bn="পোশাক ও টিফিন">পোশাক ও টিফিন</a>
+                <a href="#branches" class="hover:text-amber-300 transition" data-en="Branches" data-bn="শাখার তালিকা">শাখার তালিকা</a>
+                <a href="#admission-portal" class="hover:text-amber-300 transition" data-en="Admission" data-bn="ভর্তির আবেদন">ভর্তির আবেদন</a>
+                <a href="#teacher-recruitment" class="hover:text-amber-300 transition" data-en="Acharya Recruitment" data-bn="আচার্য নিয়োগ">আচার্য নিয়োগ</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <a href="#admission-portal" onclick="focusAdmissionSelector()" class="bg-bbsSaffron hover:bg-[#cf590a] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow transition">
+                    <span data-en="Apply for Admission" data-bn="ভর্তির জন্য আবেদন">ভর্তির জন্য আবেদন</span>
+                </a>
+                <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white" aria-label="Menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-bbsNavyDark border-t border-slate-800 px-4 py-3 space-y-2 text-sm font-medium">
+            <a href="#about" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-amber-300">আমাদের লক্ষ্য ও ভিত্তি</a>
+            <a href="#academics" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-amber-300">শিক্ষার ধাপ ও চার ভাষা</a>
+            <a href="#uniform" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-amber-300">পোশাক ও টিফিন রুটিন</a>
+            <a href="#branches" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-amber-300">সাংগঠনিক কাঠামো ও শাখা</a>
+            <a href="#admission-portal" onclick="toggleMobileMenu()" class="block py-1.5 text-amber-300 font-bold">ভর্তির জন্য আবেদন (৪০ স্থান)</a>
+            <a href="#teacher-recruitment" onclick="toggleMobileMenu()" class="block py-1.5 text-amber-200 font-bold">আচার্য-আচার্যা নিয়োগ ফর্ম</a>
+        </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- ১. BBS সম্পর্কিত তথ্য (Hero, Foundations, Academics, Uniform, Branches) -->
+    <!-- ========================================================= -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-br from-bbsNavy via-[#133661] to-bbsNavyDark text-white no-print">
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-bbsSaffron/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-bbsGold/15 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+            <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 bg-white/10 border border-amber-300/30 text-amber-200 px-3.5 py-1.5 rounded-full text-xs font-semibold">
+                    <span>পরিচালনা ও তত্ত্বাবধানে: ভবিষ্যৎ ভারত শিক্ষা ও সংস্কার পরিষদ</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight font-bengali">
+                    আধুনিক গুরুকুল ভাবনায় <span class="text-amber-300">ভারতীয় শিক্ষা</span> ও <span class="text-bbsSaffron">সংস্কার ব্যবস্থা</span>
+                </h1>
+
+                <p class="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto lg:mx-0 font-bengali">
+                    শুধু বিদ্যালয়ের শিক্ষা নয়, শিশুর সম্পূর্ণ মানুষ হয়ে ওঠার এক নতুন শিক্ষাপ্রয়াস। আধুনিক শিক্ষার উৎকর্ষতার সাথে প্রাচীন ভারতীয় গুরুকুল পরম্পরার আচার্য-শিষ্য সম্পর্ক, শৃঙ্খলা, চরিত্র গঠন ও সনাতন মূল্যবোধের অপূর্ব সমন্বয়।
+                </p>
+
+                <blockquote class="border-l-4 border-bbsSaffron bg-white/5 px-4 py-3 rounded-r-xl text-amber-200 text-sm sm:text-base font-bengali max-w-2xl mx-auto lg:mx-0">
+                    “আজকের শিক্ষার্থীই আগামী দিনের পরিবার নির্মাতা, সমাজ নির্মাতা এবং রাষ্ট্র নির্মাতা।”
+                </blockquote>
+
+                <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                    <a href="#admission-portal" onclick="focusAdmissionSelector()" class="bg-bbsSaffron hover:bg-[#cf590a] text-white font-bold px-6 py-3.5 rounded-xl shadow-lg hover:shadow-xl transition text-sm">
+                        ভর্তির জন্য আবেদন
+                    </a>
+                    <a href="#teacher-recruitment" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-6 py-3.5 rounded-xl transition text-sm">
+                        আচার্য-আচার্যা নিয়োগ আবেদন
+                    </a>
+                </div>
+            </div>
+
+            <!-- Emblem Showcase Card -->
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="bg-gradient-to-b from-[#fffdf7] to-[#f6efe0] text-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-bbsGold/70 max-w-sm w-full text-center space-y-4">
+                    <div class="w-40 h-40 sm:w-44 sm:h-44 mx-auto rounded-full bg-white shadow-inner border-2 border-bbsNavy/20 flex items-center justify-center overflow-hidden p-1">
+                        <img src="Gemini_Generated_Image_m73n7bm73n7bm73n.png" alt="ভবিষ্যৎ ভারত শিক্ষাধাম লোগো"
+                             class="w-full h-full object-contain rounded-full"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                        <div class="hidden flex-col items-center justify-center text-bbsNavy">
+                            <span class="text-3xl font-extrabold">BBS</span>
+                            <span class="text-xs font-bold">স্বয়ং মৃগেন্দ্রতা</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-extrabold text-bbsBrown font-bengali">ভবিষ্যৎ ভারত শিক্ষাধাম</h2>
+                        <p class="text-xs font-bold text-bbsNavy tracking-wide uppercase mt-0.5">BHAVISHYAT BHARAT SHIKSHADHAM</p>
+                        <p class="text-xs text-slate-600 font-bengali mt-1">শিক্ষা • সংস্কার • সংস্কৃতি • ব্যক্তিত্ব বিকাশ</p>
+                    </div>
+                    <div class="border-t border-bbsGold/30 pt-3 text-xs text-slate-700 space-y-1 font-bengali">
+                        <p><strong>কেন্দ্রীয় যোগাযোগ:</strong> ৫৭৪ ভিআইপি নগর, আনন্দপুর, কলকাতা - ৭০০১০০</p>
+                        <p><strong>ফোন:</strong> ৮৬৩৭০৪৪৯৭৩ / ৭০৭৬০০৩৮৪০ / ৮১৬৭৫৮৪৪০৯</p>
+                        <p><strong>ই-মেইল:</strong> bbsinfo@gmail.com | <strong>ওয়েব:</strong> www.vbharat.org</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Four Foundations -->
+    <section id="about" class="py-14 max-w-7xl mx-auto px-4 space-y-12 no-print">
+        <div class="text-center max-w-3xl mx-auto space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-bbsSaffron bg-bbsSaffronLight px-3 py-1 rounded-full">
+                আমাদের দর্শন ও ভিত্তি
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-bbsNavy font-bengali">
+                শিক্ষার চারটি মূল ভিত্তি (Four Foundations of Education)
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm card-hover">
+                <div class="w-10 h-10 rounded-xl bg-bbsNavy text-white font-extrabold flex items-center justify-center mb-4">০১</div>
+                <h3 class="text-lg font-extrabold text-bbsNavy font-bengali">শিক্ষা (Education)</h3>
+                <p class="text-sm text-slate-600 mt-2 font-bengali">
+                    আধুনিক বিজ্ঞান, প্রযুক্তি, গণিত, ভাষা ও জ্ঞানার্জনের মাধ্যমে বৌদ্ধিক ও মেধাগত বিকাশ সাধন, জীবনদক্ষতা, কর্মদক্ষতা, নেতৃত্বগুণ ও আত্মনির্ভরশীল হয়ে ওঠার বাস্তব প্রশিক্ষণ।
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm card-hover">
+                <div class="w-10 h-10 rounded-xl bg-bbsSaffron text-white font-extrabold flex items-center justify-center mb-4">০২</div>
+                <h3 class="text-lg font-extrabold text-bbsNavy font-bengali">সংস্কার (Sanskar)</h3>
+                <p class="text-sm text-slate-600 mt-2 font-bengali">
+                    উত্তম চরিত্র গঠন, সদাচার, শৃঙ্খলা, আত্মসংযম এবং নৈতিক ও আধ্যাত্মিক মূল্যবোধের বিকাশ।
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm card-hover">
+                <div class="w-10 h-10 rounded-xl bg-bbsGreen text-white font-extrabold flex items-center justify-center mb-4">০৩</div>
+                <h3 class="text-lg font-extrabold text-bbsNavy font-bengali">সেবা (Service)</h3>
+                <p class="text-sm text-slate-600 mt-2 font-bengali">
+                    পরিবার, সমাজ, প্রকৃতি এবং রাষ্ট্রের প্রতি দায়িত্ববোধ ও নিঃস্বার্থ সেবার মানসিকতা গড়ে তোলা।
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm card-hover">
+                <div class="w-10 h-10 rounded-xl bg-bbsGold text-white font-extrabold flex items-center justify-center mb-4">০৪</div>
+                <h3 class="text-lg font-extrabold text-bbsNavy font-bengali">স্বাভিমান (Self-Respect)</h3>
+                <p class="text-sm text-slate-600 mt-2 font-bengali">
+                    ভারতীয় ঐতিহ্য, সংস্কৃতি, মাতৃভাষা এবং জাতীয় পরিচয়ের প্রতি গভীর শ্রদ্ধা ও গর্ববোধ জাগ্রত করা।
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Classes & Four-Language Framework -->
+    <section id="academics" class="py-12 bg-white border-y border-slate-200 no-print">
+        <div class="max-w-7xl mx-auto px-4 space-y-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-7 space-y-4">
+                    <h2 class="text-2xl font-extrabold text-bbsNavy font-bengali">
+                        শিক্ষার ধাপ ও বয়সভিত্তিক শ্রেণিবিন্যাস (As on 01 Jan 2027)
+                    </h2>
+                    <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm font-bengali">
+                            <thead>
+                                <tr class="bg-bbsNavy text-white">
+                                    <th class="p-3.5">স্তর</th>
+                                    <th class="p-3.5">বয়স</th>
+                                    <th class="p-3.5">শ্রেণি</th>
+                                    <th class="p-3.5">শিক্ষণ পদ্ধতি</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr><td class="p-3 font-semibold">Pre-Primary</td><td class="p-3">৩ - ৪ বছর</td><td class="p-3 font-bold text-bbsSaffron">অঙ্কুর (Ankur)</td><td class="p-3 text-slate-600">ছড়া, গান, গল্প, হস্তশিল্প ও খেলাধুলার মাধ্যমে আনন্দদায়ক শিক্ষা।</td></tr>
+                                <tr class="bg-slate-50/60"><td class="p-3 font-semibold">Pre-Primary</td><td class="p-3">৪ - ৫ বছর</td><td class="p-3 font-bold text-bbsSaffron">পল্লব (Pallav)</td><td class="p-3 text-slate-600">শব্দ ও ছবি পরিচিতি, মৌখিক প্রকাশভঙ্গি ও চার ভাষার প্রাথমিক পরিচিতি।</td></tr>
+                                <tr><td class="p-3 font-semibold">Pre-Primary</td><td class="p-3">৫ - ৬ বছর</td><td class="p-3 font-bold text-bbsSaffron">বিকাশ (Bikash)</td><td class="p-3 text-slate-600">পঠন, লিখন, প্রাথমিক গণিত এবং নিয়মানুবর্তিতার ভিত্তি স্থাপন।</td></tr>
+                                <tr class="bg-slate-50/60"><td class="p-3 font-semibold">Primary</td><td class="p-3">৬ - ৭ বছর</td><td class="p-3 font-bold text-bbsNavy">প্রথম শ্রেণি (Class I)</td><td class="p-3 text-slate-600">অনুমোদিত পাঠ্যক্রম, জীবন ও সংস্কারমূলক পাঠ্যক্রম।</td></tr>
+                                <tr><td class="p-3 font-semibold">Primary / Upper</td><td class="p-3">৭ বছর ও তদূর্ধ্ব</td><td class="p-3 font-bold text-bbsNavy">দ্বিতীয় – অষ্টম শ্রেণি (Class II - VIII)</td><td class="p-3 text-slate-600">বিজ্ঞান, কারিগরি জ্ঞান, বৈদিক গণিত ও জীবনদক্ষতা শিক্ষা।</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 bg-bbsCream rounded-2xl p-6 border border-bbsGold/40 space-y-3 font-bengali">
+                    <h3 class="text-xl font-extrabold text-bbsNavy">চার-ভাষা শিক্ষা কাঠামো</h3>
+                    <div class="p-3 rounded-xl bg-white border-l-4 border-bbsBrown text-xs sm:text-sm"><strong>১. বাংলা:</strong> মাতৃভাষা এবং গভীর চিন্তা ও ভাবপ্রকাশের প্রধান ভিত্তি।</div>
+                    <div class="p-3 rounded-xl bg-white border-l-4 border-bbsNavy text-xs sm:text-sm"><strong>২. ইংরেজি:</strong> আন্তর্জাতিক যোগাযোগ, আধুনিক বিজ্ঞান ও বিশ্বজ্ঞান অর্জনের মাধ্যম।</div>
+                    <div class="p-3 rounded-xl bg-white border-l-4 border-bbsSaffron text-xs sm:text-sm"><strong>৩. সংস্কৃত:</strong> দ্বিতীয় শ্রেণি (Class II) থেকে শুরু — শ্লোক, শাস্ত্র ও ঐতিহ্যের শিকড়।</div>
+                    <div class="p-3 rounded-xl bg-white border-l-4 border-bbsGreen text-xs sm:text-sm"><strong>৪. হিন্দি:</strong> সর্বভারতীয় যোগাযোগ ও জাতীয় সংহতির ভাষা।</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Uniform -->
+    <section id="uniform" class="py-14 max-w-7xl mx-auto px-4 space-y-10 no-print">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-5 items-center">
+                <div class="w-36 h-48 rounded-2xl overflow-hidden border-2 border-bbsGold/50 bg-slate-100 shrink-0">
+                    <img src="Gemini_Generated_Image_1r9p6o1r9p6o1r9p.png" alt="BBS ছাত্রের ইউনিফর্ম" class="w-full h-full object-cover"
+                         onerror="this.parentElement.innerHTML='<div class=\'w-full h-full flex items-center justify-center text-xs font-bold text-bbsNavy p-2 text-center\'>Boys Uniform</div>';" />
+                </div>
+                <div class="space-y-2 text-xs sm:text-sm font-bengali flex-1">
+                    <span class="inline-block bg-bbsNavy text-white text-xs font-bold px-3 py-1 rounded-full">ছাত্রদের পোশাক (Boys / ভাই)</span>
+                    <ul class="space-y-1 text-slate-700 pt-1">
+                        <li>• ২টি সাদা শার্ট (১টি ফুল হাতা, ১টি হাফ হাতা)</li>
+                        <li>• ২টি হাফ প্যান্ট (১টি মেরুন রঙের, ১টি সাদা রঙের)</li>
+                        <li>• কালো জুতো (বুট) এবং সাদা মোজা</li>
+                        <li>• শীতকালে গেরুয়া V-নেক সোয়েটার ও টুপি</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-5 items-center">
+                <div class="w-36 h-48 rounded-2xl overflow-hidden border-2 border-bbsGold/50 bg-slate-100 shrink-0">
+                    <img src="Gemini_Generated_Image_pa5fcspa5fcspa5f.png" alt="BBS ছাত্রীর ইউনিফর্ম" class="w-full h-full object-cover"
+                         onerror="this.parentElement.innerHTML='<div class=\'w-full h-full flex items-center justify-center text-xs font-bold text-bbsNavy p-2 text-center\'>Girls Uniform</div>';" />
+                </div>
+                <div class="space-y-2 text-xs sm:text-sm font-bengali flex-1">
+                    <span class="inline-block bg-bbsSaffron text-white text-xs font-bold px-3 py-1 rounded-full">ছাত্রীদের পোশাক (Girls / বোন)</span>
+                    <ul class="space-y-1 text-slate-700 pt-1">
+                        <li>• ২টি সাদা কুর্তি (১টি থ্রি-কোয়ার্টার হাতা, ১টি হাফ হাতা)</li>
+                        <li>• ২টি পাতিয়ালা ফুল প্যান্ট (১টি মেরুন রঙের, ১টি সাদা রঙের)</li>
+                        <li>• কালো জুতো (নিউ কাট) এবং সাদা মোজা</li>
+                        <li>• শীতকালে গেরুয়া V-নেক সোয়েটার ও টুপি</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Organizational Structure & 15 Districts Summary -->
+    <section id="branches" class="py-14 bg-white border-t border-slate-200 no-print">
+        <div class="max-w-7xl mx-auto px-4 space-y-8 font-bengali">
+            <div class="text-center max-w-3xl mx-auto space-y-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-bbsNavy bg-blue-50 px-3 py-1 rounded-full">
+                    সাংগঠনিক কাঠামো (৪০টি বিদ্যালয় শাখা)
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-bbsNavy">
+                    ১৫টি জেলায় বিস্তৃত শাখার তালিকা
+                </h2>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead>
+                        <tr class="bg-bbsNavy text-white">
+                            <th class="p-3.5 w-16">ক্রমিক</th>
+                            <th class="p-3.5 w-44">জেলার নাম</th>
+                            <th class="p-3.5 w-28">মোট শাখা</th>
+                            <th class="p-3.5">নির্দিষ্ট স্থানসমূহ</th>
+                            <th class="p-3.5">নির্ধারিতব্য</th>
+                        </tr>
+                    </thead>
+                    <tbody id="district-summary-body" class="divide-y divide-slate-200"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ২. ভর্তির জন্য আবেদন (জেলা বাছুন -> স্থান বাছুন -> ৪০ বক্স) -->
+    <!-- ========================================================= -->
+    <section id="admission-portal" class="py-14 bg-gradient-to-b from-[#fff9eb] to-[#fcfaf2] border-t border-bbsGold/30 no-print">
+        <div class="max-w-7xl mx-auto px-4 space-y-8 font-bengali">
+            <div class="text-center max-w-3xl mx-auto space-y-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-bbsSaffron bg-bbsSaffronLight px-3.5 py-1 rounded-full border border-bbsSaffron/30">
+                    শিক্ষাবর্ষ ২০২৭ • ৪০টি বিদ্যালয় স্থান
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-bbsNavy">
+                    ভর্তির জন্য আবেদন
+                </h2>
+                <p class="text-sm text-slate-600">
+                    প্রথমে <strong>জেলা বাছুন</strong> ও <strong>স্থান বাছুন</strong>, অথবা নিচের বক্সগুলো থেকে আপনার কাঙ্ক্ষিত স্থানের নামের ওপর ক্লিক করলেই সংশ্লিষ্ট ভর্তি পোর্টাল খুলে যাবে।
+                </p>
+            </div>
+
+            <!-- District & Location Selector Bar -->
+            <div id="admission-selector-card" class="bg-white rounded-2xl p-5 sm:p-6 border-2 border-bbsNavy/15 shadow-md transition">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+                    <div>
+                        <label for="adm-district-select" class="block text-xs sm:text-sm font-bold text-bbsNavy mb-1.5">
+                            ১. জেলা বাছুন
+                        </label>
+                        <select id="adm-district-select" onchange="onAdmissionDistrictChange()" class="form-input font-semibold">
+                            <option value="ALL">সকল জেলা (৪০টি স্থান)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="adm-place-select" class="block text-xs sm:text-sm font-bold text-bbsNavy mb-1.5">
+                            ২. স্থান বাছুন
+                        </label>
+                        <select id="adm-place-select" onchange="onAdmissionPlaceDropdownChange()" class="form-input font-semibold">
+                            <option value="">— স্থান নির্বাচন করুন —</option>
+                        </select>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button type="button" onclick="openSelectedAdmissionPortal()" id="open-portal-btn"
+                                class="flex-1 bg-bbsSaffron hover:bg-[#cf590a] text-white font-extrabold px-5 py-3 rounded-xl shadow transition text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer">
+                            <span>নির্বাচিত স্থানে যান</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg>
+                        </button>
+                        <button type="button" onclick="resetAdmissionFilter()" title="রিসেট করুন"
+                                class="px-3.5 py-3 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs font-bold transition cursor-pointer">
+                            রিসেট
+                        </button>
+                    </div>
+                </div>
+
+                <div id="selected-place-banner" class="hidden mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                    <div>
+                        <span class="text-slate-600">নির্বাচিত স্থান:</span>
+                        <strong id="banner-place-name" class="text-bbsNavy text-sm sm:text-base ml-1"></strong>
+                        <span id="banner-district-name" class="text-bbsBrown ml-2"></span>
+                    </div>
+                    <a id="banner-portal-link" href="#admission-portal" target="_blank" rel="noopener noreferrer"
+                       class="bg-bbsNavy hover:bg-bbsNavyDark text-white font-bold px-4 py-1.5 rounded-lg text-xs transition">
+                        পোর্টাল খুলুন →
+                    </a>
+                </div>
+            </div>
+
+            <!-- 40 Places Boxes Grid -->
+            <div class="space-y-3">
+                <div class="flex items-center justify-between text-xs sm:text-sm text-slate-600 px-1">
+                    <span>মোট প্রদর্শিত স্থান: <strong id="places-count-label" class="text-bbsNavy">৪০</strong>টি</span>
+                    <span>যেকোনো বক্সের নামের ওপর ক্লিক করলে পোর্টাল খুলবে</span>
+                </div>
+                <div id="forty-places-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ৩. আচার্য-আচার্যা নিয়োগের আবেদন ফর্ম ও প্রিন্ট (সবার শেষে)     -->
+    <!-- ========================================================= -->
+    <section id="teacher-recruitment" class="py-14 bg-white border-t border-slate-200">
+        <div class="max-w-5xl mx-auto px-4 space-y-6 font-bengali">
+            <div class="text-center max-w-3xl mx-auto space-y-2 no-print">
+                <span class="text-xs font-bold uppercase tracking-wider text-bbsGreen bg-emerald-50 px-3.5 py-1 rounded-full border border-emerald-200">
+                    শিক্ষক / শিক্ষিকা নিয়োগ • ভবিষ্যৎ ভারত শিক্ষাধাম (BBS)
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-bbsNavy">
+                    আচার্য-আচার্যা নিয়োগের আবেদন ফর্ম
+                </h2>
+                <p class="text-sm text-slate-600">
+                    আচার্য-আচার্যা নিয়োগের জন্য নিচের আবেদন ফর্মটি সম্পূর্ণ পূরণ করে <strong>প্রিন্ট আউট</strong> করুন এবং প্রয়োজনীয় নথিপত্রসহ আমাদের <strong>নিকটবর্তী যেকোনো শাখায় যোগাযোগ</strong> করুন।
+                </p>
+            </div>
+
+            <div class="bg-amber-50 border border-amber-300 rounded-2xl p-4 text-xs sm:text-sm text-bbsBrown flex items-start gap-3 no-print">
+                <svg class="w-5 h-5 text-bbsSaffron shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <div>
+                    <strong>নির্দেশনা:</strong> ফর্মটি পূরণ করার পর <strong>“প্রিন্ট আবেদন ফর্ম”</strong> বাটনে ক্লিক করে প্রিন্ট আউট নিন। প্রিন্ট কপিতে স্বাক্ষর করে বায়োডাটা ও শিক্ষাগত যোগ্যতার কপিসহ নিকটবর্তী শাখায় জমা দিন।
+                </div>
+            </div>
+
+            <!-- Printable Application Card -->
+            <div id="teacher-print-area" class="bg-[#fffdf7] rounded-3xl border-2 border-bbsNavy/25 shadow-lg overflow-hidden">
+                <div class="bg-bbsNavy text-white px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-extrabold">আচার্য-আচার্যা নিয়োগ আবেদনপত্র (APPLICATION FOR ACHARYA / ACHARYA)</h3>
+                        <p class="text-xs text-amber-200">ভবিষ্যৎ ভারত শিক্ষাধাম (BBS) • পরিচালনায়: ভবিষ্যৎ ভারত শিক্ষা ও সংস্কার পরিষদ</p>
+                    </div>
+                    <span class="text-xs bg-white/15 px-3 py-1 rounded-full font-semibold self-start sm:self-center">
+                        Session: 2027
+                    </span>
+                </div>
+
+                <form id="teacher-form" onsubmit="handleTeacherPrint(event)" onreset="resetTeacherPhoto()" class="p-6 sm:p-8 space-y-5 text-xs sm:text-sm">
+
+                    <!-- Top Grid: Candidate Basic Details + Photo Upload / Camera Capture -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                        <!-- Left Fields (8 cols) -->
+                        <div class="md:col-span-8 space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block font-bold text-bbsNavy mb-1">আবেদনকারীর পুরো নাম *</label>
+                                    <input type="text" id="tr-name" required placeholder="সম্পূর্ণ নাম লিখুন" class="form-input" />
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-bbsNavy mb-1">পিতা / স্বামী বা অভিভাবকের নাম *</label>
+                                    <input type="text" id="tr-guardian" required placeholder="পিতা বা স্বামীর নাম লিখুন" class="form-input" />
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block font-bold text-bbsNavy mb-1">জন্মতারিখ *</label>
+                                    <input type="date" id="tr-dob" required class="form-input" />
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-bbsNavy mb-1">লিঙ্গ *</label>
+                                    <select id="tr-gender" required class="form-input">
+                                        <option value="">নির্বাচন করুন</option>
+                                        <option value="পুরুষ (Male)">পুরুষ (Male)</option>
+                                        <option value="মহিলা (Female)">মহিলা (Female)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-bbsNavy mb-1">ধর্ম (Religion) *</label>
+                                    <input type="text" id="tr-religion" required placeholder="যেমন: হিন্দু / ইসলাম / খ্রিস্টান" class="form-input" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Photo Box (4 cols) -->
+                        <div class="md:col-span-4 flex flex-col items-center justify-center">
+                            <div class="w-36 h-40 border-2 border-dashed border-bbsNavy/60 rounded-xl bg-white flex flex-col items-center justify-center p-1.5 text-center relative overflow-hidden shadow-xs">
+                                <img id="tr-photo-preview" src="" alt="আবেদনকারীর ছবি" class="hidden w-full h-full object-cover rounded-lg" />
+                                <div id="tr-photo-placeholder" class="space-y-1">
+                                    <svg class="w-7 h-7 mx-auto text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                                    </svg>
+                                    <p class="text-[11px] font-bold text-bbsNavy leading-tight">আবেদনকারীর ছবি<br>(Passport Photo)</p>
+                                    <p class="text-[10px] text-slate-400">JPG / PNG</p>
+                                </div>
+                            </div>
+
+                            <!-- Upload & Camera Buttons (Hidden on Print) -->
+                            <div class="mt-2.5 flex items-center justify-center gap-2 no-print">
+                                <label class="cursor-pointer bg-bbsNavy hover:bg-bbsNavyDark text-white text-[11px] font-bold px-3 py-1.5 rounded-lg shadow transition flex items-center gap-1">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                                    </svg>
+                                    <span>ছবি বাছুন</span>
+                                    <input type="file" id="tr-photo-input" accept="image/*" class="hidden" onchange="handleTeacherPhotoUpload(event)" />
+                                </label>
+
+                                <button type="button" onclick="openTeacherCamera()" class="cursor-pointer bg-bbsSaffron hover:bg-[#cf590a] text-white text-[11px] font-bold px-3 py-1.5 rounded-lg shadow transition flex items-center gap-1">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    </svg>
+                                    <span>ক্যামেরা</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact & Aadhaar Row -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block font-bold text-bbsNavy mb-1">আধার নম্বর (Aadhaar Number - ১২ সংখ্যা) *</label>
+                            <input type="text" id="tr-aadhaar" required maxlength="14" placeholder="XXXX XXXX XXXX" oninput="formatTeacherAadhaar(this)" class="form-input font-mono" />
+                        </div>
+                        <div>
+                            <label class="block font-bold text-bbsNavy mb-1">মোবাইল / হোয়াটসঅ্যাপ নম্বর *</label>
+                            <input type="tel" id="tr-phone" required pattern="[0-9]{10}" maxlength="10" placeholder="১০ সংখ্যার মোবাইল নম্বর" class="form-input font-mono" />
+                        </div>
+                    </div>
+
+                    <!-- Qualification & Subject Row -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block font-bold text-bbsNavy mb-1">শিক্ষাগত ও প্রশিক্ষণগত যোগ্যতা *</label>
+                            <input type="text" id="tr-qual" required placeholder="যেমন: B.A. / B.Sc. / M.A. / D.El.Ed. / B.Ed." class="form-input" />
+                        </div>
+                        <div>
+                            <label class="block font-bold text-bbsNavy mb-1">আগ্রহী স্তর ও বিষয় / ভাষা *</label>
+                            <input type="text" id="tr-subject" required placeholder="যেমন: প্রাক-প্রাথমিক / বাংলা / ইংরেজি / গণিত / সংস্কৃত" class="form-input" />
+                        </div>
+                    </div>
+
+                    <!-- Experience & Branch Dropdown Row -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block font-bold text-bbsNavy mb-1">শিক্ষাদানের পূর্ব অভিজ্ঞতা (যদি থাকে)</label>
+                            <input type="text" id="tr-exp" placeholder="যেমন: ২ বছর প্রাথমিক বিদ্যালয়ে পাঠদানের অভিজ্ঞতা" class="form-input" />
+                        </div>
+                        <div>
+                            <label class="block font-bold text-bbsNavy mb-1">নিকটবর্তী / পছন্দের শাখা বা স্থান *</label>
+                            <select id="tr-branch" required class="form-input font-semibold">
+                                <option value="">— শাখা বা স্থান নির্বাচন করুন —</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Address -->
+                    <div>
+                        <label class="block font-bold text-bbsNavy mb-1">সম্পূর্ণ ঠিকানা (গ্রাম/শহর, ডাকঘর, থানা, জেলা, পিন) *</label>
+                        <textarea id="tr-address" rows="2" required placeholder="আপনার সম্পূর্ণ ঠিকানা লিখুন..." class="form-input"></textarea>
+                    </div>
+
+                    <!-- Print-friendly Declaration & Signature Block -->
+                    <div class="pt-4 border-t border-dashed border-slate-300 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+                        <div class="space-y-1 text-xs text-slate-600 max-w-lg">
+                            <p>আমি ঘোষণা করছি যে উপরে প্রদত্ত সমস্ত তথ্য সঠিক। আমি এই আবেদনপত্রের প্রিন্ট কপি নিয়ে আমাদের নিকটবর্তী শাখায় যোগাযোগ ও সাক্ষাৎকারে উপস্থিত থাকব।</p>
+                            <p class="font-semibold text-bbsNavy pt-1">তারিখ: <span id="tr-print-date">_______________</span></p>
+                        </div>
+                        <div class="text-center sm:text-right shrink-0">
+                            <div class="h-10"></div>
+                            <div class="border-t border-slate-700 px-6 pt-1 font-bold text-bbsNavy text-xs">
+                                আবেদনকারীর স্বাক্ষর
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="pt-4 flex flex-wrap items-center justify-end gap-3 no-print">
+                        <button type="reset" class="px-5 py-3 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 font-bold text-xs sm:text-sm transition cursor-pointer">
+                            ফর্ম ক্লিয়ার করুন
+                        </button>
+                        <button type="submit" class="bg-bbsNavy hover:bg-bbsNavyDark text-white font-extrabold px-7 py-3 rounded-xl shadow-md hover:shadow-lg transition text-xs sm:text-sm flex items-center gap-2 cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                            </svg>
+                            <span>প্রিন্ট আবেদন ফর্ম</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Camera Modal for Acharya Form -->
+    <div id="tr-camera-modal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4 no-print font-bengali">
+        <div class="bg-white max-w-md w-full rounded-2xl shadow-2xl overflow-hidden">
+            <div class="bg-bbsNavy text-white px-5 py-3.5 flex items-center justify-between">
+                <h3 class="text-sm font-bold">ক্যামেরা দিয়ে ছবি তুলুন</h3>
+                <button type="button" onclick="closeTeacherCamera()" class="text-slate-300 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
+            </div>
+            <div class="p-4 space-y-4">
+                <div class="w-full aspect-[3/4] max-h-80 bg-black rounded-xl overflow-hidden flex items-center justify-center relative">
+                    <video id="tr-camera-video" autoplay playsinline muted class="w-full h-full object-cover"></video>
+                    <canvas id="tr-camera-canvas" class="hidden"></canvas>
+                </div>
+                <p id="tr-camera-status" class="text-xs text-slate-500 text-center"></p>
+                <div class="flex items-center justify-end gap-2">
+                    <button type="button" onclick="closeTeacherCamera()" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100 cursor-pointer">
+                        বাতিল করুন
+                    </button>
+                    <button type="button" onclick="captureTeacherPhoto()" class="px-5 py-2 rounded-lg bg-bbsSaffron hover:bg-[#cf590a] text-white text-xs font-bold shadow flex items-center gap-1.5 cursor-pointer">
+                        <span>ছবি তুলুন</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-bbsNavyDark text-slate-300 pt-10 pb-8 px-4 border-t-4 border-bbsGold no-print">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-bengali">
+            <div>
+                <p class="text-white font-extrabold text-sm">ভবিষ্যৎ ভারত শিক্ষাধাম (BBS) • Reg: 190100067</p>
+                <p class="text-slate-400">৫৭৪ ভিআইপি নগর, আনন্দপুর, কলকাতা - ৭০০১০০ | ফোন: ৮৬৩৭০৪৪৯৭৩ / ৭০৭৬০০৩৮৪০ / ৮১৬৭৫৮৪৪০৯</p>
+            </div>
+            <div class="text-amber-300 font-semibold">
+                www.vbharat.org • আজকের শিশু, আগামীর আদর্শ নাগরিক
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-bbsNavy text-white px-4 py-3 rounded-xl shadow-2xl border border-bbsGold/50 text-xs sm:text-sm font-bengali no-print"></div>
+
+    <script>
+        const DEFAULT_PORTAL_URL = "#admission-portal";
+
+        const BRANCH_PORTAL_LINKS = {
+            "মেমারি": "",
+            "পাল্লা রোড (মেমারি)": "",
+            "গোতান (রায়না)": "",
+            "শ্যামসুন্দর (রায়না)": "",
+            "সেয়ারাবাজার (রায়না)": "",
+            "খণ্ডঘোষ": "",
+            "গুইয়ির (খণ্ডঘোষ)": "",
+            "হাটগবিন্দপুর (বর্ধমান উঃ)": "file:///H:/Bhabissot%20Bharat/GITHUB/Hatgobindapur/bhavishyat_bharat_shikshadham_online_admission_portal%20Hatgobinda%20pur.html",
+            "গুসকরা": "file:///H:/Bhabissot%20Bharat/GITHUB/Guskara/BBS_online_admission_portal%20Guskara.html",
+            "গলসী": "",
+            "দেবশালা (আউশগ্রাম)": "",
+            "নবগ্রাম (বর্ধমান)": "",
+            "বুদবুদ (বর্ধমান)": "",
+            "ভাতার": "",
+            "কুড়মুন": "",
+            "দেওয়ানদিঘি": "",
+            "নবাব হাট": "",
+            "বামুনারা (ভাতার)": "",
+            "রসুলপুর": "",
+            "বোলপুর": "",
+            "ইলামবাজার (ইসলামবাজার)": "",
+            "দুবরাজপুর": "",
+            "বীরভূম নির্ধারিতব্য শাখা": "",
+            "মহেশতলা": "",
+            "সাগরদ্বীপ": "",
+            "বাসন্তী": "",
+            "ক্যানিং": "",
+            "চৌবাগা": "",
+            "চেতলা": "",
+            "যাদবপুর": "",
+            "পুরুলিয়া নির্ধারিতব্য শাখা - ১": "",
+            "পুরুলিয়া নির্ধারিতব্য শাখা - ২": "",
+            "পুরুলিয়া নির্ধারিতব্য শাখা - ৩": "",
+            "ডুমুরজলা": "",
+            "শালিশানি": "",
+            "নদীয়া নির্ধারিতব্য শাখা - ১": "",
+            "নদীয়া নির্ধারিতব্য শাখা - ২": "",
+            "বাঁকুড়া": "",
+            "বাঁকুড়া নির্ধারিতব্য শাখা": "",
+            "বনগাঁও": "",
+            "দাঁতন": "",
+            "মুর্শিদাবাদ": "",
+            "হুগলি নির্ধারিতব্য শাখা": "",
+            "ঝাড়গ্রাম নির্ধারিতব্য শাখা": "",
+            "পূর্ব মেদিনীপুর নির্ধারিতব্য শাখা": "",
+            "চিত্তরঞ্জন অঞ্চল (নির্ধারিতব্য)": "",
+            "দুর্গাপুর": "",
+            "বিধাননগর": ""
+        };
+
+        const FORTY_PLACES = [
+            { name: "মেমারি", district: "পূর্ব বর্ধমান", status: "নির্দিষ্ট" },
+            { name: "পাল্লা রোড (মেমারি)", district: "পূর্ব বর্ধমান", status: "নির্দিষ্ট" },
+            { name: "গোতান (রায়না)", district: "পূর্ব বর্ধমান", status: "নির্দিষ্ট" },
+            { name: "শ্যামসুন্দর (রায়না)", district: "পূর্ব বর্ধমান", status: "নির্দিষ্ট" },
+            { name: "সেয়ারাবাজার (রায়না)", district: "পূর্ব বর্ধমান", status: "নির্দিষ্ট" },
+            { name: "খণ্ডঘোষ", district: "পূর্ব বর্ধমান", status: "নির্দিষ্ট" },
+            { name: "গুইয়ির (খণ্ডঘোষ)", district: "পূর্ব বর্ধমান", status: "নির্দিষ্ট" },
+            { name: "হাটগবিন্দপুর (বর্ধমান উঃ)", district: "পূর্ব বর্ধমান", status: "নির্দিষ্ট" },
+            { name: "গুসকরা", district: "পূর্ব বর্ধমান", status: "নির্দিষ্ট" },
+            { name: "গলসী", district: "পূর্ব বর্ধমান", status: "নির্দিষ্ট" },
+            { name: "দেবশালা (আউশগ্রাম)", district: "পূর্ব বর্ধমান", status: "নির্দিষ্ট" },
+            { name: "নবগ্রাম (বর্ধমান)", district: "পূর্ব বর্ধমান", status: "নির্দিষ্ট" },
+            { name: "বুদবুদ (বর্ধমান)", district: "পূর্ব বর্ধমান", status: "নির্দিষ্ট" },
+            { name: "ভাতার", district: "পূর্ব বর্ধমান", status: "নির্দিষ্ট" },
+            { name: "কুড়মুন", district: "পূর্ব বর্ধমান", status: "নির্দিষ্ট" },
+            { name: "দেওয়ানদিঘি", district: "পূর্ব বর্ধমান", status: "নির্দিষ্ট" },
+            { name: "নবাব হাট", district: "পূর্ব বর্ধমান", status: "নির্দিষ্ট" },
+            { name: "বামুনারা (ভাতার)", district: "পূর্ব বর্ধমান", status: "নির্দিষ্ট" },
+            { name: "রসুলপুর", district: "পূর্ব বর্ধমান", status: "নির্দিষ্ট" },
+
+            { name: "বোলপুর", district: "বীরভূম", status: "নির্দিষ্ট" },
+            { name: "ইলামবাজার (ইসলামবাজার)", district: "বীরভূম", status: "নির্দিষ্ট" },
+            { name: "দুবরাজপুর", district: "বীরভূম", status: "নির্দিষ্ট" },
+            { name: "বীরভূম নির্ধারিতব্য শাখা", district: "বীরভূম", status: "নির্ধারিতব্য" },
+
+            { name: "মহেশতলা", district: "দক্ষিণ ২৪ পরগনা", status: "নির্দিষ্ট" },
+            { name: "সাগরদ্বীপ", district: "দক্ষিণ ২৪ পরগনা", status: "নির্দিষ্ট" },
+            { name: "বাসন্তী", district: "দক্ষিণ ২৪ পরগনা", status: "নির্দিষ্ট" },
+            { name: "ক্যানিং", district: "দক্ষিণ ২৪ পরগনা", status: "নির্দিষ্ট" },
+
+            { name: "চৌবাগা", district: "কলকাতা", status: "নির্দিষ্ট" },
+            { name: "চেতলা", district: "কলকাতা", status: "নির্দিষ্ট" },
+            { name: "যাদবপুর", district: "কলকাতা", status: "নির্দিষ্ট" },
+
+            { name: "পুরুলিয়া নির্ধারিতব্য শাখা - ১", district: "পুরুলিয়া", status: "নির্ধারিতব্য" },
+            { name: "পুরুলিয়া নির্ধারিতব্য শাখা - ২", district: "পুরুলিয়া", status: "নির্ধারিতব্য" },
+            { name: "পুরুলিয়া নির্ধারিতব্য শাখা - ৩", district: "পুরুলিয়া", status: "নির্ধারিতব্য" },
+
+            { name: "ডুমুরজলা", district: "হাওড়া", status: "নির্দিষ্ট" },
+            { name: "শালিশানি", district: "হাওড়া", status: "নির্দিষ্ট" },
+
+            { name: "নদীয়া নির্ধারিতব্য শাখা - ১", district: "নদীয়া", status: "নির্ধারিতব্য" },
+            { name: "নদীয়া নির্ধারিতব্য শাখা - ২", district: "নদীয়া", status: "নির্ধারিতব্য" },
+
+            { name: "বাঁকুড়া", district: "বাঁকুড়া", status: "নির্দিষ্ট" },
+            { name: "বাঁকুড়া নির্ধারিতব্য শাখা", district: "বাঁকুড়া", status: "নির্ধারিতব্য" },
+
+            { name: "বনগাঁও", district: "উত্তর ২৪ পরগনা", status: "নির্দিষ্ট" },
+            { name: "দাঁতন", district: "পশ্চিম মেদিনীপুর", status: "নির্দিষ্ট" },
+            { name: "মুর্শিদাবাদ", district: "মুর্শিদাবাদ", status: "নির্দিষ্ট" },
+            { name: "হুগলি নির্ধারিতব্য শাখা", district: "হুগলি", status: "নির্ধারিতব্য" },
+            { name: "ঝাড়গ্রাম নির্ধারিতব্য শাখা", district: "ঝাড়গ্রাম", status: "নির্ধারিতব্য" },
+            { name: "পূর্ব মেদিনীপুর নির্ধারিতব্য শাখা", district: "পূর্ব মেদিনীপুর", status: "নির্ধারিতব্য" },
+            { name: "চিত্তরঞ্জন অঞ্চল (নির্ধারিতব্য)", district: "পশ্চিম বর্ধমান", status: "নির্ধারিতব্য" },
+            { name: "দুর্গাপুর", district: "পশ্চিম বর্ধমান", status: "নির্দিষ্ট" },
+            { name: "বিধাননগর", district: "পশ্চিম বর্ধমান", status: "নির্দিষ্ট" }
+        ];
+
+        const DISTRICT_SUMMARY = [
+            { sl: '১', district: 'পূর্ব বর্ধমান', total: '১৯টি', fixed: '১. মেমারি, ২. পাল্লা রোড (মেমারি), ৩. গোতান (রায়না), ৪. শ্যামসুন্দর (রায়না), ৫. সেয়ারাবাজার (রায়না), ৬. খণ্ডঘোষ, ৭. গুইয়ির (খণ্ডঘোষ), ৮. হাটগবিন্দপুর (বর্ধমান উঃ), ৯. গুসকরা, ১০. গলসী, ১১. দেবশালা (আউশগ্রাম), ১২. নবগ্রাম (বর্ধমান), ১৩. বুদবুদ (বর্ধমান), ১৪. ভাতার, ১৫. কুড়মুন, ১৬. দেওয়ানদিঘি, ১৭. নবাব হাট, ১৮. বামুনারা (ভাতার), ১৯. রসুলপুর', pending: '—' },
+            { sl: '২', district: 'বীরভূম', total: '৪টি', fixed: '১. বোলপুর, ২. ইলামবাজার (ইসলামবাজার), ৩. দুবরাজপুর', pending: '১টি' },
+            { sl: '৩', district: 'দক্ষিণ ২৪ পরগনা', total: '৪টি', fixed: '১. মহেশতলা, ২. সাগরদ্বীপ, ৩. বাসন্তী, ৪. ক্যানিং', pending: '—' },
+            { sl: '৪', district: 'কলকাতা', total: '৩টি', fixed: '১. চৌবাগা, ২. চেতলা, ৩. যাদবপুর', pending: '—' },
+            { sl: '৫', district: 'পুরুলিয়া', total: '৩টি', fixed: '—', pending: '৩টি' },
+            { sl: '৬', district: 'হাওড়া', total: '২টি', fixed: '১. ডুমুরজলা, ২. শালিশানি', pending: '—' },
+            { sl: '৭', district: 'নদীয়া', total: '২টি', fixed: '—', pending: '২টি' },
+            { sl: '৮', district: 'বাঁকুড়া', total: '২টি', fixed: '১. বাঁকুড়া', pending: '১টি' },
+            { sl: '৯', district: 'উত্তর ২৪ পরগনা', total: '১টি', fixed: '১. বনগাঁও', pending: '—' },
+            { sl: '১০', district: 'পশ্চিম মেদিনীপুর', total: '১টি', fixed: '১. দাঁতন', pending: '—' },
+            { sl: '১১', district: 'মুর্শিদাবাদ', total: '১টি', fixed: '১. মুর্শিদাবাদ', pending: '—' },
+            { sl: '১২', district: 'হুগলি', total: '১টি', fixed: '—', pending: '১টি' },
+            { sl: '১৩', district: 'ঝাড়গ্রাম', total: '১টি', fixed: '—', pending: '১টি' },
+            { sl: '১৪', district: 'পূর্ব মেদিনীপুর', total: '১টি', fixed: '—', pending: '১টি' },
+            { sl: '১৫', district: 'পশ্চিম বর্ধমান', total: '৩টি', fixed: '১. দুর্গাপুর, ২. বিধাননগর', pending: '১টি (চিত্তরঞ্জন অঞ্চল)' }
+        ];
+
+        function getPortalUrlForPlace(placeName) {
+            const custom = (BRANCH_PORTAL_LINKS[placeName] || "").trim();
+            return custom || DEFAULT_PORTAL_URL;
+        }
+
+        function initAdmissionSection() {
+            const distSelect = document.getElementById('adm-district-select');
+            const districts = [...new Set(FORTY_PLACES.map(p => p.district))];
+            districts.forEach(d => {
+                const opt = document.createElement('option');
+                opt.value = d;
+                opt.textContent = d;
+                distSelect.appendChild(opt);
+            });
+            populatePlaceDropdown("ALL");
+            renderFortyPlacesBoxes(FORTY_PLACES, "");
+        }
+
+        function populatePlaceDropdown(district) {
+            const placeSelect = document.getElementById('adm-place-select');
+            placeSelect.innerHTML = '<option value="">— স্থান নির্বাচন করুন —</option>';
+            const list = district === "ALL"
+                ? FORTY_PLACES
+                : FORTY_PLACES.filter(p => p.district === district);
+
+            list.forEach(item => {
+                const opt = document.createElement('option');
+                opt.value = item.name;
+                opt.textContent = `${item.name} (${item.district})`;
+                placeSelect.appendChild(opt);
+            });
+        }
+
+        function onAdmissionDistrictChange() {
+            const dist = document.getElementById('adm-district-select').value;
+            populatePlaceDropdown(dist);
+            const filtered = dist === "ALL"
+                ? FORTY_PLACES
+                : FORTY_PLACES.filter(p => p.district === dist);
+            renderFortyPlacesBoxes(filtered, "");
+            document.getElementById('selected-place-banner').classList.add('hidden');
+        }
+
+        function onAdmissionPlaceDropdownChange() {
+            const placeName = document.getElementById('adm-place-select').value;
+            if (!placeName) return;
+            const found = FORTY_PLACES.find(p => p.name === placeName);
+            if (found) {
+                document.getElementById('adm-district-select').value = found.district;
+                const filtered = FORTY_PLACES.filter(p => p.district === found.district);
+                renderFortyPlacesBoxes(filtered, placeName);
+                showSelectedBanner(found);
+            }
+        }
+
+        function showSelectedBanner(placeObj) {
+            const url = getPortalUrlForPlace(placeObj.name);
+            const banner = document.getElementById('selected-place-banner');
+            document.getElementById('banner-place-name').textContent = placeObj.name;
+            document.getElementById('banner-district-name').textContent = `(${placeObj.district})`;
+            const linkEl = document.getElementById('banner-portal-link');
+            linkEl.href = url;
+            if (url.startsWith("http")) {
+                linkEl.setAttribute("target", "_blank");
+                linkEl.setAttribute("rel", "noopener noreferrer");
+            } else {
+                linkEl.removeAttribute("target");
+            }
+            banner.classList.remove('hidden');
+        }
+
+        function renderFortyPlacesBoxes(places, activePlaceName) {
+            const grid = document.getElementById('forty-places-grid');
+            document.getElementById('places-count-label').textContent = places.length;
+
+            grid.innerHTML = places.map((p, idx) => {
+                const url = getPortalUrlForPlace(p.name);
+                const isActive = p.name === activePlaceName;
+                const externalAttrs = url.startsWith("http") ? `target="_blank" rel="noopener noreferrer"` : "";
+                return `
+                    <a href="${url}" ${externalAttrs}
+                       onclick="handlePlaceBoxClick(event, '${p.name.replace(/'/g, "\\'")}', '${p.district.replace(/'/g, "\\'")}', '${url.replace(/'/g, "\\'")}')"
+                       class="group block rounded-2xl p-3.5 border-2 transition card-hover ${
+                           isActive
+                               ? 'bg-bbsSaffronLight border-bbsSaffron shadow-md'
+                               : 'bg-white border-slate-200 hover:bg-bbsSaffronLight'
+                       }">
+                        <div class="flex items-center justify-between text-[11px] text-slate-400 font-semibold mb-1">
+                            <span>#${idx + 1}</span>
+                            <span class="text-bbsBrown">${p.district}</span>
+                        </div>
+                        <div class="font-extrabold text-sm text-bbsNavy group-hover:text-bbsSaffron transition leading-snug">
+                            ${p.name}
+                        </div>
+                        <div class="mt-2 text-[11px] font-bold text-bbsGreen flex items-center justify-between">
+                            <span>পোর্টাল খুলুন</span>
+                            <span>→</span>
+                        </div>
+                    </a>
+                `;
+            }).join('');
+        }
+
+        function handlePlaceBoxClick(e, placeName, districtName, url) {
+            document.getElementById('adm-district-select').value = districtName;
+            populatePlaceDropdown(districtName);
+            document.getElementById('adm-place-select').value = placeName;
+            showSelectedBanner({ name: placeName, district: districtName });
+
+            if (!url || url === "#admission-portal") {
+                e.preventDefault();
+                showToast(`"${placeName}" (${districtName})-এর পোর্টাল লিঙ্ক কোডের BRANCH_PORTAL_LINKS-এ যুক্ত করার জায়গা রাখা হয়েছে।`);
+            }
+        }
+
+        function openSelectedAdmissionPortal() {
+            const placeName = document.getElementById('adm-place-select').value;
+            if (!placeName) {
+                showToast("অনুগ্রহ করে প্রথমে একটি স্থান বাছুন অথবা নিচের যেকোনো বক্সে ক্লিক করুন।");
+                return;
+            }
+            const url = getPortalUrlForPlace(placeName);
+            if (url && url !== "#admission-portal") {
+                window.open(url, "_blank", "noopener,noreferrer");
+            } else {
+                showToast(`"${placeName}"-এর পোর্টাল লিঙ্ক যুক্ত করার জায়গা নির্ধারিত আছে।`);
+            }
+        }
+
+        function resetAdmissionFilter() {
+            document.getElementById('adm-district-select').value = "ALL";
+            populatePlaceDropdown("ALL");
+            renderFortyPlacesBoxes(FORTY_PLACES, "");
+            document.getElementById('selected-place-banner').classList.add('hidden');
+        }
+
+        function focusAdmissionSelector() {
+            const card = document.getElementById('admission-selector-card');
+            card.classList.add('ring-4', 'ring-bbsSaffron/40');
+            setTimeout(() => card.classList.remove('ring-4', 'ring-bbsSaffron/40'), 1400);
+        }
+
+        function handleTeacherPrint(e) {
+            e.preventDefault();
+            const todayStr = new Date().toLocaleDateString('bn-BD');
+            document.getElementById('tr-print-date').textContent = todayStr;
+            showToast("আবেদন ফর্ম প্রিন্টের জন্য প্রস্তুত। নিকটবর্তী শাখায় যোগাযোগ করুন।");
+            setTimeout(() => window.print(), 200);
+        }
+
+        function renderDistrictSummary() {
+            const tbody = document.getElementById('district-summary-body');
+            tbody.innerHTML = DISTRICT_SUMMARY.map(r => `
+                <tr class="hover:bg-amber-50/40">
+                    <td class="p-3 font-bold text-bbsNavy">${r.sl}</td>
+                    <td class="p-3 font-bold text-slate-900">${r.district}</td>
+                    <td class="p-3"><span class="bg-bbsSaffronLight text-bbsBrown font-bold px-2.5 py-0.5 rounded-full text-xs">${r.total}</span></td>
+                    <td class="p-3 text-slate-700">${r.fixed}</td>
+                    <td class="p-3 text-slate-500">${r.pending}</td>
+                </tr>
+            `).join('');
+        }
+
+        function setLang(lang) {
+            const btnBn = document.getElementById('btn-bn');
+            const btnEn = document.getElementById('btn-en');
+            if (lang === 'en') {
+                btnEn.className = 'px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-bbsSaffron text-white transition';
+                btnBn.className = 'px-2.5 py-0.5 rounded-md text-[11px] font-semibold text-slate-300 hover:text-white transition';
+            } else {
+                btnBn.className = 'px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-bbsSaffron text-white transition';
+                btnEn.className = 'px-2.5 py-0.5 rounded-md text-[11px] font-semibold text-slate-300 hover:text-white transition';
+            }
+            document.querySelectorAll('[data-en][data-bn]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${lang}`);
+            });
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 4200);
+        }
+
+        // --- Acharya Form Dropdown, Aadhaar & Camera Functions ---
+        let trCameraStream = null;
+
+        function populateTeacherBranchDropdown() {
+            const select = document.getElementById('tr-branch');
+            if (!select) return;
+            FORTY_PLACES.forEach(item => {
+                const opt = document.createElement('option');
+                opt.value = `${item.name} (${item.district})`;
+                opt.textContent = `${item.name} — ${item.district}`;
+                select.appendChild(opt);
+            });
+        }
+
+        function formatTeacherAadhaar(input) {
+            const digits = input.value.replace(/\D/g, '').substring(0, 12);
+            input.value = digits.replace(/(\d{4})(?=\d)/g, '$1 ');
+        }
+
+        function setTeacherPhoto(dataUrl) {
+            const img = document.getElementById('tr-photo-preview');
+            const placeholder = document.getElementById('tr-photo-placeholder');
+            img.src = dataUrl;
+            img.classList.remove('hidden');
+            placeholder.classList.add('hidden');
+        }
+
+        function resetTeacherPhoto() {
+            const img = document.getElementById('tr-photo-preview');
+            const placeholder = document.getElementById('tr-photo-placeholder');
+            const fileInput = document.getElementById('tr-photo-input');
+            if (fileInput) fileInput.value = '';
+            img.src = '';
+            img.classList.add('hidden');
+            placeholder.classList.remove('hidden');
+            closeTeacherCamera();
+        }
+
+        function handleTeacherPhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            if (!file.type.startsWith('image/')) {
+                showToast('অনুগ্রহ করে একটি বৈধ ছবি (JPG / PNG) নির্বাচন করুন।');
+                return;
+            }
+            if (file.size > 5 * 1024 * 1024) {
+                showToast('ছবির সাইজ ৫ এমবি-র কম হতে হবে।');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                setTeacherPhoto(e.target.result);
+                showToast('ছবি সফলভাবে যুক্ত হয়েছে।');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function openTeacherCamera() {
+            const statusEl = document.getElementById('tr-camera-status');
+            if (statusEl) statusEl.textContent = 'ক্যামেরা চালু হচ্ছে...';
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                showToast('আপনার ব্রাউজারে ক্যামেরা সাপোর্ট করছে না। “ছবি বাছুন” ব্যবহার করুন।');
+                return;
+            }
+
+            closeTeacherCamera();
+
+            const constraintsList = [
+                { video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 800 } }, audio: false },
+                { video: { facingMode: 'user' }, audio: false },
+                { video: true, audio: false }
+            ];
+
+            let stream = null;
+            for (const constraints of constraintsList) {
+                try {
+                    stream = await navigator.mediaDevices.getUserMedia(constraints);
+                    if (stream) break;
+                } catch (e) {
+                    // পরের constraint চেষ্টা করা হবে
+                }
+            }
+
+            if (!stream) {
+                showToast('ক্যামেরা চালু করা যায়নি। ব্রাউজারে ক্যামেরার অনুমতি দিন বা “ছবি বাছুন” ব্যবহার করুন।');
+                return;
+            }
+
+            trCameraStream = stream;
+            const video = document.getElementById('tr-camera-video');
+            video.srcObject = trCameraStream;
+            document.getElementById('tr-camera-modal').classList.remove('hidden');
+
+            try {
+                await video.play();
+                if (statusEl) statusEl.textContent = 'নিজের মুখ ফ্রেমে রেখে “ছবি তুলুন” চাপুন।';
+            } catch (playErr) {
+                if (statusEl) statusEl.textContent = 'ভিডিও প্রিভিউ লোড হচ্ছে...';
+            }
+        }
+
+        function captureTeacherPhoto() {
+            const video = document.getElementById('tr-camera-video');
+            const canvas = document.getElementById('tr-camera-canvas');
+            const w = video.videoWidth || 480;
+            const h = video.videoHeight || 640;
+
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
+            setTeacherPhoto(dataUrl);
+            closeTeacherCamera();
+            showToast('ক্যামেরা থেকে ছবি তোলা সম্পন্ন হয়েছে।');
+        }
+
+        function closeTeacherCamera() {
+            if (trCameraStream) {
+                trCameraStream.getTracks().forEach(track => track.stop());
+                trCameraStream = null;
+            }
+            const video = document.getElementById('tr-camera-video');
+            if (video) {
+                video.pause();
+                video.srcObject = null;
+            }
+            const modal = document.getElementById('tr-camera-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        window.addEventListener('beforeunload', closeTeacherCamera);
+
+        initAdmissionSection();
+        renderDistrictSummary();
+        populateTeacherBranchDropdown();
+    </script>
+</body>
+</html>

@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="VBlogo 2.png">
+    <title>ভবিষ্যৎ ভারত সেবা পরিষদ | Bhavishyat Bharat Seva Parishad</title>
+    <meta name="description" content="সেবা • স্বাস্থ্য • সহমর্মিতা • পুনর্বাসন • সমাজকল্যাণ — ভবিষ্যৎ ভারত সেবা পরিষদ">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Noto Serif Bengali, Hind Siliguri & Cinzel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', 'sans-serif'],
+                        serif: ['"Noto Serif Bengali"', 'serif'],
+                        display: ['"Cinzel"', 'serif'],
+                    },
+                    colors: {
+                        saffron: {
+                            50: '#fff8f1',
+                            100: '#feecdc',
+                            200: '#fcd9bd',
+                            500: '#d97706',
+                            600: '#c2410c',
+                            700: '#9a3412',
+                            800: '#7c2d12',
+                            900: '#431407',
+                        },
+                        sevaTeal: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        },
+                        royal: {
+                            800: '#1e3a8a',
+                            900: '#172554',
+                            950: '#0f172a',
+                        },
+                        cream: '#fdfbf7',
+                        gold: '#b45309'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .bg-cultural-pattern {
+            background-color: #fdfbf7;
+            background-image: radial-gradient(#0f766e 0.55px, transparent 0.55px), radial-gradient(#d97706 0.55px, #fdfbf7 0.55px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+            background-blend-mode: multiply;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #431407 0%, #7c2d12 32%, #0f766e 72%, #172554 100%);
+        }
+
+        .gold-divider {
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #d97706, #0f766e, #d97706, transparent);
+        }
+
+        @keyframes slowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .mandala-spin {
+            animation: slowSpin 95s linear infinite;
+        }
+
+        .card-lift {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .card-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 32px -12px rgba(15, 118, 110, 0.18);
+        }
+    </style>
+</head>
+<body class="bg-cream text-slate-800 font-sans antialiased selection:bg-sevaTeal-100 selection:text-sevaTeal-900">
+
+    <!-- 1. Top Cultural Strip -->
+    <div class="bg-royal-950 text-amber-100 text-xs sm:text-sm py-2 px-4 border-b border-amber-500/30">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center gap-2.5">
+                <span class="font-medium tracking-wide text-amber-300"
+                      data-bn="সেবা • স্বাস্থ্য • সহমর্মিতা • পুনর্বাসন • সমাজকল্যাণ"
+                      data-en="Service • Healthcare • Compassion • Rehabilitation • Welfare">
+                    সেবা • স্বাস্থ্য • সহমর্মিতা • পুনর্বাসন • সমাজকল্যাণ
+                </span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 sm:gap-4 text-amber-100/90">
+                <span class="flex flex-wrap items-center gap-1.5">
+                    <i class="fa-solid fa-phone text-amber-400"></i>
+                    <a href="tel:8902495764" class="hover:text-white transition">8902495764</a>
+                    <span>/</span>
+                    <a href="tel:9002035456" class="hover:text-white transition">9002035456</a>
+                    <span>/</span>
+                    <a href="tel:8167584409" class="hover:text-white transition">8167584409</a>
+                </span>
+                <span class="hidden md:inline text-slate-500">|</span>
+                <a href="mailto:info@vbharat.org" class="hidden sm:inline-flex items-center gap-1 hover:text-white transition">
+                    <i class="fa-solid fa-envelope text-amber-400"></i>
+                    <span>info@vbharat.org</span>
+                </a>
+
+                <!-- Bengali / English Language Switcher -->
+                <div class="inline-flex rounded-lg bg-slate-800/90 p-0.5 border border-amber-400/30">
+                    <button id="lang-bn" type="button" onclick="setLanguage('bn')"
+                            class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-saffron-600 text-white transition cursor-pointer">
+                        বাংলা
+                    </button>
+                    <button id="lang-en" type="button" onclick="setLanguage('en')"
+                            class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold text-slate-300 hover:text-white transition cursor-pointer">
+                        English
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Sticky Navbar -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-amber-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-3.5 gap-4">
+                <!-- Brand Logo & Title -->
+                <a href="#" class="flex items-center gap-3.5 group">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white p-0.5 flex items-center justify-center shadow-md border-2 border-amber-400 shrink-0 overflow-hidden group-hover:scale-105 transition-transform">
+                        <img src="VBlogo 2.png" alt="ভবিষ্যৎ ভারত সেবা পরিষদ লোগো"
+                             class="w-full h-full object-contain rounded-full"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <span class="hidden w-full h-full rounded-full bg-gradient-to-br from-sevaTeal-700 to-royal-900 items-center justify-center text-amber-200">
+                            <i class="fa-solid fa-hands-holding-child text-xl"></i>
+                        </span>
+                    </div>
+                    <div>
+                        <h1 class="font-serif text-lg sm:text-xl font-bold text-saffron-900 leading-tight"
+                            data-bn="ভবিষ্যৎ ভারত সেবা পরিষদ"
+                            data-en="Bhavishyat Bharat Seva Parishad">
+                            ভবিষ্যৎ ভারত সেবা পরিষদ
+                        </h1>
+                        <p class="font-display text-[10px] sm:text-xs font-semibold tracking-wider text-sevaTeal-800 uppercase">
+                            Bhavishyat Bharat Seva Parishad
+                        </p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-5 text-sm xl:text-base font-medium text-slate-700">
+                    <a href="#about" class="hover:text-sevaTeal-700 transition py-1" data-bn="পরিচিতি" data-en="About">পরিচিতি</a>
+                    <a href="#vision-mission" class="hover:text-sevaTeal-700 transition py-1" data-bn="লক্ষ্য ও উদ্দেশ্য" data-en="Vision & Mission">লক্ষ্য ও উদ্দেশ্য</a>
+                    <a href="#services" class="hover:text-sevaTeal-700 transition py-1" data-bn="সেবা ক্ষেত্রসমূহ" data-en="Services">সেবা ক্ষেত্রসমূহ</a>
+                    <a href="#autism-rehab" class="hover:text-sevaTeal-700 transition py-1" data-bn="অটিজম কেয়ার ও পুনর্বাসন" data-en="Autism & Rehab">অটিজম কেয়ার ও পুনর্বাসন</a>
+                    <a href="#camps" class="hover:text-sevaTeal-700 transition py-1" data-bn="স্বাস্থ্যকেন্দ্র" data-en="Health Centers">স্বাস্থ্যকেন্দ্র</a>
+                    <a href="#contact" class="hover:text-sevaTeal-700 transition py-1" data-bn="স্বেচ্ছাসেবক ও যোগাযোগ" data-en="Volunteer & Contact">স্বেচ্ছাসেবক ও যোগাযোগ</a>
+
+                    <!-- Main Website Button -->
+                    <a href="https://www.vbharat.org" target="_blank" rel="noopener noreferrer"
+                       class="ml-1 inline-flex items-center gap-2 bg-gradient-to-r from-sevaTeal-700 to-royal-900 hover:from-sevaTeal-800 hover:to-royal-950 text-white px-4 py-2 rounded-xl shadow-sm hover:shadow transition font-semibold text-xs sm:text-sm">
+                        <span data-bn="মূল ওয়েবসাইট" data-en="Main Website">মূল ওয়েবসাইট</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" type="button" aria-label="মেনু খুলুন"
+                        class="lg:hidden p-2.5 rounded-xl text-royal-900 hover:bg-amber-100 transition cursor-pointer">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-amber-100 px-4 pt-2 pb-5 shadow-lg">
+            <div class="flex flex-col space-y-2 text-base font-medium">
+                <a href="#about" class="mobile-link px-3 py-2 rounded-lg hover:bg-sevaTeal-50 text-slate-800" data-bn="পরিচিতি" data-en="About">পরিচিতি</a>
+                <a href="#vision-mission" class="mobile-link px-3 py-2 rounded-lg hover:bg-sevaTeal-50 text-slate-800" data-bn="লক্ষ্য ও উদ্দেশ্য" data-en="Vision & Mission">লক্ষ্য ও উদ্দেশ্য</a>
+                <a href="#services" class="mobile-link px-3 py-2 rounded-lg hover:bg-sevaTeal-50 text-slate-800" data-bn="সেবা ক্ষেত্রসমূহ" data-en="Services">সেবা ক্ষেত্রসমূহ</a>
+                <a href="#autism-rehab" class="mobile-link px-3 py-2 rounded-lg hover:bg-sevaTeal-50 text-slate-800" data-bn="অটিজম কেয়ার ও পুনর্বাসন" data-en="Autism & Rehab">অটিজম কেয়ার ও পুনর্বাসন</a>
+                <a href="#camps" class="mobile-link px-3 py-2 rounded-lg hover:bg-sevaTeal-50 text-slate-800" data-bn="স্বাস্থ্যকেন্দ্র" data-en="Health Centers">স্বাস্থ্যকেন্দ্র</a>
+                <a href="#contact" class="mobile-link px-3 py-2 rounded-lg hover:bg-sevaTeal-50 text-slate-800" data-bn="স্বেচ্ছাসেবক ও যোগাযোগ" data-en="Volunteer & Contact">স্বেচ্ছাসেবক ও যোগাযোগ</a>
+                <div class="pt-2">
+                    <a href="https://www.vbharat.org" target="_blank" rel="noopener noreferrer"
+                       class="w-full inline-flex justify-center items-center gap-2 bg-royal-900 text-white px-4 py-2.5 rounded-xl font-semibold text-sm">
+                        <span>www.vbharat.org</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. Hero Section -->
+    <section class="relative hero-gradient text-white overflow-hidden py-16 sm:py-24 lg:py-28">
+        <!-- Rotating Mandala SVG Watermarks -->
+        <div class="absolute -right-24 -top-24 w-96 h-96 opacity-10 pointer-events-none mandala-spin">
+            <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="100" r="95" stroke="#fcd34d" stroke-width="1.5" stroke-dasharray="6 4"/>
+                <circle cx="100" cy="100" r="75" stroke="#fcd34d" stroke-width="1.5"/>
+                <circle cx="100" cy="100" r="55" stroke="#fcd34d" stroke-width="1"/>
+                <polygon points="100,10 190,100 100,190 10,100" stroke="#fcd34d" stroke-width="1.5"/>
+                <polygon points="36,36 164,36 164,164 36,164" stroke="#fcd34d" stroke-width="1.5"/>
+            </svg>
+        </div>
+        <div class="absolute -left-24 -bottom-24 w-80 h-80 opacity-10 pointer-events-none">
+            <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="100" r="90" stroke="#99f6e4" stroke-width="2"/>
+                <circle cx="100" cy="100" r="60" stroke="#99f6e4" stroke-width="1.5"/>
+                <polygon points="100,15 185,100 100,185 15,100" stroke="#99f6e4" stroke-width="1.5"/>
+            </svg>
+        </div>
+
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Tagline Pill -->
+            <div class="inline-flex flex-wrap justify-center items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-amber-300/40 text-amber-200 text-xs sm:text-sm font-medium mb-6 backdrop-blur-sm">
+                <span data-bn="সেবা" data-en="Service">সেবা</span>
+                <span class="text-amber-400">•</span>
+                <span data-bn="স্বাস্থ্য" data-en="Healthcare">স্বাস্থ্য</span>
+                <span class="text-amber-400">•</span>
+                <span data-bn="সহমর্মিতা" data-en="Compassion">সহমর্মিতা</span>
+                <span class="text-amber-400">•</span>
+                <span data-bn="পুনর্বাসন" data-en="Rehabilitation">পুনর্বাসন</span>
+                <span class="text-amber-400">•</span>
+                <span data-bn="সমাজকল্যাণ" data-en="Welfare">সমাজকল্যাণ</span>
+            </div>
+
+            <!-- Hero Emblem Logo -->
+            <div class="flex justify-center mb-6">
+                <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white p-1.5 shadow-2xl border-4 border-amber-300/80 flex items-center justify-center overflow-hidden">
+                    <img src="VBlogo 2.png" alt="ভবিষ্যৎ ভারত সেবা পরিষদ লোগো"
+                         class="w-full h-full object-contain rounded-full"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span class="hidden w-full h-full rounded-full bg-white/15 items-center justify-center text-sevaTeal-800">
+                        <i class="fa-solid fa-hand-holding-heart text-4xl"></i>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Title -->
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-snug mb-2"
+                data-bn="ভবিষ্যৎ ভারত সেবা পরিষদ"
+                data-en="Bhavishyat Bharat Seva Parishad">
+                ভবিষ্যৎ ভারত সেবা পরিষদ
+            </h2>
+            <p class="font-display text-xs sm:text-sm md:text-base tracking-[0.2em] text-amber-300 uppercase mb-8">
+                BHAVISHYAT BHARAT SEVA PARISHAD
+            </p>
+
+            <!-- Inspiring Quote Card -->
+            <div class="max-w-3xl mx-auto bg-white/10 backdrop-blur-md border border-amber-300/30 rounded-2xl p-6 sm:p-8 mb-8 shadow-xl">
+                <p class="font-serif text-xl sm:text-2xl lg:text-3xl font-semibold text-amber-200 leading-relaxed"
+                   data-bn="“মানব সেবাই পরম ধর্ম — সুস্থ, স্বনির্ভর ও সহমর্মী সমাজ গঠনই আমাদের অঙ্গীকার।”"
+                   data-en="“Service to humanity is the highest dharma — building a healthy, self-reliant, and compassionate society is our pledge.”">
+                    “মানব সেবাই পরম ধর্ম — সুস্থ, স্বনির্ভর ও সহমর্মী সমাজ গঠনই আমাদের অঙ্গীকার।”
+                </p>
+            </div>
+
+            <!-- Intro Paragraph -->
+            <p class="max-w-3xl mx-auto text-base sm:text-lg text-amber-50/90 leading-relaxed mb-10"
+               data-bn="স্থায়ী ও অস্থায়ী স্বাস্থ্যকেন্দ্র, অটিজম কেয়ার ও বিশেষ শিশু সহায়তা, মেডিকেল রিহ্যাবিলিটেশন এবং নিঃস্বার্থ সমাজসেবার মাধ্যমে সমাজের প্রতিটি স্তরে সহজলভ্য ও মানবিক স্বাস্থ্যসেবা পৌঁছে দেওয়াই আমাদের লক্ষ্য।"
+               data-en="Our mission is to bring accessible, compassionate healthcare to every section of society through permanent and temporary health centers, autism care, medical rehabilitation, and selfless social service.">
+                স্থায়ী ও অস্থায়ী স্বাস্থ্যকেন্দ্র, অটিজম কেয়ার ও বিশেষ শিশু সহায়তা, মেডিকেল রিহ্যাবিলিটেশন এবং নিঃস্বার্থ সমাজসেবার মাধ্যমে সমাজের প্রতিটি স্তরে সহজলভ্য ও মানবিক স্বাস্থ্যসেবা পৌঁছে দেওয়াই আমাদের লক্ষ্য।
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#services" class="px-7 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-saffron-950 font-bold text-base shadow-lg hover:shadow-xl transition flex items-center gap-2">
+                    <span data-bn="আমাদের সেবা দেখুন" data-en="Explore Our Services">আমাদের সেবা দেখুন</span>
+                    <i class="fa-solid fa-arrow-down"></i>
+                </a>
+                <a href="#contact" class="px-7 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/30 font-semibold text-base transition flex items-center gap-2">
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+                    <span data-bn="স্বেচ্ছাসেবক / সহায়তা আবেদন" data-en="Volunteer / Request Support">স্বেচ্ছাসেবক / সহায়তা আবেদন</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="gold-divider"></div>
+
+    <!-- 4. About Us Section -->
+    <section id="about" class="py-16 sm:py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-sevaTeal-700 font-semibold tracking-wider text-sm uppercase" data-bn="আমাদের পরিচয়" data-en="About Us">আমাদের পরিচয়</span>
+                <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-royal-900 mt-1"
+                    data-bn="সহমর্মিতা ও বিজ্ঞানের সমন্বয়ে মানবিক স্বাস্থ্যসেবা"
+                    data-en="Compassionate Healthcare Powered by Empathy & Science">
+                    সহমর্মিতা ও বিজ্ঞানের সমন্বয়ে মানবিক স্বাস্থ্যসেবা
+                </h2>
+                <div class="w-20 h-1 bg-saffron-600 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="bg-sevaTeal-50/70 border border-sevaTeal-100 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-sm">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-8 space-y-5 text-slate-700 text-base sm:text-lg leading-relaxed">
+                        <p data-bn="ভবিষ্যৎ ভারত সেবা পরিষদ (Bhavishyat Bharat Seva Parishad) পশ্চিমবঙ্গের প্রত্যন্ত গ্রামাঞ্চল থেকে শুরু করে শহরাঞ্চলের মানুষের জন্য সুলভ ও মানসম্মত স্বাস্থ্যসেবা নিশ্চিত করতে কাজ করে চলেছে। স্থায়ী ও অস্থায়ী স্বাস্থ্যকেন্দ্র এবং ভ্রাম্যমাণ মেডিকেল টিমের মাধ্যমে আমরা প্রাথমিক চিকিৎসা ও রোগ নির্ণয় পরিষেবা পৌঁছে দিই।"
+                           data-en="Bhavishyat Bharat Seva Parishad works across rural and urban West Bengal to ensure accessible, quality healthcare. Through permanent and temporary health centers and mobile medical teams, we deliver primary care and diagnostic support directly to communities.">
+                            ভবিষ্যৎ ভারত সেবা পরিষদ (Bhavishyat Bharat Seva Parishad) পশ্চিমবঙ্গের প্রত্যন্ত গ্রামাঞ্চল থেকে শুরু করে শহরাঞ্চলের মানুষের জন্য সুলভ ও মানসম্মত স্বাস্থ্যসেবা নিশ্চিত করতে কাজ করে চলেছে। স্থায়ী ও অস্থায়ী স্বাস্থ্যকেন্দ্র এবং ভ্রাম্যমাণ মেডিকেল টিমের মাধ্যমে আমরা প্রাথমিক চিকিৎসা ও রোগ নির্ণয় পরিষেবা পৌঁছে দিই।
+                        </p>
+                        <p data-bn="পাশাপাশি আমাদের অন্যতম প্রধান অঙ্গীকার হলো অটিজম ও বিশেষ চাহিদাসম্পন্ন শিশুদের জন্য সহমর্মিতামূলক পরিচর্যা, স্পিচ ও অকুপেশনাল থেরাপি এবং দুর্ঘটনা বা অসুস্থতাপরবর্তী মেডিকেল রিহ্যাবিলিটেশন। আমরা বিশ্বাস করি, প্রতিটি মানুষই সম্মানের সাথে সুস্থ ও স্বনির্ভর জীবনযাপনের অধিকারী।"
+                           data-en="Our core commitment also includes compassionate autism care, speech and occupational therapy for special needs children, and post-injury medical rehabilitation. We believe every individual deserves a healthy, dignified, and self-reliant life.">
+                            পাশাপাশি আমাদের অন্যতম প্রধান অঙ্গীকার হলো অটিজম ও বিশেষ চাহিদাসম্পন্ন শিশুদের জন্য সহমর্মিতামূলক পরিচর্যা, স্পিচ ও অকুপেশনাল থেরাপি এবং দুর্ঘটনা বা অসুস্থতাপরবর্তী মেডিকেল রিহ্যাবিলিটেশন। আমরা বিশ্বাস করি, প্রতিটি মানুষই সম্মানের সাথে সুস্থ ও স্বনির্ভর জীবনযাপনের অধিকারী।
+                        </p>
+                    </div>
+
+                    <!-- Stats Highlight Card -->
+                    <div class="lg:col-span-4">
+                        <div class="bg-gradient-to-br from-royal-900 to-sevaTeal-900 text-white rounded-2xl p-7 shadow-lg border border-amber-400/30 space-y-5">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center text-xl shrink-0">
+                                    <i class="fa-solid fa-hospital-user"></i>
+                                </div>
+                                <div>
+                                    <div class="text-2xl font-bold text-amber-300">২৪/৭</div>
+                                    <div class="text-xs sm:text-sm text-amber-50/90" data-bn="মানবিক সহায়তা ও দিকনির্দেশনা" data-en="Compassionate Guidance">মানবিক সহায়তা ও দিকনির্দেশনা</div>
+                                </div>
+                            </div>
+                            <div class="border-t border-white/15 pt-4 flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-emerald-400/20 text-emerald-300 flex items-center justify-center text-xl shrink-0">
+                                    <i class="fa-solid fa-puzzle-piece"></i>
+                                </div>
+                                <div>
+                                    <div class="text-lg font-bold text-white" data-bn="অটিজম কেয়ার উইং" data-en="Autism Care Wing">অটিজম কেয়ার উইং</div>
+                                    <div class="text-xs sm:text-sm text-amber-50/90" data-bn="বিশেষ শিশুদের ব্যক্তিকেন্দ্রিক থেরাপি" data-en="Personalized Special Needs Therapy">বিশেষ শিশুদের ব্যক্তিকেন্দ্রিক থেরাপি</div>
+                                </div>
+                            </div>
+                            <div class="border-t border-white/15 pt-4 flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-sky-400/20 text-sky-300 flex items-center justify-center text-xl shrink-0">
+                                    <i class="fa-solid fa-truck-medical"></i>
+                                </div>
+                                <div>
+                                    <div class="text-lg font-bold text-white" data-bn="ভ্রাম্যমাণ মেডিকেল ক্যাম্প" data-en="Mobile Medical Camps">ভ্রাম্যমাণ মেডিকেল ক্যাম্প</div>
+                                    <div class="text-xs sm:text-sm text-amber-50/90" data-bn="প্রত্যন্ত এলাকায় বিনামূল্যে চিকিৎসা" data-en="Free Rural Outreach">প্রত্যন্ত এলাকায় বিনামূল্যে চিকিৎসা</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Vision & Mission Cards -->
+    <section id="vision-mission" class="py-16 sm:py-20 bg-cultural-pattern border-y border-amber-200/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-saffron-700 font-semibold tracking-wider text-sm uppercase" data-bn="দিশা ও সংকল্প" data-en="Direction & Resolve">দিশা ও সংকল্প</span>
+                <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-royal-900 mt-1"
+                    data-bn="পরিষদের লক্ষ্য ও উদ্দেশ্য"
+                    data-en="Vision & Mission">
+                    পরিষদের লক্ষ্য ও উদ্দেশ্য
+                </h2>
+                <div class="w-20 h-1 bg-sevaTeal-600 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Vision Card -->
+                <div class="bg-white rounded-2xl p-8 shadow-md border-t-4 border-sevaTeal-700 card-lift">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-14 h-14 rounded-xl bg-sevaTeal-100 text-sevaTeal-800 flex items-center justify-center text-2xl shrink-0">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-sevaTeal-700">Vision</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900" data-bn="১. পরিষদের লক্ষ্য" data-en="1. Our Vision">১. পরিষদের লক্ষ্য</h3>
+                        </div>
+                    </div>
+                    <p class="text-slate-700 text-base sm:text-lg leading-relaxed"
+                       data-bn="অর্থনৈতিক বা সামাজিক সীমাবদ্ধতার কারণে যেন কোনো মানুষ প্রাথমিক স্বাস্থ্যসেবা, পুনর্বাসন কিংবা বিশেষ শিশু পরিচর্যা থেকে বঞ্চিত না হয়—এমন একটি সহমর্মী, সুস্থ ও স্বনির্ভর সমাজ গড়ে তোলা।"
+                       data-en="To build a compassionate, healthy, and self-reliant society where no individual is deprived of primary healthcare, rehabilitation, or special needs care due to financial or social barriers.">
+                        অর্থনৈতিক বা সামাজিক সীমাবদ্ধতার কারণে যেন কোনো মানুষ প্রাথমিক স্বাস্থ্যসেবা, পুনর্বাসন কিংবা বিশেষ শিশু পরিচর্যা থেকে বঞ্চিত না হয়—এমন একটি সহমর্মী, সুস্থ ও স্বনির্ভর সমাজ গড়ে তোলা।
+                    </p>
+                </div>
+
+                <!-- Mission Card -->
+                <div class="bg-white rounded-2xl p-8 shadow-md border-t-4 border-saffron-700 card-lift">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-14 h-14 rounded-xl bg-saffron-100 text-saffron-800 flex items-center justify-center text-2xl shrink-0">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-saffron-700">Mission</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900" data-bn="২. পরিষদের উদ্দেশ্য" data-en="2. Our Mission">২. পরিষদের উদ্দেশ্য</h3>
+                        </div>
+                    </div>
+                    <p class="text-slate-700 text-base sm:text-lg leading-relaxed"
+                       data-bn="স্থায়ী ও অস্থায়ী স্বাস্থ্যকেন্দ্র স্থাপন, অটিজম ও স্নায়ু-বিকাশজনিত শিশুদের জন্য আধুনিক থেরাপি কেন্দ্র পরিচালনা, ফিজিওথেরাপি ও পুনর্বাসন সেবা প্রদান এবং নিঃস্বার্থ স্বেচ্ছাসেবকদের মাধ্যমে দুর্যোগ ও জরুরি ত্রাণ কার্যক্রম পরিচালনা করা।"
+                       data-en="To establish permanent and temporary health centers, operate modern therapy centers for children with autism, provide physiotherapy and rehabilitation services, and lead disaster relief and outreach through selfless volunteers.">
+                        স্থায়ী ও অস্থায়ী স্বাস্থ্যকেন্দ্র স্থাপন, অটিজম ও স্নায়ু-বিকাশজনিত শিশুদের জন্য আধুনিক থেরাপি কেন্দ্র পরিচালনা, ফিজিওথেরাপি ও পুনর্বাসন সেবা প্রদান এবং নিঃস্বার্থ স্বেচ্ছাসেবকদের মাধ্যমে দুর্যোগ ও জরুরি ত্রাণ কার্যক্রম পরিচালনা করা।
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Core Service Areas Grid (6 Interactive Cards) -->
+    <section id="services" class="py-16 sm:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-sevaTeal-700 font-semibold tracking-wider text-sm uppercase" data-bn="আমাদের কার্যক্রম" data-en="Core Initiatives">আমাদের কার্যক্রম</span>
+                <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-royal-900 mt-1"
+                    data-bn="সেবার প্রধান ক্ষেত্রসমূহ"
+                    data-en="Core Service Areas">
+                    সেবার প্রধান ক্ষেত্রসমূহ
+                </h2>
+                <p class="text-slate-600 mt-3 text-base sm:text-lg"
+                   data-bn="সমাজের সর্বস্তরের মানুষের সুস্থতা ও কল্যাণের লক্ষ্যে আমাদের ছয়টি প্রধান সেবা বিভাগ পরিচালিত হয়।"
+                   data-en="Six dedicated service wings working together for community health, rehabilitation, and social welfare.">
+                    সমাজের সর্বস্তরের মানুষের সুস্থতা ও কল্যাণের লক্ষ্যে আমাদের ছয়টি প্রধান সেবা বিভাগ পরিচালিত হয়।
+                </p>
+                <div class="w-20 h-1 bg-saffron-600 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Service 1 -->
+                <div class="group bg-cream rounded-2xl p-7 border border-amber-200/80 hover:border-sevaTeal-600 card-lift flex flex-col">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="w-13 h-13 p-3.5 rounded-xl bg-sevaTeal-700 text-white flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-house-medical"></i>
+                        </div>
+                        <span class="font-serif text-2xl font-bold text-sevaTeal-600/40 group-hover:text-sevaTeal-700 transition">০১</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-slate-900 mb-3"
+                        data-bn="স্থায়ী ও অস্থায়ী স্বাস্থ্যকেন্দ্র"
+                        data-en="Permanent & Temporary Health Centers">
+                        স্থায়ী ও অস্থায়ী স্বাস্থ্যকেন্দ্র
+                    </h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed flex-grow"
+                       data-bn="বিনামূল্যে ও স্বল্পমূল্যে প্রাথমিক স্বাস্থ্য পরীক্ষা, ভ্রাম্যমাণ মেডিকেল ভ্যান, চক্ষু ও ডায়াগনস্টিক ক্যাম্প এবং প্রয়োজনীয় ওষুধ বিতরণ।"
+                       data-en="Free and affordable primary checkups, mobile medical vans, eye and diagnostic camps, and essential medicine distribution.">
+                        বিনামূল্যে ও স্বল্পমূল্যে প্রাথমিক স্বাস্থ্য পরীক্ষা, ভ্রাম্যমাণ মেডিকেল ভ্যান, চক্ষু ও ডায়াগনস্টিক ক্যাম্প এবং প্রয়োজনীয় ওষুধ বিতরণ।
+                    </p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="group bg-cream rounded-2xl p-7 border border-amber-200/80 hover:border-saffron-600 card-lift flex flex-col">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="w-13 h-13 p-3.5 rounded-xl bg-saffron-700 text-white flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-puzzle-piece"></i>
+                        </div>
+                        <span class="font-serif text-2xl font-bold text-saffron-600/40 group-hover:text-saffron-700 transition">০২</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-slate-900 mb-3"
+                        data-bn="অটিজম কেয়ার ও বিশেষ শিশু সহায়তা"
+                        data-en="Autism Care & Special Needs Support">
+                        অটিজম কেয়ার ও বিশেষ শিশু সহায়তা
+                    </h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed flex-grow"
+                       data-bn="প্রাথমিক শনাক্তকরণ (স্ক্রিনিং), সেন্সরি থেরাপি, স্পিচ ও অকুপেশনাল থেরাপি এবং অভিভাবকদের জন্য বিশেষ কাউন্সেলিং ও প্রশিক্ষণ।"
+                       data-en="Early screening, sensory therapy, speech and occupational therapy, and dedicated counseling and training for parents.">
+                        প্রাথমিক শনাক্তকরণ (স্ক্রিনিং), সেন্সরি থেরাপি, স্পিচ ও অকুপেশনাল থেরাপি এবং অভিভাবকদের জন্য বিশেষ কাউন্সেলিং ও প্রশিক্ষণ।
+                    </p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="group bg-cream rounded-2xl p-7 border border-amber-200/80 hover:border-royal-800 card-lift flex flex-col">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="w-13 h-13 p-3.5 rounded-xl bg-royal-800 text-white flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-wheelchair-move"></i>
+                        </div>
+                        <span class="font-serif text-2xl font-bold text-royal-800/30 group-hover:text-royal-800 transition">০৩</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-slate-900 mb-3"
+                        data-bn="মেডিকেল রিহ্যাবিলিটেশন ও ফিজিওথেরাপি"
+                        data-en="Medical Rehabilitation & Physiotherapy">
+                        মেডিকেল রিহ্যাবিলিটেশন ও ফিজিওথেরাপি
+                    </h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed flex-grow"
+                       data-bn="আঘাত বা স্ট্রোক-পরবর্তী পুনর্বাসন, চলাচলের সহায়ক উপকরণ (Mobility Aids), স্পিচ থেরাপি এবং প্রবীণ নাগরিকদের বিশেষ পরিচর্যা।"
+                       data-en="Post-injury and stroke recovery, mobility aids distribution, speech therapy, and compassionate elderly care services.">
+                        আঘাত বা স্ট্রোক-পরবর্তী পুনর্বাসন, চলাচলের সহায়ক উপকরণ (Mobility Aids), স্পিচ থেরাপি এবং প্রবীণ নাগরিকদের বিশেষ পরিচর্যা।
+                    </p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="group bg-cream rounded-2xl p-7 border border-amber-200/80 hover:border-saffron-600 card-lift flex flex-col">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="w-13 h-13 p-3.5 rounded-xl bg-saffron-600 text-white flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-people-carry-box"></i>
+                        </div>
+                        <span class="font-serif text-2xl font-bold text-saffron-600/40 group-hover:text-saffron-700 transition">০৪</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-slate-900 mb-3"
+                        data-bn="নিঃস্বার্থ সমাজসেবা ও ত্রাণ কার্যক্রম"
+                        data-en="Selfless Social Service & Relief">
+                        নিঃস্বার্থ সমাজসেবা ও ত্রাণ কার্যক্রম
+                    </h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed flex-grow"
+                       data-bn="অন্ন ও বস্ত্র বিতরণ, প্রাকৃতিক দুর্যোগে জরুরি ত্রাণ, রক্তদান শিবির এবং প্রত্যন্ত গ্রামীণ এলাকায় সচেতনতামূলক কর্মসূচি।"
+                       data-en="Food and clothing drives, disaster relief operations, blood donation camps, and dedicated rural community outreach.">
+                        অন্ন ও বস্ত্র বিতরণ, প্রাকৃতিক দুর্যোগে জরুরি ত্রাণ, রক্তদান শিবির এবং প্রত্যন্ত গ্রামীণ এলাকায় সচেতনতামূলক কর্মসূচি।
+                    </p>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="group bg-cream rounded-2xl p-7 border border-amber-200/80 hover:border-sevaTeal-600 card-lift flex flex-col">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="w-13 h-13 p-3.5 rounded-xl bg-emerald-700 text-white flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-person-breastfeeding"></i>
+                        </div>
+                        <span class="font-serif text-2xl font-bold text-emerald-700/35 group-hover:text-emerald-700 transition">০৫</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-slate-900 mb-3"
+                        data-bn="মাতৃ ও শিশু স্বাস্থ্যকল্যাণ"
+                        data-en="Maternal & Child Welfare">
+                        মাতৃ ও শিশু স্বাস্থ্যকল্যাণ
+                    </h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed flex-grow"
+                       data-bn="গর্ভবতী মা ও শিশুদের পুষ্টি সচেতনতা, টিকাদান সংক্রান্ত সঠিক দিকনির্দেশনা এবং গ্রামীণ মাতৃস্বাস্থ্য সুরক্ষা সহায়তা।"
+                       data-en="Nutrition awareness for mothers and children, immunization guidance, and dedicated rural maternal healthcare support.">
+                        গর্ভবতী মা ও শিশুদের পুষ্টি সচেতনতা, টিকাদান সংক্রান্ত সঠিক দিকনির্দেশনা এবং গ্রামীণ মাতৃস্বাস্থ্য সুরক্ষা সহায়তা।
+                    </p>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="group bg-cream rounded-2xl p-7 border border-amber-200/80 hover:border-royal-800 card-lift flex flex-col">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="w-13 h-13 p-3.5 rounded-xl bg-royal-900 text-white flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <span class="font-serif text-2xl font-bold text-royal-800/30 group-hover:text-royal-800 transition">০৬</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-slate-900 mb-3"
+                        data-bn="মানসিক স্বাস্থ্য ও পরামর্শ কেন্দ্র"
+                        data-en="Mental Health & Counseling">
+                        মানসিক স্বাস্থ্য ও পরামর্শ কেন্দ্র
+                    </h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed flex-grow"
+                       data-bn="মানসিক চাপমুক্তি, পারিবারিক ও মনস্তাত্ত্বিক কাউন্সেলিং এবং সুস্থ জীবনযাপনের জন্য সামাজিক সচেতনতা কর্মশালা।"
+                       data-en="Stress relief sessions, family and psychological counseling, and community awareness workshops for emotional well-being.">
+                        মানসিক চাপমুক্তি, পারিবারিক ও মনস্তাত্ত্বিক কাউন্সেলিং এবং সুস্থ জীবনযাপনের জন্য সামাজিক সচেতনতা কর্মশালা।
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Special Wing: Autism Care & Medical Rehabilitation Center + Interactive Schedule -->
+    <section id="autism-rehab" class="py-16 sm:py-20 bg-gradient-to-b from-sevaTeal-50/70 to-amber-50/40 border-t border-amber-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-sevaTeal-100 text-sevaTeal-800 text-xs font-bold uppercase tracking-wider mb-2"
+                      data-bn="বিশেষ বিভাগ" data-en="Specialized Wing">বিশেষ বিভাগ</span>
+                <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-royal-900"
+                    data-bn="অটিজম কেয়ার ও মেডিকেল রিহ্যাবিলিটেশন সেন্টার"
+                    data-en="Autism Care & Medical Rehabilitation Center">
+                    অটিজম কেয়ার ও মেডিকেল রিহ্যাবিলিটেশন সেন্টার
+                </h2>
+                <div class="w-20 h-1 bg-saffron-600 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- 4 Key Pillars -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
+                <div class="bg-white rounded-2xl p-6 text-center shadow-sm border border-sevaTeal-100 card-lift">
+                    <div class="w-14 h-14 rounded-full bg-sevaTeal-100 text-sevaTeal-800 flex items-center justify-center text-2xl mx-auto mb-4">
+                        <i class="fa-solid fa-child-reaching"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-royal-900 mb-1.5" data-bn="ব্যক্তিকেন্দ্রিক থেরাপি" data-en="Personalized Therapy">ব্যক্তিকেন্দ্রিক থেরাপি</h3>
+                    <p class="text-slate-600 text-sm" data-bn="প্রতিটি শিশুর প্রয়োজন অনুযায়ী আলাদা থেরাপি পরিকল্পনা।" data-en="Individualized care plans tailored to each child.">প্রতিটি শিশুর প্রয়োজন অনুযায়ী আলাদা থেরাপি পরিকল্পনা।</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 text-center shadow-sm border border-sevaTeal-100 card-lift">
+                    <div class="w-14 h-14 rounded-full bg-amber-100 text-saffron-800 flex items-center justify-center text-2xl mx-auto mb-4">
+                        <i class="fa-solid fa-user-doctor"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-royal-900 mb-1.5" data-bn="অভিজ্ঞ বিশেষজ্ঞ দল" data-en="Expert Specialists">অভিজ্ঞ বিশেষজ্ঞ দল</h3>
+                    <p class="text-slate-600 text-sm" data-bn="চিকিৎসক, স্পিচ থেরাপিস্ট ও ফিজিওথেরাপিস্টদের সমন্বিত দল।" data-en="Doctors, speech therapists, and physiotherapists.">চিকিৎসক, স্পিচ থেরাপিস্ট ও ফিজিওথেরাপিস্টদের সমন্বিত দল।</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 text-center shadow-sm border border-sevaTeal-100 card-lift">
+                    <div class="w-14 h-14 rounded-full bg-blue-100 text-royal-800 flex items-center justify-center text-2xl mx-auto mb-4">
+                        <i class="fa-solid fa-people-group"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-royal-900 mb-1.5" data-bn="পারিবারিক সহায়তা ও প্রশিক্ষণ" data-en="Family Support & Training">পারিবারিক সহায়তা ও প্রশিক্ষণ</h3>
+                    <p class="text-slate-600 text-sm" data-bn="বাড়িতে পরিচর্যার জন্য অভিভাবকদের নিয়মিত প্রশিক্ষণ ও কাউন্সেলিং।" data-en="Guidance and training for caregivers at home.">বাড়িতে পরিচর্যার জন্য অভিভাবকদের নিয়মিত প্রশিক্ষণ ও কাউন্সেলিং।</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 text-center shadow-sm border border-sevaTeal-100 card-lift">
+                    <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-2xl mx-auto mb-4">
+                        <i class="fa-solid fa-hand-holding-medical"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-royal-900 mb-1.5" data-bn="বিনামূল্যে/স্বল্পমূল্যে সেবা" data-en="Free & Affordable Care">বিনামূল্যে/স্বল্পমূল্যে সেবা</h3>
+                    <p class="text-slate-600 text-sm" data-bn="আর্থিকভাবে পিছিয়ে থাকা পরিবারের জন্য বিশেষ ছাড় ও সহায়তা।" data-en="Subsidized and free support for families in need.">আর্থিকভাবে পিছিয়ে থাকা পরিবারের জন্য বিশেষ ছাড় ও সহায়তা।</p>
+                </div>
+            </div>
+
+            <!-- Interactive Camp & Therapy Schedule Filter -->
+            <div id="camps" class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-amber-200/80">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-royal-900"
+                            data-bn="আসন্ন স্বাস্থ্যকেন্দ্র ও থেরাপি ক্যাম্প সময়সূচি"
+                            data-en="Upcoming Health Camp & Therapy Schedule">
+                            আসন্ন স্বাস্থ্যকেন্দ্র ও থেরাপি ক্যাম্প সময়সূচি
+                        </h3>
+                        <p class="text-slate-600 text-sm mt-1"
+                           data-bn="বিভাগ নির্বাচন করে নিকটবর্তী ক্যাম্প বা থেরাপি সেশনের সময় দেখুন।"
+                           data-en="Filter by category to view upcoming camps and therapy sessions.">
+                            বিভাগ নির্বাচন করে নিকটবর্তী ক্যাম্প বা থেরাপি সেশনের সময় দেখুন।
+                        </p>
+                    </div>
+
+                    <!-- Filter Tabs -->
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="filterCamps('all')" data-tab="all"
+                                class="camp-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sevaTeal-700 text-white transition cursor-pointer">
+                            সকল ক্যাম্প
+                        </button>
+                        <button type="button" onclick="filterCamps('health')" data-tab="health"
+                                class="camp-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-sevaTeal-50 transition cursor-pointer">
+                            স্বাস্থ্যকেন্দ্র
+                        </button>
+                        <button type="button" onclick="filterCamps('autism')" data-tab="autism"
+                                class="camp-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-sevaTeal-50 transition cursor-pointer">
+                            অটিজম ও থেরাপি
+                        </button>
+                        <button type="button" onclick="filterCamps('rehab')" data-tab="rehab"
+                                class="camp-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-sevaTeal-50 transition cursor-pointer">
+                            পুনর্বাসন ও রক্তদান
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dynamic Camp Cards Container -->
+                <div id="camps-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8 & 9. Contact Info & Interactive Service / Volunteer Request Form -->
+    <section id="contact" class="py-16 sm:py-20 bg-cultural-pattern border-t border-amber-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-sevaTeal-700 font-semibold tracking-wider text-sm uppercase" data-bn="আমাদের সাথে যুক্ত হোন" data-en="Get Involved">আমাদের সাথে যুক্ত হোন</span>
+                <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-royal-900 mt-1"
+                    data-bn="সহায়তা, অ্যাপয়েন্টমেন্ট ও স্বেচ্ছাসেবক আবেদন"
+                    data-en="Support, Appointment & Volunteer Request">
+                    সহায়তা, অ্যাপয়েন্টমেন্ট ও স্বেচ্ছাসেবক আবেদন
+                </h2>
+                <div class="w-20 h-1 bg-saffron-600 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Contact Info Card -->
+                <div class="lg:col-span-5 bg-gradient-to-br from-royal-950 via-royal-900 to-sevaTeal-900 text-white rounded-3xl p-8 shadow-lg flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-serif text-2xl font-bold text-amber-300 mb-1"
+                            data-bn="ভবিষ্যৎ ভারত সেবা পরিষদ"
+                            data-en="Bhavishyat Bharat Seva Parishad">
+                            ভবিষ্যৎ ভারত সেবা পরিষদ
+                        </h3>
+                        <p class="font-display text-xs tracking-wider text-teal-200 uppercase mb-6">
+                            Bhavishyat Bharat Seva Parishad
+                        </p>
+
+                        <div class="space-y-5 text-amber-50/95">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-amber-300 shrink-0 mt-1">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-amber-200 text-sm" data-bn="কেন্দ্রীয় কার্যালয়ের ঠিকানা" data-en="Central Office Address">কেন্দ্রীয় কার্যালয়ের ঠিকানা</p>
+                                    <p class="text-base leading-relaxed">
+                                        574 VIP Nagar, P.S - Anandapur,<br>
+                                        Kolkata - 700100, West Bengal
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-amber-300 shrink-0 mt-1">
+                                    <i class="fa-solid fa-phone-volume"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-amber-200 text-sm" data-bn="ফোন নম্বর" data-en="Phone Numbers">ফোন নম্বর</p>
+                                    <p class="text-base">
+                                        <a href="tel:8902495764" class="hover:text-amber-300 transition">8902495764</a> /
+                                        <a href="tel:9002035456" class="hover:text-amber-300 transition">9002035456</a><br>
+                                        <a href="tel:9748246305" class="hover:text-amber-300 transition">9748246305</a> /
+                                        <a href="tel:8167584409" class="hover:text-amber-300 transition">8167584409</a>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-amber-300 shrink-0 mt-1">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-amber-200 text-sm" data-bn="ই-মেইল" data-en="Email">ই-মেইল</p>
+                                    <a href="mailto:bbsinfo@gmail.com" class="text-base hover:text-amber-300 transition">bbsinfo@gmail.com</a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-amber-300 shrink-0 mt-1">
+                                    <i class="fa-solid fa-globe"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-amber-200 text-sm" data-bn="মূল ওয়েবসাইট" data-en="Main Website">মূল ওয়েবসাইট</p>
+                                    <a href="https://www.vbharat.org" target="_blank" rel="noopener noreferrer" class="text-base hover:text-amber-300 transition">www.vbharat.org</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-white/15">
+                        <a href="https://www.vbharat.org" target="_blank" rel="noopener noreferrer"
+                           class="w-full inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-saffron-950 font-bold py-3 px-5 rounded-xl transition shadow">
+                            <i class="fa-solid fa-house"></i>
+                            <span data-bn="মূল ওয়েবসাইটে ফিরে যান" data-en="Back to Main Website">মূল ওয়েবসাইটে ফিরে যান</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Interactive Request Form -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-8 shadow-md border border-amber-200/80">
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-royal-900 mb-2"
+                        data-bn="অনলাইন আবেদন / যোগাযোগ ফর্ম"
+                        data-en="Online Service & Volunteer Form">
+                        অনলাইন আবেদন / যোগাযোগ ফর্ম
+                    </h3>
+                    <p class="text-slate-600 text-sm sm:text-base mb-6"
+                       data-bn="স্বাস্থ্যকেন্দ্র, অটিজম থেরাপি, পুনর্বাসন সেবা বা স্বেচ্ছাসেবক হিসেবে যুক্ত হতে নিচের ফর্মটি পূরণ করুন।"
+                       data-en="Fill out the form below to request healthcare, autism therapy, rehabilitation support, or join as a volunteer.">
+                        স্বাস্থ্যকেন্দ্র, অটিজম থেরাপি, পুনর্বাসন সেবা বা স্বেচ্ছাসেবক হিসেবে যুক্ত হতে নিচের ফর্মটি পূরণ করুন।
+                    </p>
+
+                    <form id="seva-form" class="space-y-4">
+                        <div>
+                            <label for="req-type" class="block text-sm font-semibold text-slate-700 mb-1" data-bn="আবেদনের ধরন নির্বাচন করুন *" data-en="Select Request Type *">আবেদনের ধরন নির্বাচন করুন *</label>
+                            <select id="req-type" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-sevaTeal-600 focus:ring-2 focus:ring-sevaTeal-100 outline-none transition bg-white">
+                                <option value="স্বাস্থ্যকেন্দ্র / মেডিকেল ক্যাম্প">স্বাস্থ্যকেন্দ্র / মেডিকেল ক্যাম্প (Health Center / Camp)</option>
+                                <option value="অটিজম কেয়ার ও থেরাপি">অটিজম কেয়ার ও থেরাপি (Autism Care & Therapy)</option>
+                                <option value="মেডিকেল রিহ্যাবিলিটেশন">মেডিকেল রিহ্যাবিলিটেশন (Medical Rehabilitation)</option>
+                                <option value="স্বেচ্ছাসেবক হিসেবে যোগদান">স্বেচ্ছাসেবক হিসেবে যোগদান (Join as Volunteer)</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="req-name" class="block text-sm font-semibold text-slate-700 mb-1" data-bn="আপনার নাম *" data-en="Full Name *">আপনার নাম *</label>
+                                <input type="text" id="req-name" required placeholder="পূর্ণ নাম লিখুন"
+                                       class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-sevaTeal-600 focus:ring-2 focus:ring-sevaTeal-100 outline-none transition">
+                            </div>
+                            <div>
+                                <label for="req-phone" class="block text-sm font-semibold text-slate-700 mb-1" data-bn="ফোন নম্বর *" data-en="Phone Number *">ফোন নম্বর *</label>
+                                <input type="tel" id="req-phone" required pattern="[0-9]{10}" maxlength="10" placeholder="১০ সংখ্যার মোবাইল নম্বর"
+                                       class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-sevaTeal-600 focus:ring-2 focus:ring-sevaTeal-100 outline-none transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="req-district" class="block text-sm font-semibold text-slate-700 mb-1" data-bn="জেলা *" data-en="District *">জেলা *</label>
+                            <select id="req-district" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-sevaTeal-600 focus:ring-2 focus:ring-sevaTeal-100 outline-none transition bg-white">
+                                <option value="">— জেলা নির্বাচন করুন —</option>
+                                <option value="কলকাতা">কলকাতা (Kolkata)</option>
+                                <option value="পূর্ব বর্ধমান">পূর্ব বর্ধমান (Purba Bardhaman)</option>
+                                <option value="পশ্চিম বর্ধমান">পশ্চিম বর্ধমান (Paschim Bardhaman)</option>
+                                <option value="বীরভূম">বীরভূম (Birbhum)</option>
+                                <option value="দক্ষিণ ২৪ পরগনা">দক্ষিণ ২৪ পরগনা (South 24 Parganas)</option>
+                                <option value="উত্তর ২৪ পরগনা">উত্তর ২৪ পরগনা (North 24 Parganas)</option>
+                                <option value="হাওড়া">হাওড়া (Howrah)</option>
+                                <option value="হুগলি">হুগলি (Hooghly)</option>
+                                <option value="নদীয়া">নদীয়া (Nadia)</option>
+                                <option value="বাঁকুড়া">বাঁকুড়া (Bankura)</option>
+                                <option value="পুরুলিয়া">পুরুলিয়া (Purulia)</option>
+                                <option value="অন্যান্য">অন্যান্য (Other)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="req-message" class="block text-sm font-semibold text-slate-700 mb-1" data-bn="আপনার বার্তা / প্রয়োজনের বিবরণ *" data-en="Message / Details *">আপনার বার্তা / প্রয়োজনের বিবরণ *</label>
+                            <textarea id="req-message" rows="4" required placeholder="আপনার প্রয়োজন বা আগ্রহ সম্পর্কে বিস্তারিত লিখুন..."
+                                      class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-sevaTeal-600 focus:ring-2 focus:ring-sevaTeal-100 outline-none transition"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-gradient-to-r from-sevaTeal-700 to-royal-900 hover:from-sevaTeal-800 hover:to-royal-950 text-white font-bold text-base shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span data-bn="আবেদন জমা দিন" data-en="Submit Request">আবেদন জমা দিন</span>
+                        </button>
+                    </form>
+
+                    <!-- Clean Confirmation Box (No alert()) -->
+                    <div id="confirmation-toast" class="hidden mt-5 p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 flex items-start gap-3">
+                        <i class="fa-solid fa-circle-check text-emerald-600 text-xl mt-0.5"></i>
+                        <div>
+                            <p class="font-bold">ধন্যবাদ! আপনার আবেদন সফলভাবে গৃহীত হয়েছে।</p>
+                            <p id="confirmation-details" class="text-sm text-emerald-800 mt-0.5">ভবিষ্যৎ ভারত সেবা পরিষদের প্রতিনিধি শীঘ্রই আপনার সাথে যোগাযোগ করবেন।</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-royal-950 text-slate-300 py-10 border-t-4 border-sevaTeal-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
+                <div class="flex flex-col sm:flex-row items-center gap-4">
+                    <div class="w-16 h-16 rounded-full bg-white p-0.5 flex items-center justify-center border-2 border-amber-400/80 shrink-0 shadow-md overflow-hidden">
+                        <img src="VBlogo 2.png" alt="ভবিষ্যৎ ভারত সেবা পরিষদ লোগো"
+                             class="w-full h-full object-contain rounded-full"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <span class="hidden w-full h-full rounded-full bg-gradient-to-br from-sevaTeal-700 to-royal-800 items-center justify-center text-amber-200">
+                            <i class="fa-solid fa-hands-holding-child text-2xl"></i>
+                        </span>
+                    </div>
+                    <div>
+                        <h4 class="font-serif text-lg font-bold text-white">ভবিষ্যৎ ভারত সেবা পরিষদ</h4>
+                        <p class="font-display text-xs tracking-wider text-amber-400 uppercase mt-0.5">
+                            Bhavishyat Bharat Seva Parishad
+                        </p>
+                        <p class="text-xs text-slate-400 mt-1.5">
+                            সেবা • স্বাস্থ্য • সহমর্মিতা • পুনর্বাসন • সমাজকল্যাণ
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-5 text-sm">
+                    <a href="#about" class="hover:text-amber-300 transition" data-bn="পরিচিতি" data-en="About">পরিচিতি</a>
+                    <a href="#vision-mission" class="hover:text-amber-300 transition" data-bn="লক্ষ্য ও উদ্দেশ্য" data-en="Vision & Mission">লক্ষ্য ও উদ্দেশ্য</a>
+                    <a href="#services" class="hover:text-amber-300 transition" data-bn="সেবা ক্ষেত্রসমূহ" data-en="Services">সেবা ক্ষেত্রসমূহ</a>
+                    <a href="#autism-rehab" class="hover:text-amber-300 transition" data-bn="অটিজম কেয়ার" data-en="Autism Care">অটিজম কেয়ার</a>
+                    <a href="#camps" class="hover:text-amber-300 transition" data-bn="স্বাস্থ্যকেন্দ্র" data-en="Health Centers">স্বাস্থ্যকেন্দ্র</a>
+                    <a href="https://www.vbharat.org" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:text-amber-300 font-semibold transition">
+                        www.vbharat.org
+                    </a>
+                </div>
+            </div>
+
+            <!-- Head Office Address Strip -->
+            <div class="mt-8 pt-6 border-t border-slate-800 text-center text-xs sm:text-sm text-amber-100/95 space-y-1.5">
+                <p><strong>কেন্দ্রীয় যোগাযোগ:</strong> ৫৭৪ ভিআইপি নগর, আনন্দপুর, কলকাতা - ৭০০১০০</p>
+                <p>
+                    <strong>ফোন:</strong>
+                    <a href="tel:8637044973" class="hover:text-amber-300 transition">৮৬৩৭০৪৪৯৭৩</a> /
+                    <a href="tel:7076003840" class="hover:text-amber-300 transition">৭০৭৬০০৩৮৪০</a> /
+                    <a href="tel:8167584409" class="hover:text-amber-300 transition">৮১৬৭৫৮৪৪০৯</a>
+                </p>
+                <p>
+                    <strong>ই-মেইল:</strong> <a href="mailto:bbsinfo@gmail.com" class="hover:text-amber-300 transition">bbsinfo@gmail.com</a>
+                    <span class="mx-2 text-slate-500">|</span>
+                    <strong>ওয়েব:</strong> <a href="https://www.vbharat.org" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:underline">www.vbharat.org</a>
+                </p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-slate-800/80 text-center text-xs text-slate-400">
+                <p>© ২০২৬ ভবিষ্যৎ ভারত সেবা পরিষদ। সর্বস্বত্ব সংরক্ষিত।</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        const CAMP_SCHEDULES = [
+            {
+                category: 'health',
+                badgeBn: 'স্বাস্থ্যকেন্দ্র',
+                badgeColor: 'bg-sevaTeal-100 text-sevaTeal-800',
+                title: 'বিনামূল্যে প্রাথমিক স্বাস্থ্য ও চক্ষু পরীক্ষা শিবির',
+                date: 'রবিবার, ১০ জানুয়ারি ২০২৭ | সকাল ৯:০০ - দুপুর ২:০০',
+                location: 'আনন্দপুর কেন্দ্রীয় স্বাস্থ্যকেন্দ্র, কলকাতা - ৭০০১০০',
+                note: 'চিকিৎসক পরামর্শ ও প্রয়োজনীয় ওষুধ বিনামূল্যে প্রদান।'
+            },
+            {
+                category: 'autism',
+                badgeBn: 'অটিজম ও থেরাপি',
+                badgeColor: 'bg-amber-100 text-saffron-800',
+                title: 'অটিজম স্ক্রিনিং ও অভিভাবক কাউন্সেলিং কর্মশালা',
+                date: 'শনিবার, ১৬ জানুয়ারি ২০২৭ | সকাল ১০:৩০ - দুপুর ১:৩০',
+                location: 'ভবিষ্যৎ ভারত সেবা ও পুনর্বাসন কেন্দ্র, বর্ধমান',
+                note: 'স্পিচ ও অকুপেশনাল থেরাপিস্টদের সরাসরি পরামর্শ।'
+            },
+            {
+                category: 'rehab',
+                badgeBn: 'পুনর্বাসন ও রক্তদান',
+                badgeColor: 'bg-blue-100 text-royal-800',
+                title: 'ফিজিওথেরাপি ও স্ট্রোক-পরবর্তী পুনর্বাসন ক্যাম্প',
+                date: 'মঙ্গলবার, ১৯ জানুয়ারি ২০২৭ | সকাল ৯:৩০ - বিকেল ৩:০০',
+                location: 'মেমারি অস্থায়ী সেবা কেন্দ্র, পূর্ব বর্ধমান',
+                note: 'প্রবীণ ও বিশেষ চাহিদাসম্পন্নদের জন্য সহায়ক উপকরণ নিবন্ধন।'
+            },
+            {
+                category: 'health',
+                badgeBn: 'স্বাস্থ্যকেন্দ্র',
+                badgeColor: 'bg-sevaTeal-100 text-sevaTeal-800',
+                title: 'ভ্রাম্যমাণ মেডিকেল ভ্যান ও মাতৃস্বাস্থ্য শিবির',
+                date: 'শুক্রবার, ২২ জানুয়ারি ২০২৭ | সকাল ৮:৩০ - দুপুর ১:০০',
+                location: 'বাসন্তী গ্রামীণ শাখা, দক্ষিণ ২৪ পরগনা',
+                note: 'মা ও শিশুদের পুষ্টি পরীক্ষা এবং টিকাদান নির্দেশিকা।'
+            },
+            {
+                category: 'autism',
+                badgeBn: 'অটিজম ও থেরাপি',
+                badgeColor: 'bg-amber-100 text-saffron-800',
+                title: 'সেন্সরি ও স্পিচ থেরাপি সেশন (সাপ্তাহিক)',
+                date: 'প্রতি বুধ ও শনিবার | সকাল ১০:০০ - বিকেল ৪:০০',
+                location: '৫৭৪ ভিআইপি নগর, আনন্দপুর, কলকাতা',
+                note: 'আগে থেকে অ্যাপয়েন্টমেন্ট নেওয়া আবশ্যক।'
+            },
+            {
+                category: 'rehab',
+                badgeBn: 'পুনর্বাসন ও রক্তদান',
+                badgeColor: 'bg-blue-100 text-royal-800',
+                title: 'স্বেচ্ছা রক্তদান ও সমাজকল্যাণ শিবির',
+                date: 'রবিবার, ৩১ জানুয়ারি ২০২৭ | সকাল ৮:০০ - দুপুর ২:০০',
+                location: 'বোলপুর শাখা প্রাঙ্গণ, বীরভূম',
+                note: 'সমস্ত রক্তদাতাদের জন্য স্বাস্থ্য পরীক্ষা ও প্রশংসাপত্র।'
+            }
+        ];
+
+        function renderCamps(filterCategory) {
+            const grid = document.getElementById('camps-grid');
+            if (!grid) return;
+
+            const filtered = filterCategory === 'all'
+                ? CAMP_SCHEDULES
+                : CAMP_SCHEDULES.filter(c => c.category === filterCategory);
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="bg-cream rounded-2xl p-5 border border-amber-200/70 flex flex-col justify-between hover:border-sevaTeal-600 transition">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-3 ${item.badgeColor}">
+                            ${item.badgeBn}
+                        </span>
+                        <h4 class="font-serif text-lg font-bold text-slate-900 leading-snug mb-2">
+                            ${item.title}
+                        </h4>
+                        <p class="text-xs sm:text-sm text-sevaTeal-800 font-semibold flex items-center gap-2 mb-1.5">
+                            <i class="fa-regular fa-calendar-check"></i>
+                            <span>${item.date}</span>
+                        </p>
+                        <p class="text-xs sm:text-sm text-slate-600 flex items-start gap-2 mb-2">
+                            <i class="fa-solid fa-location-dot text-saffron-600 mt-1"></i>
+                            <span>${item.location}</span>
+                        </p>
+                    </div>
+                    <p class="mt-3 pt-3 border-t border-amber-200/60 text-xs text-slate-600">
+                        ${item.note}
+                    </p>
+                </div>
+            `).join('');
+        }
+
+        function filterCamps(category) {
+            document.querySelectorAll('.camp-tab').forEach(btn => {
+                if (btn.getAttribute('data-tab') === category) {
+                    btn.className = 'camp-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sevaTeal-700 text-white transition cursor-pointer';
+                } else {
+                    btn.className = 'camp-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-sevaTeal-50 transition cursor-pointer';
+                }
+            });
+            renderCamps(category);
+        }
+
+        function setLanguage(lang) {
+            const btnBn = document.getElementById('lang-bn');
+            const btnEn = document.getElementById('lang-en');
+
+            if (lang === 'en') {
+                btnEn.className = 'px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-saffron-600 text-white transition cursor-pointer';
+                btnBn.className = 'px-2.5 py-0.5 rounded-md text-[11px] font-semibold text-slate-300 hover:text-white transition cursor-pointer';
+            } else {
+                btnBn.className = 'px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-saffron-600 text-white transition cursor-pointer';
+                btnEn.className = 'px-2.5 py-0.5 rounded-md text-[11px] font-semibold text-slate-300 hover:text-white transition cursor-pointer';
+            }
+
+            document.querySelectorAll('[data-bn][data-en]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${lang}`);
+            });
+        }
+
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        const sevaForm = document.getElementById('seva-form');
+        const confirmationToast = document.getElementById('confirmation-toast');
+        const confirmationDetails = document.getElementById('confirmation-details');
+
+        sevaForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const reqType = document.getElementById('req-type').value;
+            const reqName = document.getElementById('req-name').value;
+
+            confirmationDetails.textContent = `প্রিয় ${reqName}, “${reqType}” বিষয়ে আপনার আবেদন গৃহীত হয়েছে। আমাদের প্রতিনিধি শীঘ্রই আপনার সাথে যোগাযোগ করবেন।`;
+            confirmationToast.classList.remove('hidden');
+            sevaForm.reset();
+
+            setTimeout(() => {
+                confirmationToast.classList.add('hidden');
+            }, 8000);
+        });
+
+        renderCamps('all');
+    </script>
+</body>
+</html>

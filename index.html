@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhavishyat Bharat | Official Website</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        saffron: {
+                            50: '#fffaf0',
+                            100: '#feebc8',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                        },
+                        navy: {
+                            800: '#1e1b4b',
+                            900: '#0f172a',
+                            950: '#030712'
+                        },
+                        gold: {
+                            300: '#fde047',
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                        },
+                        bbsNavy: '#0f294a',
+                        bbsNavyDark: '#08172b',
+                        bbsSaffron: '#e66c19',
+                        bbsGold: '#c8963e',
+                        bbsGreen: '#16a34a'
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .font-cinzel { font-family: 'Cinzel', serif; }
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #fef08a 0%, #facc15 50%, #ca8a04 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(194, 94, 0, 0.92) 0%, rgba(217, 119, 6, 0.88) 100%), 
+                        url('Vbbg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .logo-glow {
+            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.5));
+        }
+        .admin-input {
+            width: 100%;
+            background-color: #020617;
+            border: 1px solid #334155;
+            border-radius: 0.75rem;
+            padding: 0.65rem 0.9rem;
+            color: #f1f5f9;
+            font-size: 0.9rem;
+        }
+        .admin-input:focus {
+            outline: none;
+            border-color: #f59e0b;
+        }
+        .parishad-card {
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+        }
+        .parishad-card:hover {
+            transform: translateY(-6px);
+            background-color: #1e293b;
+            border-color: #f59e0b;
+            box-shadow: 0 14px 30px -10px rgba(245, 158, 11, 0.35), 0 0 0 1px rgba(251, 191, 36, 0.45);
+        }
+
+        /* Admission Ticker Animation */
+        @keyframes tickerScroll {
+            0% {
+                transform: translateX(0%);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+        .ticker-track {
+            display: flex;
+            width: max-content;
+            animation: tickerScroll 22s linear infinite;
+        }
+        .ticker-wrapper:hover .ticker-track {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans antialiased selection:bg-amber-500 selection:text-slate-900">
+
+    <!-- NAVIGATION HEADER -->
+    <header class="sticky top-0 z-50 bg-slate-950/95 backdrop-blur-md border-b border-amber-500/20 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo & Title -->
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <img src="Vblogo.jpeg" 
+                         alt="Bhavishyat Bharat Official Logo" 
+                         class="w-12 h-12 rounded-full border-2 border-amber-500 object-cover shadow-md group-hover:scale-105 transition-transform duration-300"
+                         onerror="this.onerror=null; this.src='https://placehold.co/100x100/d97706/ffffff?text=BB';" />
+                    <div>
+                        <span class="text-xl sm:text-2xl font-black tracking-wider text-amber-400 font-cinzel block leading-tight">BHAVISHYAT BHARAT</span>
+                        <span class="text-xs text-slate-400 font-medium tracking-widest uppercase">Swayamev Mrigendrata • Est. 2021</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden lg:flex items-center gap-5 text-sm font-medium">
+                    <a href="#welcome" class="hover:text-amber-400 transition-colors">Welcome</a>
+                    <a href="#about" class="hover:text-amber-400 transition-colors">About Us</a>
+                    <a href="#pillars" class="hover:text-amber-400 transition-colors">4 Pillars</a>
+                    <a href="#emblem" class="hover:text-amber-400 transition-colors">Emblem Analysis</a>
+                    <a href="#matrichhaya" class="hover:text-amber-400 transition-colors">Matrichhaya</a>
+                    <a href="#gallery" class="hover:text-amber-400 transition-colors">Gallery</a>
+                    <a href="#our-wings" class="hover:text-amber-400 transition-colors font-semibold text-amber-300">Parishads</a>
+                    <a href="#contact" class="px-4 py-2 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-bold hover:from-amber-400 hover:to-amber-500 transition-all shadow-md">Get In Touch</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="lg:hidden text-amber-400 text-2xl focus:outline-none p-2" aria-label="Toggle Navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-slate-950 border-b border-amber-500/20 px-4 pt-2 pb-6 space-y-3 max-h-[85vh] overflow-y-auto">
+            <a href="#welcome" class="block py-2 text-slate-200 hover:text-amber-400">Welcome Message</a>
+            <a href="#about" class="block py-2 text-slate-200 hover:text-amber-400">About Us</a>
+            <a href="#pillars" class="block py-2 text-slate-200 hover:text-amber-400">4 Core Pillars</a>
+            <a href="#emblem" class="block py-2 text-slate-200 hover:text-amber-400">Official Emblem Analysis</a>
+            <a href="#matrichhaya" class="block py-2 text-slate-200 hover:text-amber-400">Project Matrichhaya</a>
+            <a href="#committees" class="block py-2 text-slate-200 hover:text-amber-400">Committees</a>
+            <a href="#gallery" class="block py-2 text-slate-200 hover:text-amber-400">Gallery & Media</a>
+            <a href="#our-wings" class="block py-2 text-amber-300 font-semibold hover:text-amber-400">Parishads</a>
+            <a href="#contact" class="block py-2 text-amber-400 font-bold">Contact Us</a>
+        </div>
+
+        <!-- SCROLLING ADMISSION NOTICE BAR -->
+        <div class="ticker-wrapper bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-500 text-slate-950 border-t border-amber-300/60 overflow-hidden py-2">
+            <a href="file:///H:/Bhabissot%20Bharat/GITHUB/BBS/BBS%20website.html"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="ticker-track items-center font-bold text-sm sm:text-base tracking-wide cursor-pointer">
+                <span class="mx-8 inline-flex items-center gap-2.5">
+                    <span class="px-2 py-0.5 rounded bg-slate-950 text-amber-400 text-xs font-extrabold uppercase animate-pulse">New</span>
+                    <span>Admission Open 2027 . ভর্তির জন্য আবেদন করুন ।</span>
+                    <span class="underline font-extrabold">Apply Now ↗</span>
+                </span>
+                <span class="mx-8 inline-flex items-center gap-2.5">
+                    <span class="px-2 py-0.5 rounded bg-slate-950 text-amber-400 text-xs font-extrabold uppercase animate-pulse">New</span>
+                    <span>Admission Open 2027 . ভর্তির জন্য আবেদন করুন ।</span>
+                    <span class="underline font-extrabold">Apply Now ↗</span>
+                </span>
+                <span class="mx-8 inline-flex items-center gap-2.5">
+                    <span class="px-2 py-0.5 rounded bg-slate-950 text-amber-400 text-xs font-extrabold uppercase animate-pulse">New</span>
+                    <span>Admission Open 2027 . ভর্তির জন্য আবেদন করুন ।</span>
+                    <span class="underline font-extrabold">Apply Now ↗</span>
+                </span>
+                <span class="mx-8 inline-flex items-center gap-2.5">
+                    <span class="px-2 py-0.5 rounded bg-slate-950 text-amber-400 text-xs font-extrabold uppercase animate-pulse">New</span>
+                    <span>Admission Open 2027 . ভর্তির জন্য আবেদন করুন ।</span>
+                    <span class="underline font-extrabold">Apply Now ↗</span>
+                </span>
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-bg relative min-h-[90vh] flex items-center justify-center py-16 px-4">
+        <div class="max-w-5xl mx-auto text-center space-y-8 z-10">
+            <!-- Central Emblem Display -->
+            <div class="relative inline-block my-4">
+                <div class="absolute -inset-1 bg-gradient-to-r from-amber-500 to-yellow-300 rounded-full blur opacity-75 animate-pulse"></div>
+                <img src="Vblogo.jpeg" 
+                     alt="Official Bhavishyat Bharat Emblem" 
+                     class="relative w-48 h-48 sm:w-64 sm:h-64 rounded-full object-cover border-4 border-amber-400 shadow-2xl mx-auto logo-glow"
+                     onerror="this.onerror=null; this.src='https://placehold.co/300x300/d97706/ffffff?text=BHAVISHYAT+BHARAT';" />
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black font-cinzel text-white tracking-wide uppercase leading-tight">
+                BHAVISHYAT BHARAT<span class="block gold-gradient-text text-2xl sm:text-4xl mt-2"></span>
+            </h1>
+
+            <p class="text-xl sm:text-2xl font-bold font-cinzel italic text-amber-300">
+                "Swayamev Mrigendrata" (স্বয়মেব মৃগেন্দ্রতা)
+            </p>
+
+            <p class="max-w-2xl mx-auto text-slate-300 text-base sm:text-lg leading-relaxed">
+                Build people — Build families — Build society — Build a new, proud Future Bharat (Bhavishyat Bharat).
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-4 pt-4">
+                <a href="#emblem" class="px-6 py-3 rounded-xl bg-amber-500 text-slate-950 font-bold hover:bg-amber-400 transition-all shadow-lg flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved"></i> Explore Emblem Meaning
+                </a>
+                <a href="#about" class="px-6 py-3 rounded-xl bg-slate-800 border border-amber-500/40 text-slate-200 font-semibold hover:bg-slate-700 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-compass"></i> Learn Our Mission
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- WELCOME MESSAGE SECTION -->
+    <section id="welcome" class="py-16 bg-slate-950 border-t border-b border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="bg-gradient-to-br from-slate-900 to-indigo-950/60 p-8 sm:p-12 rounded-3xl border border-amber-500/30 shadow-2xl relative overflow-hidden">
+                <div class="absolute -top-12 -right-12 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="text-center space-y-4">
+                    <span class="inline-block px-4 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-sm font-semibold tracking-wider uppercase">Welcome Message</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold font-cinzel text-white">Greetings to All Patriots & Citizens</h2>
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-3xl mx-auto italic">
+                        "Welcome to Bhavishyat Bharat Organization. We are committed to fostering a resurgent nation rooted in eternal values, selfless service, and youth empowerment. Through collective action and unwavering pride in our cultural heritage, we aim to build a strong, compassionate, and self-reliant society."
+                    </p>
+                    <div class="pt-4">
+                        <span class="font-cinzel text-amber-400 font-bold block text-lg">— Central Leadership, Bhavishyat Bharat</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT US & VISION -->
+    <section id="about" class="py-20 bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <h2 class="text-3xl sm:text-4xl font-bold font-cinzel text-white">About Bhavishyat Bharat</h2>
+                <div class="w-24 h-1 bg-amber-500 mx-auto rounded-full"></div>
+                <p class="text-slate-400 text-lg">A national socio-cultural organization serving humanity with integrity and self-dignity.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Mission -->
+                <div class="bg-slate-800/80 p-8 rounded-2xl border border-slate-700/80 shadow-xl space-y-4 hover:border-amber-500/40 transition-all">
+                    <div class="w-14 h-14 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 text-2xl">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold font-cinzel text-white">Our Mission</h3>
+                    <p class="text-slate-300 leading-relaxed">
+                        To unite youth and citizens in an organized effort toward character refinement, educational advancement, social welfare, and moral upliftment. We strive to safeguard cultural values while encouraging innovation and community leadership.
+                    </p>
+                </div>
+
+                <!-- Vision -->
+                <div class="bg-slate-800/80 p-8 rounded-2xl border border-slate-700/80 shadow-xl space-y-4 hover:border-amber-500/40 transition-all">
+                    <div class="w-14 h-14 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 text-2xl">
+                        <i class="fa-solid fa-eye"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold font-cinzel text-white">Our Vision</h3>
+                    <p class="text-slate-300 leading-relaxed">
+                        To realize a sovereign, vibrant, and morally grounded India where every individual embodies self-reliance, respect for heritage, and an unwavering commitment to societal well-being and national progress.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4 CORE PILLARS SECTION -->
+    <section id="pillars" class="py-20 bg-slate-950 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="text-amber-400 font-semibold tracking-widest text-xs uppercase">Foundational Values</span>
+                <h2 class="text-3xl sm:text-4xl font-bold font-cinzel text-white">The Four Core Pillars</h2>
+                <div class="w-24 h-1 bg-amber-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Pillar 1 -->
+                <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 hover:border-amber-500/50 transition-all text-center space-y-4 group">
+                    <div class="w-16 h-16 rounded-full bg-amber-500/10 text-amber-400 mx-auto flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="text-xl font-bold font-cinzel text-amber-300">Education (শিক্ষা)</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">Empowering minds with modern knowledge, critical thinking, and holistic value-based learning systems.</p>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 hover:border-amber-500/50 transition-all text-center space-y-4 group">
+                    <div class="w-16 h-16 rounded-full bg-amber-500/10 text-amber-400 mx-auto flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-om"></i>
+                    </div>
+                    <h3 class="text-xl font-bold font-cinzel text-amber-300">Culture (সংস্কৃতি)</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">Preserving eternal traditions, ethical wisdom, and rich artistic heritage for future generations.</p>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 hover:border-amber-500/50 transition-all text-center space-y-4 group">
+                    <div class="w-16 h-16 rounded-full bg-amber-500/10 text-amber-400 mx-auto flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </div>
+                    <h3 class="text-xl font-bold font-cinzel text-amber-300">Service (সেবা)</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">Serving vulnerable communities, providing disaster relief, and conducting healthcare and humanitarian drives.</p>
+                </div>
+
+                <!-- Pillar 4 -->
+                <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 hover:border-amber-500/50 transition-all text-center space-y-4 group">
+                    <div class="w-16 h-16 rounded-full bg-amber-500/10 text-amber-400 mx-auto flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <h3 class="text-xl font-bold font-cinzel text-amber-300">Self-Pride (স্বাভিমান)</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">Instilling national self-respect, moral courage, and lion-like leadership in every citizen.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DETAILED EMBLEM ANALYSIS SECTION (15 POINTS) -->
+    <section id="emblem" class="py-20 bg-slate-900 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            
+            <!-- Emblem Center Showcase Section -->
+            <div class="max-w-4xl mx-auto p-6 bg-slate-900/80 rounded-2xl border border-amber-500/30 shadow-2xl text-center my-8">
+                <h3 class="text-amber-400 font-semibold uppercase tracking-widest text-sm mb-4">Symbolic Significance</h3>
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-2">Detailed Analysis of the Official Emblem</h2>
+                <p class="text-slate-300 mb-8">A comprehensive 15-point structural and spiritual breakdown of our sacred symbol.</p>
+
+                <!-- Circular Emblem Container -->
+                <div class="relative w-64 h-64 md:w-80 md:h-80 mx-auto rounded-full overflow-hidden border-4 border-amber-500 shadow-2xl flex items-center justify-center bg-white my-6">
+                    <img src="./Vbbg.jpeg" alt="Bhavishyat Bharat Emblem Logo" class="w-full h-full object-cover scale-125">
+                </div>
+
+                <h4 class="text-amber-400 font-bold text-xl mt-6">THE EMBLEM OF BHAVISHYAT BHARAT</h4>
+                <p class="text-slate-300 text-sm mt-1">Bengali Text: "ভবিষ্যৎ ভারত • স্বয়মেব মৃগেন্দ্রতা • স্থাপিত-২০২১"</p>
+            </div>
+
+            <!-- 15-Point Breakdown Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 hover:border-amber-500/40 transition-all space-y-2">
+                    <div class="text-amber-400 font-bold font-cinzel text-lg flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center text-sm">1</span>
+                        Main Title "ভবিষ্যৎ ভারত"
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">Prominently inscribed in classical Bengali script across the top banner, representing our core identity and vision for the Future of India.</p>
+                </div>
+
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 hover:border-amber-500/40 transition-all space-y-2">
+                    <div class="text-amber-400 font-bold font-cinzel text-lg flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center text-sm">2</span>
+                        Motto "স্বয়মেব মৃগেন্দ্রতা"
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">Inscribed on the royal bottom ribbon. Meaning "By natural effort alone, one attains sovereignty," inspired by the majestic, self-made nature of the lion.</p>
+                </div>
+
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 hover:border-amber-500/40 transition-all space-y-2">
+                    <div class="text-amber-400 font-bold font-cinzel text-lg flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center text-sm">3</span>
+                        Establishment Year "স্থাপিত-২০২১"
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">Emblazoned beneath the central motto, commemorating the official founding year 2021 of the organization in Bengali numerals.</p>
+                </div>
+
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 hover:border-amber-500/40 transition-all space-y-2">
+                    <div class="text-amber-400 font-bold font-cinzel text-lg flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center text-sm">4</span>
+                        Central Bharat Mata Deity
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">The divine mother figure seated in meditation, personifying Mother India as the supreme spiritual inspiration and source of nurture.</p>
+                </div>
+
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 hover:border-amber-500/40 transition-all space-y-2">
+                    <div class="text-amber-400 font-bold font-cinzel text-lg flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center text-sm">5</span>
+                        Sacred Pink Lotus Seat
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">Bharat Mata is seated upon a fully bloomed pink lotus, representing purity, spiritual detachment, and divine wisdom rising above worldly waters.</p>
+                </div>
+
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 hover:border-amber-500/40 transition-all space-y-2">
+                    <div class="text-amber-400 font-bold font-cinzel text-lg flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center text-sm">6</span>
+                        The Royal Lion Companion
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">Seated beside Mother India, the majestic lion symbolizes fearlessness, strength, sovereignty, and protected courage.</p>
+                </div>
+
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 hover:border-amber-500/40 transition-all space-y-2">
+                    <div class="text-amber-400 font-bold font-cinzel text-lg flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center text-sm">7</span>
+                        Tree of Life & Knowledge
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">A flourishing green canopy standing tall behind Mother India, signifying growth, environmental harmony, protection, and eternal vitality.</p>
+                </div>
+
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 hover:border-amber-500/40 transition-all space-y-2">
+                    <div class="text-amber-400 font-bold font-cinzel text-lg flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center text-sm">8</span>
+                        Golden Solar Rays & Dawn
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">Brilliant golden sunlight emanating behind the tree canopy, heralding a new dawn of enlightenment, hope, and national resurgence.</p>
+                </div>
+
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 hover:border-amber-500/40 transition-all space-y-2">
+                    <div class="text-amber-400 font-bold font-cinzel text-lg flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center text-sm">9</span>
+                        Map Outline Silhouette
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">Subtle map background framing the divine figures, representing the geographical unity and territorial integrity of Akhand Bharat.</p>
+                </div>
+
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 hover:border-amber-500/40 transition-all space-y-2">
+                    <div class="text-amber-400 font-bold font-cinzel text-lg flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center text-sm">10</span>
+                        Outer Circular Ring Inscriptions
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">The golden circular band carries repeating inscriptions of "ভবিষ্যৎ ভারত", "সেবা", "সংস্কৃতি", and "স্বাভিমান" interspersed with red stars and dots.</p>
+                </div>
+
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 hover:border-amber-500/40 transition-all space-y-2">
+                    <div class="text-amber-400 font-bold font-cinzel text-lg flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center text-sm">11</span>
+                        Red Five-Pointed Stars
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">Star dividers along the ring symbolising guidance, high aspirations, and moral excellence illuminating our path.</p>
+                </div>
+
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 hover:border-amber-500/40 transition-all space-y-2">
+                    <div class="text-amber-400 font-bold font-cinzel text-lg flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center text-sm">12</span>
+                        Golden Laurel Wreath Wings
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">Majestic golden laurel branches cradling the sides of the emblem, signifying victory, honor, and noble achievement.</p>
+                </div>
+
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 hover:border-amber-500/40 transition-all space-y-2">
+                    <div class="text-amber-400 font-bold font-cinzel text-lg flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center text-sm">13</span>
+                        Deep Navy Ribbon Banner
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">The elegant royal navy blue ribbon anchored at the bottom, symbolizing depth, stability, trust, and commitment to truth.</p>
+                </div>
+
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 hover:border-amber-500/40 transition-all space-y-2">
+                    <div class="text-amber-400 font-bold font-cinzel text-lg flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center text-sm">14</span>
+                        Lower Golden Lotus Crest
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">A stylized golden lotus emblem enshrined at the bottom-most base, representing the foundational purity of our social endeavors.</p>
+                </div>
+
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 hover:border-amber-500/40 transition-all space-y-2">
+                    <div class="text-amber-400 font-bold font-cinzel text-lg flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center text-sm">15</span>
+                        Traditional Filigree Ornamentation
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">Ornate classical Indian gold filigree artwork decorating the base frame, showcasing rich aesthetic heritage and craftsmanship.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MATRICHHAYA -->
+    <section id="matrichhaya" class="py-20 bg-slate-950 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="text-amber-400 font-semibold tracking-widest text-xs uppercase">Key Flagship Initiative</span>
+                <h2 class="text-3xl sm:text-4xl font-bold font-cinzel text-white">Matrichhaya</h2>
+                <div class="w-24 h-1 bg-amber-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="max-w-3xl mx-auto bg-gradient-to-br from-slate-900 to-amber-950/40 p-8 sm:p-10 rounded-3xl border border-amber-500/30 space-y-6 shadow-2xl">
+                <div class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-4">
+                    <div class="w-16 h-16 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-3xl shrink-0 border border-amber-500/30">
+                        <i class="fa-solid fa-hands-holding-child"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl sm:text-3xl font-bold font-cinzel text-white">Matrichhaya</h3>
+                        <p class="text-amber-400 text-sm font-medium">Motherly Care & Child Welfare Program</p>
+                    </div>
+                </div>
+
+                <p class="text-slate-300 leading-relaxed text-center sm:text-left">
+                    Under Matrichhaya, Bhavishyat Bharat provides free educational kits, nutritional support, clothing, and healthcare checkups to underprivileged children and mothers across rural sectors.
+                </p>
+
+                <ul class="space-y-3 text-slate-300 text-sm pt-2 border-t border-amber-500/10">
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-amber-400 text-base"></i> Free Educational Guidance & Books Distribution</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-amber-400 text-base"></i> Nutritional Support for Young Children</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-amber-400 text-base"></i> Maternal Healthcare & Medical Awareness Camps</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATE & DISTRICT COMMITTEES -->
+    <section id="committees" class="py-20 bg-slate-900 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="text-amber-400 font-semibold tracking-widest text-xs uppercase">Organizational Structure</span>
+                <h2 class="text-3xl sm:text-4xl font-bold font-cinzel text-white">West Bengal Divisions & District Committees</h2>
+                <div class="w-24 h-1 bg-amber-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="bg-slate-950 p-4 rounded-xl border border-amber-500/30 text-center">
+                <span class="text-amber-400 font-bold text-sm tracking-wide">ORGANIZATIONAL FLOW: </span>
+                <span class="text-slate-300 text-sm">West Bengal State &bull; 5 Divisions &bull; 23 Districts &bull; District & Local Executive Committees</span>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 hover:border-amber-500/40 transition duration-300 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <div class="text-amber-400 font-bold font-cinzel text-lg flex items-center gap-2">
+                            <i class="fa-solid fa-compass"></i> 1. Eastern Division
+                        </div>
+                        <span class="bg-amber-500/20 text-amber-400 text-xs px-2.5 py-1 rounded-full border border-amber-500/30 font-semibold">2 Districts</span>
+                    </div>
+                    <ul class="space-y-2 text-slate-300 text-sm">
+                        <li class="flex justify-between items-center"><span class="text-white">1. Nadia</span> <span class="text-emerald-400 text-xs flex items-center gap-1"><i class="fa-solid fa-circle-check text-[10px]"></i> Active</span></li>
+                        <li class="flex justify-between items-center"><span class="text-white">2. Murshidabad</span> <span class="text-emerald-400 text-xs flex items-center gap-1"><i class="fa-solid fa-circle-check text-[10px]"></i> Active</span></li>
+                    </ul>
+                </div>
+
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 hover:border-amber-500/40 transition duration-300 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <div class="text-amber-400 font-bold font-cinzel text-lg flex items-center gap-2">
+                            <i class="fa-solid fa-compass"></i> 2. Western Division
+                        </div>
+                        <span class="bg-amber-500/20 text-amber-400 text-xs px-2.5 py-1 rounded-full border border-amber-500/30 font-semibold">5 Districts</span>
+                    </div>
+                    <ul class="space-y-2 text-slate-300 text-sm">
+                        <li class="flex justify-between items-center"><span class="text-white">1. Purba Medinipur</span> <span class="text-emerald-400 text-xs flex items-center gap-1"><i class="fa-solid fa-circle-check text-[10px]"></i> Active</span></li>
+                        <li class="flex justify-between items-center"><span class="text-white">2. Paschim Medinipur</span> <span class="text-emerald-400 text-xs flex items-center gap-1"><i class="fa-solid fa-circle-check text-[10px]"></i> Active</span></li>
+                        <li class="flex justify-between items-center"><span class="text-white">3. Jhargram</span> <span class="text-emerald-400 text-xs flex items-center gap-1"><i class="fa-solid fa-circle-check text-[10px]"></i> Active</span></li>
+                        <li class="flex justify-between items-center"><span class="text-white">4. Bankura</span> <span class="text-emerald-400 text-xs flex items-center gap-1"><i class="fa-solid fa-circle-check text-[10px]"></i> Active</span></li>
+                        <li class="flex justify-between items-center"><span class="text-white">5. Purulia</span> <span class="text-emerald-400 text-xs flex items-center gap-1"><i class="fa-solid fa-circle-check text-[10px]"></i> Active</span></li>
+                    </ul>
+                </div>
+
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 hover:border-amber-500/40 transition duration-300 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <div class="text-amber-400 font-bold font-cinzel text-lg flex items-center gap-2">
+                            <i class="fa-solid fa-compass"></i> 3. Northern Division
+                        </div>
+                        <span class="bg-amber-500/20 text-amber-400 text-xs px-2.5 py-1 rounded-full border border-amber-500/30 font-semibold">8 Districts</span>
+                    </div>
+                    <ul class="space-y-2 text-slate-300 text-sm">
+                        <li class="flex justify-between items-center"><span class="text-white">1. Malda</span> <span class="text-emerald-400 text-xs flex items-center gap-1"><i class="fa-solid fa-circle-check text-[10px]"></i> Active</span></li>
+                        <li class="flex justify-between items-center"><span class="text-white">2. Uttar Dinajpur</span> <span class="text-emerald-400 text-xs flex items-center gap-1"><i class="fa-solid fa-circle-check text-[10px]"></i> Active</span></li>
+                        <li class="flex justify-between items-center"><span class="text-white">3. Dakshin Dinajpur</span> <span class="text-emerald-400 text-xs flex items-center gap-1"><i class="fa-solid fa-circle-check text-[10px]"></i> Active</span></li>
+                        <li class="flex justify-between items-center"><span class="text-white">4. Darjeeling</span> <span class="text-emerald-400 text-xs flex items-center gap-1"><i class="fa-solid fa-circle-check text-[10px]"></i> Active</span></li>
+                        <li class="flex justify-between items-center"><span class="text-white">5. Kalimpong</span> <span class="text-emerald-400 text-xs flex items-center gap-1"><i class="fa-solid fa-circle-check text-[10px]"></i> Active</span></li>
+                        <li class="flex justify-between items-center"><span class="text-white">6. Jalpaiguri</span> <span class="text-emerald-400 text-xs flex items-center gap-1"><i class="fa-solid fa-circle-check text-[10px]"></i> Active</span></li>
+                        <li class="flex justify-between items-center"><span class="text-white">7. Alipurduar</span> <span class="text-emerald-400 text-xs flex items-center gap-1"><i class="fa-solid fa-circle-check text-[10px]"></i> Active</span></li>
+                        <li class="flex justify-between items-center"><span class="text-white">8. Cooch Behar</span> <span class="text-emerald-400 text-xs flex items-center gap-1"><i class="fa-solid fa-circle-check text-[10px]"></i> Active</span></li>
+                    </ul>
+                </div>
+
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 hover:border-amber-500/40 transition duration-300 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <div class="text-amber-400 font-bold font-cinzel text-lg flex items-center gap-2">
+                            <i class="fa-solid fa-compass"></i> 4. Southern Division
+                        </div>
+                        <span class="bg-amber-500/20 text-amber-400 text-xs px-2.5 py-1 rounded-full border border-amber-500/30 font-semibold">5 Districts</span>
+                    </div>
+                    <ul class="space-y-2 text-slate-300 text-sm">
+                        <li class="flex justify-between items-center"><span class="text-white">1. Kolkata</span> <span class="text-emerald-400 text-xs flex items-center gap-1"><i class="fa-solid fa-circle-check text-[10px]"></i> Active</span></li>
+                        <li class="flex justify-between items-center"><span class="text-white">2. Howrah</span> <span class="text-emerald-400 text-xs flex items-center gap-1"><i class="fa-solid fa-circle-check text-[10px]"></i> Active</span></li>
+                        <li class="flex justify-between items-center"><span class="text-white">3. Hooghly</span> <span class="text-emerald-400 text-xs flex items-center gap-1"><i class="fa-solid fa-circle-check text-[10px]"></i> Active</span></li>
+                        <li class="flex justify-between items-center"><span class="text-white">4. North 24 Parganas</span> <span class="text-emerald-400 text-xs flex items-center gap-1"><i class="fa-solid fa-circle-check text-[10px]"></i> Active</span></li>
+                        <li class="flex justify-between items-center"><span class="text-white">5. South 24 Parganas</span> <span class="text-emerald-400 text-xs flex items-center gap-1"><i class="fa-solid fa-circle-check text-[10px]"></i> Active</span></li>
+                    </ul>
+                </div>
+
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 hover:border-amber-500/40 transition duration-300 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <div class="text-amber-400 font-bold font-cinzel text-lg flex items-center gap-2">
+                            <i class="fa-solid fa-compass"></i> 5. Central Division
+                        </div>
+                        <span class="bg-amber-500/20 text-amber-400 text-xs px-2.5 py-1 rounded-full border border-amber-500/30 font-semibold">3 Districts</span>
+                    </div>
+                    <ul class="space-y-2 text-slate-300 text-sm">
+                        <li class="flex justify-between items-center"><span class="text-white">1. Birbhum</span> <span class="text-emerald-400 text-xs flex items-center gap-1"><i class="fa-solid fa-circle-check text-[10px]"></i> Active</span></li>
+                        <li class="flex justify-between items-center"><span class="text-white">2. Purba Bardhaman</span> <span class="text-emerald-400 text-xs flex items-center gap-1"><i class="fa-solid fa-circle-check text-[10px]"></i> Active</span></li>
+                        <li class="flex justify-between items-center"><span class="text-white">3. Paschim Bardhaman</span> <span class="text-emerald-400 text-xs flex items-center gap-1"><i class="fa-solid fa-circle-check text-[10px]"></i> Active</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Archive Search -->
+            <div class="bg-slate-950 p-8 rounded-3xl border border-slate-800 space-y-6">
+                <h3 class="text-2xl font-bold font-cinzel text-white flex items-center gap-3">
+                    <i class="fa-solid fa-box-archive text-amber-400"></i> Organizational Archive
+                </h3>
+                <p class="text-slate-300 text-sm">Search circulars, historical press releases, and organizational notices from 2021 to present.</p>
+                
+                <div class="space-y-4">
+                    <div class="relative">
+                        <input type="text" id="archive-search" placeholder="Search archives (e.g., '2021', 'Relief', 'Notice')..." 
+                               class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-amber-500 text-sm">
+                        <i class="fa-solid fa-search absolute right-4 top-3.5 text-slate-500"></i>
+                    </div>
+
+                    <div class="space-y-2 text-sm text-slate-300" id="archive-results">
+                        <div class="p-3 rounded-lg bg-slate-900 border border-slate-800 flex justify-between items-center">
+                            <span><strong class="text-amber-400">2021:</strong> Foundation Charter & Emblem Adoption</span>
+                            <span class="text-xs text-slate-500">Doc #001</span>
+                        </div>
+                        <div class="p-3 rounded-lg bg-slate-900 border border-slate-800 flex justify-between items-center">
+                            <span><strong class="text-amber-400">2022:</strong> Matrichhaya Rural Outreach Phase I</span>
+                            <span class="text-xs text-slate-500">Doc #014</span>
+                        </div>
+                        <div class="p-3 rounded-lg bg-slate-900 border border-slate-800 flex justify-between items-center">
+                            <span><strong class="text-amber-400">2023:</strong> Flood Relief & Food Distribution Drive</span>
+                            <span class="text-xs text-slate-500">Doc #032</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY (PHOTOS & VIDEOS) WITH MODAL/FILTER -->
+    <section id="gallery" class="py-20 bg-slate-950 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="text-amber-400 font-semibold tracking-widest text-xs uppercase">Visual Documentation</span>
+                <h2 class="text-3xl sm:text-4xl font-bold font-cinzel text-white">Gallery & Event Media</h2>
+                <div class="w-24 h-1 bg-amber-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="flex justify-center gap-3">
+                <button onclick="filterGallery('all', event)" class="gallery-filter-btn active px-5 py-2 rounded-full bg-amber-500 text-slate-950 font-bold text-sm">All</button>
+                <button onclick="filterGallery('photos', event)" class="gallery-filter-btn px-5 py-2 rounded-full bg-slate-800 text-slate-300 font-medium text-sm hover:bg-slate-700">Photos</button>
+                <button onclick="filterGallery('videos', event)" class="gallery-filter-btn px-5 py-2 rounded-full bg-slate-800 text-slate-300 font-medium text-sm hover:bg-slate-700">Videos</button>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-grid">
+                <div class="gallery-item photos bg-slate-900 rounded-2xl overflow-hidden border border-slate-800 group hover:border-amber-500/50 transition-all cursor-pointer"
+                     onclick="openImageModal('Vb Pic 01.jpg', 'Official Emblem Unveiling Ceremony')">
+                    <div class="relative h-52 overflow-hidden">
+                        <img src="Vb Pic 01.jpg" alt="Emblem Ceremony" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-amber-400 text-2xl">
+                            <i class="fa-solid fa-expand"></i>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold font-cinzel text-amber-300">Official Emblem Ceremonial Launch</h4>
+                        <p class="text-xs text-slate-400 mt-1">Founding Assembly 2021</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item photos bg-slate-900 rounded-2xl overflow-hidden border border-slate-800 group hover:border-amber-500/50 transition-all cursor-pointer"
+                     onclick="openImageModal('VBPIC 02.jpg', 'Social Service Drive')">
+                    <div class="relative h-52 overflow-hidden">
+                        <img src="VBPIC 02.jpg" alt="Event Image 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-amber-400 text-2xl">
+                            <i class="fa-solid fa-expand"></i>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold font-cinzel text-amber-300">Food & Clothing Distribution</h4>
+                        <p class="text-xs text-slate-400 mt-1">Project Matrichhaya Drive</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item videos bg-slate-900 rounded-2xl overflow-hidden border border-slate-800 group hover:border-amber-500/50 transition-all">
+                    <div class="relative h-52 bg-slate-950 flex items-center justify-center">
+                        <div class="text-center space-y-2 p-4">
+                            <i class="fa-solid fa-circle-play text-5xl text-amber-500 hover:scale-110 transition-transform cursor-pointer" onclick="openVideoModal()"></i>
+                            <p class="text-xs text-slate-400">Click to watch documentary preview</p>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold font-cinzel text-amber-300">Cultural & Patriotic Youth Meet</h4>
+                        <p class="text-xs text-slate-400 mt-1">Annual Conference Video</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- OUR WINGS/ PARISHADS SECTION -->
+<section id="our-wings" class="py-16 bg-slate-900 text-white border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl md:text-4xl font-bold text-amber-500 mb-2 font-cinzel">Parishads</h2>
+        <p class="text-slate-300 mb-12 max-w-2xl mx-auto">Core Councils and Initiatives of Bhavishyat Bharat।</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
+            <!-- 1. Bhavishyat Bharat Shiksha O Sanskar Parishad -->
+            <!-- 1. Bhavishyat Bharat Shiksha O Sanskar Parishad -->
+            <div id="Bhavishyat Bharat Shiksha O Sanskar Parishad"
+                 data-parishad-key="shiksa"
+                 data-portal-url="file:///H:/Bhabissot%20Bharat/GITHUB/BBSSP/BBSSP.html"
+                 onclick="openParishadPortal(this)"
+                 class="parishad-card p-6 bg-slate-800 rounded-xl border border-amber-500/20 shadow-lg">
+                <div class="flex items-start justify-between gap-3 mb-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-amber-400 bg-white shrink-0 shadow-md">
+                            <img src="VBlogo 1.png"
+                                 alt="Bhavishyat Bharat Shiksha O Sanskar Parishad Logo"
+                                 class="w-full h-full object-cover scale-105"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/100x100/d97706/ffffff?text=BBSSP';" />
+                        </div>
+                        <h3 class="text-lg font-bold text-amber-400 leading-snug">Bhavishyat Bharat Shiksha O Sanskar Parishad</h3>
+                    </div>
+                    <span class="text-xs font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-full shrink-0">Visit Portal ↗</span>
+                </div>
+                <p class="text-slate-300 text-sm leading-relaxed">Focuses on Gurukul systems, high-education research centers, moral values, and character-building education.</p>
+            </div>
+
+            <!-- 2. Bhavishyat Bharat Seva Parishad -->
+            <div id="Bhavishyat Bharat Seva Parishad"
+                 data-parishad-key="seva"
+                 data-portal-url=""
+                 onclick="openParishadPortal(this)"
+                 class="parishad-card p-6 bg-slate-800 rounded-xl border border-amber-500/20 shadow-lg">
+                <div class="flex items-start justify-between gap-3 mb-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-amber-400 bg-white shrink-0 shadow-md">
+                            <img src="VBlogo 2.png"
+                                 alt="Bhavishyat Bharat Seva Parishad Logo"
+                                 class="w-full h-full object-cover scale-105"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/100x100/d97706/ffffff?text=BBSP';" />
+                        </div>
+                        <h3 class="text-lg font-bold text-amber-400 leading-snug">Bhavishyat Bharat Seva Parishad</h3>
+                    </div>
+                    <span class="text-xs font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-full shrink-0">Portal ↗</span>
+                </div>
+                <p class="text-slate-300 text-sm leading-relaxed">Dedicated to permanent/temporary health centers, autism care, medical rehabilitation, and selfless social service.</p>
+            </div>
+
+            <!-- 3. Bhavishyat Bharat Bharatiya Kala O Sanskriti Parishad -->
+            <div id="Bhavishyat Bharat Bharatiya Kala O Sanskriti Parishad"
+                 data-parishad-key="kala_sanskriti"
+                 data-portal-url=""
+                 onclick="openParishadPortal(this)"
+                 class="parishad-card p-6 bg-slate-800 rounded-xl border border-amber-500/20 shadow-lg">
+                <div class="flex items-start justify-between gap-3 mb-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-amber-400 bg-white shrink-0 shadow-md">
+                            <img src="VBlogo 3.png"
+                                 alt="Bhavishyat Bharat Bharatiya Kala O Sanskriti Parishad Logo"
+                                 class="w-full h-full object-cover scale-105"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/100x100/d97706/ffffff?text=BBBKSP';" />
+                        </div>
+                        <h3 class="text-lg font-bold text-amber-400 leading-snug">Bhavishyat Bharat Bharatiya Kala O Sanskriti Parishad</h3>
+                    </div>
+                    <span class="text-xs font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-full shrink-0">Portal ↗</span>
+                </div>
+                <p class="text-slate-300 text-sm leading-relaxed">Preserving Sanatan values, Indian traditional arts, music, cultural heritage, and moral refinement.</p>
+            </div>
+
+            <!-- 4. Bhavishyat Bharat Vigyan Gaveshana Parishad -->
+            <div id="Bhavishyat Bharat Vigyan Gaveshana Parishad"
+                 data-parishad-key="vigyan"
+                 data-portal-url=""
+                 onclick="openParishadPortal(this)"
+                 class="parishad-card p-6 bg-slate-800 rounded-xl border border-amber-500/20 shadow-lg">
+                <div class="flex items-start justify-between gap-3 mb-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-amber-400 bg-white shrink-0 shadow-md">
+                            <img src="VBlogo 4.png"
+                                 alt="Bhavishyat Bharat Vigyan Gaveshana Parishad Logo"
+                                 class="w-full h-full object-cover scale-105"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/100x100/d97706/ffffff?text=BBVGP';" />
+                        </div>
+                        <h3 class="text-lg font-bold text-amber-400 leading-snug">Bhavishyat Bharat Vigyan Gaveshana Parishad</h3>
+                    </div>
+                    <span class="text-xs font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-full shrink-0">Portal ↗</span>
+                </div>
+                <p class="text-slate-300 text-sm leading-relaxed">Fostering indigenous science, technology, innovation, and self-reliant research labs in Bharat.</p>
+            </div>
+
+            <!-- 5. Bhavishyat Bharat Shilpa O Karigari Unnayan Parishad -->
+            <div id="sompriti"
+                 data-parishad-key="shilpa_karigari"
+                 data-portal-url=""
+                 onclick="openParishadPortal(this)"
+                 class="parishad-card p-6 bg-slate-800 rounded-xl border border-amber-500/20 shadow-lg">
+                <div class="flex items-start justify-between gap-3 mb-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-amber-400 bg-white shrink-0 shadow-md">
+                            <img src="VBlogo 5.png"
+                                 alt="Bhavishyat Bharat Shilpa O Karigari Unnayan Parishad Logo"
+                                 class="w-full h-full object-cover scale-105"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/100x100/d97706/ffffff?text=BBSKUP';" />
+                        </div>
+                        <h3 class="text-lg font-bold text-amber-400 leading-snug">Bhavishyat Bharat Shilpa O Karigari Unnayan Parishad</h3>
+                    </div>
+                    <span class="text-xs font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-full shrink-0">Portal ↗</span>
+                </div>
+                <p class="text-slate-300 text-sm leading-relaxed">Promoting technical skills, cottage industries, employment generation, and industrial self-reliance.</p>
+            </div>
+
+            <!-- 6. Bhavishyat Bharat Rashtriya Krishi Unnayan Parishad -->
+            <div id="krishi"
+                 data-parishad-key="krishi"
+                 data-portal-url="https://vbharatvigyanparishad.netlify.app"
+                 onclick="openParishadPortal(this)"
+                 class="parishad-card p-6 bg-slate-800 rounded-xl border border-amber-500/20 shadow-lg">
+                <div class="flex items-start justify-between gap-3 mb-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-amber-400 bg-white shrink-0 shadow-md">
+                            <img src="VBlogo 6.png"
+                                 alt="Bhavishyat Bharat Rashtriya Krishi Unnayan Parishad Logo"
+                                 class="w-full h-full object-cover scale-105"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/100x100/d97706/ffffff?text=BBRKUP';" />
+                        </div>
+                        <h3 class="text-lg font-bold text-amber-400 leading-snug">Bhavishyat Bharat Rashtriya Krishi Unnayan Parishad</h3>
+                    </div>
+                    <span class="text-xs font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-full shrink-0">Visit Portal ↗</span>
+                </div>
+                <p class="text-slate-300 text-sm leading-relaxed">Empowering indigenous farming, sustainable agriculture, and self-sufficient rural livelihoods.</p>
+            </div>
+
+            <!-- 7. Bhavishyat Bharat Samajik Sampriti O Samanway Parishad -->
+            <div id="bigyan"
+                 data-parishad-key="samajik_sampriti"
+                 data-portal-url=""
+                 onclick="openParishadPortal(this)"
+                 class="parishad-card p-6 bg-slate-800 rounded-xl border border-amber-500/20 shadow-lg">
+                <div class="flex items-start justify-between gap-3 mb-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-amber-400 bg-white shrink-0 shadow-md">
+                            <img src="VBlogo 7.png"
+                                 alt="Bhavishyat Bharat Samajik Sampriti O Samanway Parishad Logo"
+                                 class="w-full h-full object-cover scale-105"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/100x100/d97706/ffffff?text=BBSSOSP';" />
+                        </div>
+                        <h3 class="text-lg font-bold text-amber-400 leading-snug">Bhavishyat Bharat Samajik Sampriti O Samanway Parishad</h3>
+                    </div>
+                    <span class="text-xs font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-full shrink-0">Portal ↗</span>
+                </div>
+                <p class="text-slate-300 text-sm leading-relaxed">Building social unity, mutual coordination, brotherhood, and harmonious community relations.</p>
+            </div>
+    
+            <!-- 8. Bhavishyat Bharat Krida O Sharirik Sanskriti Parishad -->
+            <div id="krida"
+                 data-parishad-key="krida_sanskriti"
+                 data-portal-url=""
+                 onclick="openParishadPortal(this)"
+                 class="parishad-card p-6 bg-slate-800 rounded-xl border border-amber-500/20 shadow-lg">
+                <div class="flex items-start justify-between gap-3 mb-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-amber-400 bg-white shrink-0 shadow-md">
+                            <img src="VBlogo 8.png"
+                                 alt="Bhavishyat Bharat Krida O Sharirik Sanskriti Parishad Logo"
+                                 class="w-full h-full object-cover scale-105"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/100x100/d97706/ffffff?text=BBKOSP';" />
+                        </div>
+                        <h3 class="text-lg font-bold text-amber-400 leading-snug">Bhavishyat Bharat Krida O Sharirik Sanskriti Parishad</h3>
+                    </div>
+                    <span class="text-xs font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-full shrink-0">Portal ↗</span>
+                </div>
+                <p class="text-slate-300 text-sm leading-relaxed">Developing physical strength, mental discipline, traditional games, yoga, and youth fitness through sports culture.</p>
+            </div>
+
+            <!-- 9. Bhavishyat Bharat Yuva Vikash Vibhag -->
+            <div id="yuva"
+                 data-parishad-key="yuva_vikash"
+                 data-portal-url=""
+                 onclick="openParishadPortal(this)"
+                 class="parishad-card p-6 bg-slate-800 rounded-xl border border-amber-500/20 shadow-lg">
+                <div class="flex items-start justify-between gap-3 mb-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-amber-400 bg-white shrink-0 shadow-md">
+                            <img src="VBlogo 9.png"
+                                 alt="Bhavishyat Bharat Yuva Vikash Vibhag Logo"
+                                 class="w-full h-full object-cover scale-105"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/100x100/d97706/ffffff?text=BBYVV';" />
+                        </div>
+                        <h3 class="text-lg font-bold text-amber-400 leading-snug">Bhavishyat Bharat Yuva Vikash Vibhag</h3>
+                    </div>
+                    <span class="text-xs font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-full shrink-0">Portal ↗</span>
+                </div>
+                <p class="text-slate-300 text-sm leading-relaxed">Empowering youth with leadership, self-reliance (Swayamev Mrigendrata), character building, and career guidance.</p>
+            </div>
+
+            <!-- 10. Bhavishyat Bharat Nyayvid Parishad -->
+            <div id="nyayvid"
+                 data-parishad-key="nyayvid"
+                 data-portal-url=""
+                 onclick="openParishadPortal(this)"
+                 class="parishad-card p-6 bg-slate-800 rounded-xl border border-amber-500/20 shadow-lg">
+                <div class="flex items-start justify-between gap-3 mb-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-amber-400 bg-white shrink-0 shadow-md">
+                            <img src="VBlogo 10.png"
+                                 alt="Bhavishyat Bharat Nyayvid Parishad Logo"
+                                 class="w-full h-full object-cover scale-105"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/100x100/d97706/ffffff?text=BBNP';" />
+                        </div>
+                        <h3 class="text-lg font-bold text-amber-400 leading-snug">Bhavishyat Bharat Nyayvid Parishad</h3>
+                    </div>
+                    <span class="text-xs font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-full shrink-0">Portal ↗</span>
+                </div>
+                <p class="text-slate-300 text-sm leading-relaxed">Providing legal awareness, fair guidance, and upholding justice and ethical standards in society.</p>
+            </div>
+
+            <!-- 11. Bhavishyat Bharat Rashtriya Rakshak Parishad -->
+            <div id="rakshak"
+                 data-parishad-key="rashtriya_rakshak"
+                 data-portal-url=""
+                 onclick="openParishadPortal(this)"
+                 class="parishad-card p-6 bg-slate-800 rounded-xl border border-amber-500/20 shadow-lg">
+                <div class="flex items-start justify-between gap-3 mb-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-amber-400 bg-white shrink-0 shadow-md">
+                            <img src="VBlogo 11.png"
+                                 alt="Bhavishyat Bharat Rashtriya Rakshak Parishad Logo"
+                                 class="w-full h-full object-cover scale-105"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/100x100/d97706/ffffff?text=BBRRP';" />
+                        </div>
+                        <h3 class="text-lg font-bold text-amber-400 leading-snug">Bhavishyat Bharat Rashtriya Rakshak Parishad</h3>
+                    </div>
+                    <span class="text-xs font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-full shrink-0">Portal ↗</span>
+                </div>
+                <p class="text-slate-300 text-sm leading-relaxed">Cultivating patriotism, security training centers, discipline, and the spirit of nation defense.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- CONTACT FORM & MAP LOCATION -->
+    <section id="contact" class="py-20 bg-slate-950 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="text-amber-400 font-semibold tracking-widest text-xs uppercase">Reach Out</span>
+                <h2 class="text-3xl sm:text-4xl font-bold font-cinzel text-white">Contact & Headquarters</h2>
+                <div class="w-24 h-1 bg-amber-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Interactive Form -->
+                <div class="bg-slate-900 p-8 rounded-3xl border border-slate-800 space-y-6">
+                    <h3 class="text-2xl font-bold font-cinzel text-amber-400">Send Us a Message</h3>
+                    
+                    <form id="contact-form" class="space-y-4" onsubmit="handleFormSubmit(event)">
+                        <div>
+                            <label class="block text-slate-300 text-sm font-medium mb-1">Full Name</label>
+                            <input type="text" id="c-name" required placeholder="Your Name" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-slate-200 focus:outline-none focus:border-amber-500 text-sm">
+                        </div>
+
+                        <div>
+                            <label class="block text-slate-300 text-sm font-medium mb-1">Phone / WhatsApp Number</label>
+                            <input type="tel" id="c-phone" required placeholder="+91 98765 43210" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-slate-200 focus:outline-none focus:border-amber-500 text-sm">
+                        </div>
+
+                        <div>
+                            <label class="block text-slate-300 text-sm font-medium mb-1">Message / Inquiry</label>
+                            <textarea id="c-msg" rows="4" required placeholder="How can we assist or collaborate?" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-slate-200 focus:outline-none focus:border-amber-500 text-sm"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-bold hover:from-amber-400 hover:to-amber-500 transition-all shadow-lg">
+                            Submit Message
+                        </button>
+                    </form>
+
+                    <div id="form-msg" class="hidden p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 text-sm text-center">
+                        Thank you for reaching out! Our volunteers will get back to you shortly.
+                    </div>
+                </div>
+
+                <!-- Location Map & Info -->
+                <div class="bg-slate-900 p-8 rounded-3xl border border-slate-800 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <h3 class="text-2xl font-bold font-cinzel text-amber-400">Head Office Location</h3>
+                        <p class="text-slate-300 text-sm flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-amber-400 text-lg mt-1"></i>
+                            <span>574 vip Nagar, P.S- Anandapur, kol-700100, West Bengal, INDIA.
+                            E-mail: bbsinfo@gmail.com | Website: www.vbharat.org</span>
+                        </p>
+                        <p class="text-slate-300 text-sm flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-amber-400 text-lg"></i>
+                            <span>Contact: 7076003840 / 9002035456 / 9748246305 / 8167584409</span>
+                        </p>
+                        <p class="text-slate-300 text-sm flex items-center gap-3">
+                            <i class="fa-solid fa-globe text-amber-400 text-lg"></i>
+                            <span>www.vbharat.org</span>
+                        </p>
+                    </div>
+
+                    <div class="w-full h-64 rounded-2xl overflow-hidden border border-slate-800">
+                        <iframe title="Map Location" 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3684.123456789!2d88.3639!3d22.5726!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjLCsDM0JDIxLjMiTiA4OMKwMjEtNTAuMCJF!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" 
+                                class="w-full h-full border-0" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER WITH EMBLEM -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <img src="Vblogo.jpeg" 
+                     alt="Bhavishyat Bharat Logo" 
+                     class="w-16 h-16 rounded-full border-2 border-amber-500 object-cover shadow-lg"
+                     onerror="this.onerror=null; this.src='https://placehold.co/100x100/d97706/ffffff?text=BB';" />
+                <div class="text-center sm:text-left">
+                    <h3 class="text-2xl font-black font-cinzel text-amber-400">BHAVISHYAT BHARAT</h3>
+                    <p class="text-xs text-slate-400 font-cinzel">স্বয়মেব মৃগেন্দ্রতা • Est. 2021</p>
+                </div>
+            </div>
+
+            <p class="text-slate-400 text-sm max-w-xl mx-auto">
+                Building an empowered India through character, service, and self-dignity.
+            </p>
+
+            <div class="flex flex-wrap justify-center items-center gap-6 text-slate-400 text-xl">
+                <a href="#" class="hover:text-amber-400 transition-colors"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" class="hover:text-amber-400 transition-colors"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#" class="hover:text-amber-400 transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#" class="hover:text-amber-400 transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                <button type="button" onclick="openAdminModal()" class="text-xs font-bold px-3.5 py-1.5 rounded-lg bg-slate-900 border border-amber-500/30 text-amber-300 hover:bg-slate-800 transition cursor-pointer">
+                    Admin
+                </button>
+            </div>
+
+            <p class="text-xs text-slate-600 pt-4 border-t border-slate-900">
+                &copy; 2021-2026 Bhavishyat Bharat Organization. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX / IMAGE MODAL -->
+    <div id="image-modal" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md hidden flex items-center justify-center p-4">
+        <div class="max-w-3xl w-full bg-slate-900 border border-amber-500/40 rounded-3xl p-6 relative space-y-4">
+            <button onclick="closeModal('image-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-amber-400 text-2xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img id="modal-img" src="" alt="Modal Image" class="max-h-[70vh] w-auto mx-auto rounded-2xl object-contain border border-slate-800">
+            <h3 id="modal-title" class="text-xl font-bold font-cinzel text-amber-400 text-center"></h3>
+        </div>
+    </div>
+
+    <!-- VIDEO MODAL -->
+    <div id="video-modal" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md hidden flex items-center justify-center p-4">
+        <div class="max-w-3xl w-full bg-slate-900 border border-amber-500/40 rounded-3xl p-6 relative space-y-4">
+            <button onclick="closeModal('video-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-amber-400 text-2xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="aspect-video bg-slate-950 rounded-2xl flex items-center justify-center border border-slate-800 text-slate-400">
+                <div class="text-center p-6 space-y-2">
+                    <i class="fa-solid fa-film text-4xl text-amber-400"></i>
+                    <p class="text-slate-200 font-bold">Documentary Video Preview</p>
+                    <p class="text-xs text-slate-500">Video streaming features are active for community events.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN MODAL -->
+    <div id="admin-modal" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md hidden flex items-center justify-center p-4">
+        <div class="max-w-2xl w-full bg-slate-900 border border-amber-500/40 rounded-3xl overflow-hidden relative shadow-2xl">
+            <div class="flex items-center justify-between px-6 py-4 bg-slate-950 border-b border-slate-800">
+                <h3 class="text-lg font-bold font-cinzel text-amber-400">Admin Panel</h3>
+                <button type="button" onclick="closeAdminModal()" class="text-slate-400 hover:text-amber-400 text-xl cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Step 1: Login Form -->
+            <form id="admin-login-box" onsubmit="handleAdminLogin(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Admin ID</label>
+                    <input type="text" id="adm-user" required placeholder="Admin ID লিখুন" class="admin-input" />
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Password</label>
+                    <input type="password" id="adm-pass" required placeholder="Password লিখুন" class="admin-input" />
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold cursor-pointer">
+                    লগইন করুন
+                </button>
+            </form>
+
+            <!-- Step 2: Logged-in Dashboard -->
+            <div id="admin-dashboard-box" class="hidden p-6 space-y-5 text-xs sm:text-sm max-h-[80vh] overflow-y-auto">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                    <span class="font-bold text-emerald-400">✓ অ্যাডমিন হিসেবে লগইন করা আছে</span>
+                    <button type="button" onclick="handleAdminLogout()" class="text-xs font-bold text-red-400 hover:underline cursor-pointer">লগআউট</button>
+                </div>
+
+                <!-- শাখার পোর্টাল লিঙ্ক আপডেট -->
+                <div class="space-y-3 bg-slate-950/80 p-4 rounded-xl border border-slate-800">
+                    <h4 class="font-bold text-amber-400">শাখার পোর্টাল লিঙ্ক আপডেট করুন</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <select id="adm-edit-place" onchange="loadPlaceLinkToAdminInput()" class="admin-input font-semibold"></select>
+                        <input type="url" id="adm-edit-url" placeholder="https://example.netlify.app" class="admin-input" />
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <button type="button" onclick="saveBranchLinkFromAdmin()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-2 rounded-lg cursor-pointer">লিঙ্ক সেভ করুন</button>
+                        <button type="button" onclick="copyUpdatedLinksObject()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-lg cursor-pointer">কোড কপি করুন</button>
+                    </div>
+                </div>
+
+                <!-- সংরক্ষিত মেসেজ ও আচার্য আবেদন তালিকা -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-bold text-amber-400">সংরক্ষিত মেসেজ ও আবেদন লগ (<span id="adm-app-count">0</span>)</h4>
+                        <button type="button" onclick="clearAdminLogs()" class="text-xs text-slate-400 hover:text-red-400 cursor-pointer">লগ ক্লিয়ার করুন</button>
+                    </div>
+                    <div id="adm-applications-list" class="space-y-2 text-xs text-slate-300"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-950 text-amber-300 px-4 py-3 rounded-xl shadow-2xl border border-amber-500/40 text-xs sm:text-sm"></div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+       const PARISHAD_PORTAL_LINKS = {
+            shiksa: "file:///H:/Bhabissot%20Bharat/GITHUB/BBSSP/BBSSP.html",
+            seva: "file:///H:/Bhabissot%20Bharat/GITHUB/BBSP_seva/BBSP%20index.html",
+            kala_sanskriti: "file:///H:/Bhabissot%20Bharat/GITHUB/BBBKSP_kala%20sanskriti/BBBKSP%20index.html",
+            vigyan: "file:///H:/Bhabissot%20Bharat/GITHUB/BBVGP_Vigyan/BBVGP%20index.html",
+            shilpa_karigari: "file:///H:/Bhabissot%20Bharat/GITHUB/BBSKUP_karigari/bbskup_index.html",
+            krishi: "https://vbharatvigyanparishad.netlify.app",
+            samajik_sampriti: "",
+            krida_sanskriti: "",
+            yuva_vikash: "",
+            nyayvid: "",
+            rashtriya_rakshak: ""
+        };
+
+        function getParishadPortalUrl(cardEl) {
+            const key = cardEl?.getAttribute("data-parishad-key") || "";
+            const fromMap = (PARISHAD_PORTAL_LINKS[key] || "").trim();
+            const fromAttr = (cardEl?.getAttribute("data-portal-url") || "").trim();
+            return fromMap || fromAttr;
+        }
+
+        function openParishadPortal(cardEl) {
+            const title = cardEl?.querySelector("h3")?.textContent?.trim() || "Parishad";
+            const url = getParishadPortalUrl(cardEl);
+            if (url) {
+                window.open(url, "_blank", "noopener,noreferrer");
+            } else {
+                showToast(`"${title}"-এর পোর্টাল লিঙ্ক পরে PARISHAD_PORTAL_LINKS-এ যুক্ত করা যাবে।`);
+            }
+        }
+
+        function syncParishadCardsFromConfig() {
+            document.querySelectorAll(".parishad-card").forEach(card => {
+                const key = card.getAttribute("data-parishad-key") || "";
+                const url = getParishadPortalUrl(card);
+                if (key && url && !PARISHAD_PORTAL_LINKS[key]) {
+                    PARISHAD_PORTAL_LINKS[key] = url;
+                }
+                const badge = card.querySelector("span.rounded-full");
+                if (badge) {
+                    badge.textContent = url ? "Visit Portal ↗" : "Portal Link Soon ↗";
+                }
+            });
+        }
+
+        const DEFAULT_PORTAL_URL = "#admission-portal";
+
+        const BRANCH_PORTAL_LINKS = {
+            "মেমারি": "",
+            "পাল্লা রোড (মেমারি)": "",
+            "গোতান (রায়না)": "",
+            "শ্যামসুন্দর (রায়না)": "",
+            "সেয়ারাবাজার (রায়না)": "",
+            "খণ্ডঘোষ": "",
+            "গুইয়ির (খণ্ডঘোষ)": "",
+            "হাটগবিন্দপুর (বর্ধমান উঃ)": "https://vbgobindapur.netlify.app",
+            "গুসকরা": "https://vbguskara.netlify.app",
+            "গলসী": "",
+            "দেবশালা (আউশগ্রাম)": "",
+            "নবগ্রাম (বর্ধমান)": "",
+            "বুদবুদ (বর্ধমান)": "",
+            "ভাতার": "",
+            "বোলপুর": "",
+            "ইলামবাজার (ইসলামবাজার)": "",
+            "দুবরাজপুর": "",
+            "বীরভূম নির্ধারিতব্য শাখা": "",
+            "মহেশতলা": "",
+            "সাগরদ্বীপ": "",
+            "বাসন্তী": "",
+            "ক্যানিং": "",
+            "চৌবাগা": "",
+            "চেতলা": "",
+            "যাদবপুর": "",
+            "পুরুলিয়া নির্ধারিতব্য শাখা - ১": "",
+            "পুরুলিয়া নির্ধারিতব্য শাখা - ২": "",
+            "পুরুলিয়া নির্ধারিতব্য শাখা - ৩": "",
+            "ডুমুরজলা": "",
+            "শালিশানি": "",
+            "নদীয়া নির্ধারিতব্য শাখা - ১": "",
+            "নদীয়া নির্ধারিতব্য শাখা - ২": "",
+            "বাঁকুড়া": "",
+            "বাঁকুড়া নির্ধারিতব্য শাখা": "",
+            "বনগাঁও": "",
+            "দাঁতন": "",
+            "মুর্শিদাবাদ": "",
+            "হুগলি নির্ধারিতব্য শাখা": "",
+            "ঝাড়গ্রাম নির্ধারিতব্য শাখা": "",
+            "পূর্ব মেদিনীপুর নির্ধারিতব্য শাখা": "",
+            "চিত্তরঞ্জন অঞ্চল (নির্ধারিতব্য)": ""
+        };
+
+        const FORTY_PLACES = Object.keys(BRANCH_PORTAL_LINKS).map(name => ({
+            name,
+            district: name.includes("মেমারি") || name.includes("রায়না") || name.includes("খণ্ডঘোষ") || name.includes("হাটগবিন্দপুর") || name.includes("গুসকরা") || name.includes("গলসী") || name.includes("দেবশালা") || name.includes("বর্ধমান") || name.includes("ভাতার")
+                ? "পূর্ব বর্ধমান"
+                : name.includes("বোলপুর") || name.includes("ইলামবাজার") || name.includes("দুবরাজপুর") || name.includes("বীরভূম")
+                ? "বীরভূম"
+                : name.includes("মহেশতলা") || name.includes("সাগরদ্বীপ") || name.includes("বাসন্তী") || name.includes("ক্যানিং")
+                ? "দক্ষিণ ২৪ পরগনা"
+                : name.includes("চৌবাগা") || name.includes("চেতলা") || name.includes("যাদবপুর")
+                ? "কলকাতা"
+                : name.includes("পুরুলিয়া")
+                ? "পুরুলিয়া"
+                : name.includes("ডুমুরজলা") || name.includes("শালিশানি")
+                ? "হাওড়া"
+                : name.includes("নদীয়া")
+                ? "নদীয়া"
+                : name.includes("বাঁকুড়া")
+                ? "বাঁকুড়া"
+                : name.includes("বনগাঁও")
+                ? "উত্তর ২৪ পরগনা"
+                : name.includes("দাঁতন")
+                ? "পশ্চিম মেদিনীপুর"
+                : name.includes("মুর্শিদাবাদ")
+                ? "মুর্শিদাবাদ"
+                : name.includes("হুগলি")
+                ? "হুগলি"
+                : name.includes("ঝাড়গ্রাম")
+                ? "ঝাড়গ্রাম"
+                : name.includes("পূর্ব মেদিনীপুর")
+                ? "পূর্ব মেদিনীপুর"
+                : "পশ্চিম বর্ধমান"
+        }));
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3500);
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const logs = JSON.parse(localStorage.getItem(STORAGE_APPS_KEY) || "[]");
+            logs.unshift({
+                name: document.getElementById("c-name")?.value || "",
+                phone: document.getElementById("c-phone")?.value || "",
+                message: document.getElementById("c-msg")?.value || "",
+                date: new Date().toLocaleString("bn-BD")
+            });
+            localStorage.setItem(STORAGE_APPS_KEY, JSON.stringify(logs.slice(0, 50)));
+            document.getElementById('form-msg').classList.remove('hidden');
+            e.target.reset();
+        }
+
+        function filterGallery(category, e) {
+            const items = document.querySelectorAll('.gallery-item');
+            const btns = document.querySelectorAll('.gallery-filter-btn');
+
+            btns.forEach(btn => {
+                btn.classList.remove('bg-amber-500', 'text-slate-950', 'font-bold');
+                btn.classList.add('bg-slate-800', 'text-slate-300');
+            });
+
+            if (e && e.target) {
+                e.target.classList.remove('bg-slate-800', 'text-slate-300');
+                e.target.classList.add('bg-amber-500', 'text-slate-950', 'font-bold');
+            }
+
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function openImageModal(src, title) {
+            document.getElementById('modal-img').src = src;
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('image-modal').classList.remove('hidden');
+        }
+
+        function openVideoModal() {
+            document.getElementById('video-modal').classList.remove('hidden');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        document.getElementById('archive-search')?.addEventListener('input', function(e) {
+            const query = e.target.value.toLowerCase();
+            const rows = document.querySelectorAll('#archive-results div');
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(query) ? 'flex' : 'none';
+            });
+        });
+
+        const ADMIN_CREDENTIALS = {
+            id: "admin",
+            pass: "bbs2027"
+        };
+        const STORAGE_LINKS_KEY = "bbs_custom_portal_links_v1";
+        const STORAGE_APPS_KEY = "bbs_acharya_print_logs_v1";
+
+        (function loadSavedLinks() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_LINKS_KEY) || "{}");
+                Object.assign(BRANCH_PORTAL_LINKS, saved);
+            } catch (e) {}
+        })();
+
+        function openAdminModal() {
+            mobileMenu?.classList.add('hidden');
+            document.getElementById("admin-modal").classList.remove("hidden");
+            const isLoggedIn = sessionStorage.getItem("bbs_admin_auth") === "1";
+            document.getElementById("admin-login-box").classList.toggle("hidden", isLoggedIn);
+            document.getElementById("admin-dashboard-box").classList.toggle("hidden", !isLoggedIn);
+            if (isLoggedIn) refreshAdminDashboard();
+        }
+
+        function closeAdminModal() {
+            document.getElementById("admin-modal").classList.add("hidden");
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById("adm-user").value.trim();
+            const p = document.getElementById("adm-pass").value;
+            if (u === ADMIN_CREDENTIALS.id && p === ADMIN_CREDENTIALS.pass) {
+                sessionStorage.setItem("bbs_admin_auth", "1");
+                document.getElementById("admin-login-box").classList.add("hidden");
+                document.getElementById("admin-dashboard-box").classList.remove("hidden");
+                refreshAdminDashboard();
+                showToast("অ্যাডমিন প্যানেলে স্বাগতম।");
+            } else {
+                showToast("ভুল Admin ID বা Password।");
+            }
+        }
+
+        function handleAdminLogout() {
+            sessionStorage.removeItem("bbs_admin_auth");
+            document.getElementById("admin-login-box").reset();
+            document.getElementById("admin-dashboard-box").classList.add("hidden");
+            document.getElementById("admin-login-box").classList.remove("hidden");
+        }
+
+        function refreshAdminDashboard() {
+            const sel = document.getElementById("adm-edit-place");
+            sel.innerHTML = FORTY_PLACES.map(p => `<option value="${p.name}">${p.name} (${p.district})</option>`).join("");
+            loadPlaceLinkToAdminInput();
+
+            const logs = JSON.parse(localStorage.getItem(STORAGE_APPS_KEY) || "[]");
+            document.getElementById("adm-app-count").textContent = logs.length;
+            const container = document.getElementById("adm-applications-list");
+            if (!logs.length) {
+                container.innerHTML = '<p class="text-slate-500">এখনও কোনো লগ সংরক্ষিত হয়নি।</p>';
+            } else {
+                container.innerHTML = logs.map((item, i) => `
+                    <div class="p-3 rounded-xl border border-slate-800 bg-slate-950 flex flex-wrap justify-between gap-2">
+                        <div>
+                            <strong class="text-amber-300">${i + 1}. ${item.name}</strong> — ফোন: ${item.phone}<br/>
+                            <span class="text-slate-400">${item.message || (item.subject + " (" + item.branch + ")")}</span>
+                        </div>
+                        <span class="text-slate-500">${item.date}</span>
+                    </div>
+                `).join("");
+            }
+        }
+
+        function loadPlaceLinkToAdminInput() {
+            const place = document.getElementById("adm-edit-place").value;
+            document.getElementById("adm-edit-url").value = BRANCH_PORTAL_LINKS[place] || "";
+        }
+
+        function saveBranchLinkFromAdmin() {
+            const place = document.getElementById("adm-edit-place").value;
+            const url = document.getElementById("adm-edit-url").value.trim();
+            BRANCH_PORTAL_LINKS[place] = url;
+
+            const saved = JSON.parse(localStorage.getItem(STORAGE_LINKS_KEY) || "{}");
+            saved[place] = url;
+            localStorage.setItem(STORAGE_LINKS_KEY, JSON.stringify(saved));
+
+            showToast(`"${place}"-এর লিঙ্ক আপডেট হয়েছে।`);
+        }
+
+        function copyUpdatedLinksObject() {
+            const text = "const BRANCH_PORTAL_LINKS = " + JSON.stringify(BRANCH_PORTAL_LINKS, null, 4) + ";";
+            navigator.clipboard.writeText(text).then(() => {
+                showToast("আপডেটেড BRANCH_PORTAL_LINKS কোড কপি হয়েছে।");
+            });
+        }
+
+        function clearAdminLogs() {
+            localStorage.removeItem(STORAGE_APPS_KEY);
+            refreshAdminDashboard();
+            showToast("লগ তালিকা ক্লিয়ার করা হয়েছে।");
+        }
+
+        syncParishadCardsFromConfig();
+    </script>
+</body>
+</html>
